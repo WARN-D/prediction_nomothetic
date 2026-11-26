@@ -4,18 +4,18 @@
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>3 Model Testing | Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study</title>
-  <meta name="description" content="3 Model Testing | Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study" />
-  <meta name="generator" content="bookdown 0.45 and GitBook 2.6.7" />
+  <title>4 Model Testing | Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study</title>
+  <meta name="description" content="4 Model Testing | Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="3 Model Testing | Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study" />
+  <meta property="og:title" content="4 Model Testing | Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study" />
   <meta property="og:type" content="book" />
   
   
   
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="3 Model Testing | Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study" />
+  <meta name="twitter:title" content="4 Model Testing | Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study" />
   
   
   
@@ -23,14 +23,14 @@
 <meta name="author" content="Rayyan Tutunji" />
 
 
-<meta name="date" content="2025-11-05" />
+<meta name="date" content="2026-11-26" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   
   
-<link rel="prev" href="data-prep.html"/>
+<link rel="prev" href="model-training.html"/>
 <link rel="next" href="results.html"/>
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
@@ -155,37 +155,56 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="2.2.1" data-path="data-prep.html"><a href="data-prep.html#demographics"><i class="fa fa-check"></i><b>2.2.1</b> Demographics</a></li>
 <li class="chapter" data-level="2.2.2" data-path="data-prep.html"><a href="data-prep.html#compliance-rates"><i class="fa fa-check"></i><b>2.2.2</b> Compliance Rates</a></li>
 <li class="chapter" data-level="2.2.3" data-path="data-prep.html"><a href="data-prep.html#feature-correlations"><i class="fa fa-check"></i><b>2.2.3</b> Feature Correlations</a></li>
+<li class="chapter" data-level="2.2.4" data-path="data-prep.html"><a href="data-prep.html#phq-92-descriptives"><i class="fa fa-check"></i><b>2.2.4</b> PHQ-9/2 Descriptives</a></li>
 </ul></li>
 <li class="chapter" data-level="2.3" data-path="data-prep.html"><a href="data-prep.html#imputation"><i class="fa fa-check"></i><b>2.3</b> Imputation</a></li>
 <li class="chapter" data-level="2.4" data-path="data-prep.html"><a href="data-prep.html#dataset-creation"><i class="fa fa-check"></i><b>2.4</b> Dataset Creation</a>
 <ul>
 <li class="chapter" data-level="2.4.1" data-path="data-prep.html"><a href="data-prep.html#weekly-data"><i class="fa fa-check"></i><b>2.4.1</b> Weekly Data</a></li>
 <li class="chapter" data-level="2.4.2" data-path="data-prep.html"><a href="data-prep.html#daily-data"><i class="fa fa-check"></i><b>2.4.2</b> Daily Data</a></li>
+<li class="chapter" data-level="2.4.3" data-path="data-prep.html"><a href="data-prep.html#dataset-export"><i class="fa fa-check"></i><b>2.4.3</b> Dataset Export</a></li>
 </ul></li>
-<li class="chapter" data-level="2.5" data-path="data-prep.html"><a href="data-prep.html#dataset-export"><i class="fa fa-check"></i><b>2.5</b> Dataset Export</a></li>
 </ul></li>
-<li class="chapter" data-level="3" data-path="model-testing.html"><a href="model-testing.html"><i class="fa fa-check"></i><b>3</b> Model Testing</a>
+<li class="chapter" data-level="3" data-path="model-training.html"><a href="model-training.html"><i class="fa fa-check"></i><b>3</b> Model Training</a>
 <ul>
-<li class="chapter" data-level="3.1" data-path="model-testing.html"><a href="model-testing.html#model-predictions"><i class="fa fa-check"></i><b>3.1</b> Model Predictions</a></li>
-<li class="chapter" data-level="3.2" data-path="model-testing.html"><a href="model-testing.html#shap-estimate"><i class="fa fa-check"></i><b>3.2</b> SHAP Estimate</a></li>
+<li class="chapter" data-level="3.1" data-path="model-training.html"><a href="model-training.html#python-functions"><i class="fa fa-check"></i><b>3.1</b> Python Functions</a></li>
+<li class="chapter" data-level="3.2" data-path="model-training.html"><a href="model-training.html#hyperparameter-tuning"><i class="fa fa-check"></i><b>3.2</b> Hyperparameter Tuning</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="model-training.html"><a href="model-training.html#within-subject-centered-data"><i class="fa fa-check"></i><b>3.2.1</b> Within-subject centered data</a></li>
+<li class="chapter" data-level="3.2.2" data-path="model-training.html"><a href="model-training.html#between-subject-centered-data"><i class="fa fa-check"></i><b>3.2.2</b> Between-subject centered data</a></li>
 </ul></li>
-<li class="chapter" data-level="4" data-path="results.html"><a href="results.html"><i class="fa fa-check"></i><b>4</b> Results</a>
+<li class="chapter" data-level="3.3" data-path="model-training.html"><a href="model-training.html#model-training-via-10-fold-cv"><i class="fa fa-check"></i><b>3.3</b> Model Training via 10-fold CV</a>
 <ul>
-<li class="chapter" data-level="4.1" data-path="results.html"><a href="results.html#model-performance"><i class="fa fa-check"></i><b>4.1</b> Model Performance</a>
-<ul>
-<li class="chapter" data-level="4.1.1" data-path="results.html"><a href="results.html#training-cv"><i class="fa fa-check"></i><b>4.1.1</b> Training CV</a></li>
-<li class="chapter" data-level="4.1.2" data-path="results.html"><a href="results.html#test-data"><i class="fa fa-check"></i><b>4.1.2</b> Test Data</a></li>
-<li class="chapter" data-level="4.1.3" data-path="results.html"><a href="results.html#full-results"><i class="fa fa-check"></i><b>4.1.3</b> Full Results</a></li>
+<li class="chapter" data-level="3.3.1" data-path="model-training.html"><a href="model-training.html#within-subject-centering"><i class="fa fa-check"></i><b>3.3.1</b> Within-subject centering</a></li>
+<li class="chapter" data-level="3.3.2" data-path="model-training.html"><a href="model-training.html#between-subject-centering"><i class="fa fa-check"></i><b>3.3.2</b> Between-subject centering</a></li>
 </ul></li>
-<li class="chapter" data-level="4.2" data-path="results.html"><a href="results.html#idiographic-model-performance"><i class="fa fa-check"></i><b>4.2</b> Idiographic Model Performance</a></li>
-<li class="chapter" data-level="4.3" data-path="results.html"><a href="results.html#shap"><i class="fa fa-check"></i><b>4.3</b> SHAP</a>
-<ul>
-<li class="chapter" data-level="4.3.1" data-path="results.html"><a href="results.html#top-10-daily"><i class="fa fa-check"></i><b>4.3.1</b> Top 10 Daily</a></li>
-<li class="chapter" data-level="4.3.2" data-path="results.html"><a href="results.html#top-10-weekly"><i class="fa fa-check"></i><b>4.3.2</b> Top 10 Weekly</a></li>
+<li class="chapter" data-level="3.4" data-path="model-training.html"><a href="model-training.html#baseline-model"><i class="fa fa-check"></i><b>3.4</b> Baseline Model</a></li>
 </ul></li>
-<li class="chapter" data-level="4.4" data-path="results.html"><a href="results.html#supp-analysis"><i class="fa fa-check"></i><b>4.4</b> Supp Analysis</a>
+<li class="chapter" data-level="4" data-path="model-testing.html"><a href="model-testing.html"><i class="fa fa-check"></i><b>4</b> Model Testing</a>
 <ul>
-<li class="chapter" data-level="4.4.1" data-path="results.html"><a href="results.html#phq-9-autoregressive-model"><i class="fa fa-check"></i><b>4.4.1</b> PHQ-9 Autoregressive Model</a></li>
+<li class="chapter" data-level="4.1" data-path="model-testing.html"><a href="model-testing.html#model-testing-1"><i class="fa fa-check"></i><b>4.1</b> Model Testing</a></li>
+<li class="chapter" data-level="4.2" data-path="model-testing.html"><a href="model-testing.html#shap-estimate"><i class="fa fa-check"></i><b>4.2</b> SHAP Estimate</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="results.html"><a href="results.html"><i class="fa fa-check"></i><b>5</b> Results</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="results.html"><a href="results.html#model-performance"><i class="fa fa-check"></i><b>5.1</b> Model Performance</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="results.html"><a href="results.html#daily-results"><i class="fa fa-check"></i><b>5.1.1</b> Daily Results</a></li>
+<li class="chapter" data-level="5.1.2" data-path="results.html"><a href="results.html#weekly-results"><i class="fa fa-check"></i><b>5.1.2</b> Weekly Results</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="results.html"><a href="results.html#idiographic-model-performance"><i class="fa fa-check"></i><b>5.2</b> Idiographic Model Performance</a></li>
+<li class="chapter" data-level="5.3" data-path="results.html"><a href="results.html#shap"><i class="fa fa-check"></i><b>5.3</b> SHAP</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="results.html"><a href="results.html#data-prep-1"><i class="fa fa-check"></i><b>5.3.1</b> Data Prep</a></li>
+<li class="chapter" data-level="5.3.2" data-path="results.html"><a href="results.html#plotting-functions"><i class="fa fa-check"></i><b>5.3.2</b> Plotting Functions</a></li>
+<li class="chapter" data-level="5.3.3" data-path="results.html"><a href="results.html#top-10-daily"><i class="fa fa-check"></i><b>5.3.3</b> Top 10 Daily</a></li>
+<li class="chapter" data-level="5.3.4" data-path="results.html"><a href="results.html#top-10-weekly"><i class="fa fa-check"></i><b>5.3.4</b> Top 10 Weekly</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="results.html"><a href="results.html#supp-analysis"><i class="fa fa-check"></i><b>5.4</b> Supp Analysis</a>
+<ul>
+<li class="chapter" data-level="5.4.1" data-path="results.html"><a href="results.html#phq-9-autoregressive-model"><i class="fa fa-check"></i><b>5.4.1</b> PHQ-9 Autoregressive Model</a></li>
+<li class="chapter" data-level="5.4.2" data-path="results.html"><a href="results.html#daily-within-subject-shap"><i class="fa fa-check"></i><b>5.4.2</b> Daily Within-Subject SHAP</a></li>
+<li class="chapter" data-level="5.4.3" data-path="results.html"><a href="results.html#weekly-within-subject-shap"><i class="fa fa-check"></i><b>5.4.3</b> Weekly Within-Subject SHAP</a></li>
 </ul></li>
 </ul></li>
 </ul>
@@ -205,137 +224,353 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
           <div class="page-inner">
 
             <section class="normal" id="section-">
-<div id="model-testing" class="section level1 hasAnchor" number="3">
-<h1><span class="header-section-number">3</span> Model Testing<a href="model-testing.html#model-testing" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-<p>Here is where we run the models on the test data. We do this in a loop across all timeframes/data sources. Importantly, this is done in python. I</p>
-<div class="sourceCode" id="cb30"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb30-1"><a href="model-testing.html#cb30-1" tabindex="-1"></a><span class="im">import</span> os</span>
-<span id="cb30-2"><a href="model-testing.html#cb30-2" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb30-3"><a href="model-testing.html#cb30-3" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb30-4"><a href="model-testing.html#cb30-4" tabindex="-1"></a></span>
-<span id="cb30-5"><a href="model-testing.html#cb30-5" tabindex="-1"></a></span>
-<span id="cb30-6"><a href="model-testing.html#cb30-6" tabindex="-1"></a><span class="co"># ML Libs</span></span>
-<span id="cb30-7"><a href="model-testing.html#cb30-7" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> preprocessing  </span>
-<span id="cb30-8"><a href="model-testing.html#cb30-8" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> model_selection</span>
-<span id="cb30-9"><a href="model-testing.html#cb30-9" tabindex="-1"></a><span class="im">import</span> tensorflow <span class="im">as</span> tf</span>
-<span id="cb30-10"><a href="model-testing.html#cb30-10" tabindex="-1"></a><span class="im">from</span> tensorflow <span class="im">import</span> keras</span>
-<span id="cb30-11"><a href="model-testing.html#cb30-11" tabindex="-1"></a><span class="im">import</span> shap</span>
-<span id="cb30-12"><a href="model-testing.html#cb30-12" tabindex="-1"></a><span class="co"># For plotting</span></span>
-<span id="cb30-13"><a href="model-testing.html#cb30-13" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb30-14"><a href="model-testing.html#cb30-14" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> r2_score</span></code></pre></div>
-<div id="model-predictions" class="section level2 hasAnchor" number="3.1">
-<h2><span class="header-section-number">3.1</span> Model Predictions<a href="model-testing.html#model-predictions" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<div class="sourceCode" id="cb31"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb31-1"><a href="model-testing.html#cb31-1" tabindex="-1"></a><span class="co"># Define model parameters</span></span>
-<span id="cb31-2"><a href="model-testing.html#cb31-2" tabindex="-1"></a>models <span class="op">=</span> [<span class="st">&#39;week&#39;</span>, <span class="st">&quot;day&quot;</span>]</span>
-<span id="cb31-3"><a href="model-testing.html#cb31-3" tabindex="-1"></a>sources <span class="op">=</span> [<span class="st">&quot;ema&quot;</span>, <span class="st">&quot;epa&quot;</span>, <span class="st">&quot;all&quot;</span>, <span class="st">&quot;phq_lag1&quot;</span>]</span>
-<span id="cb31-4"><a href="model-testing.html#cb31-4" tabindex="-1"></a></span>
-<span id="cb31-5"><a href="model-testing.html#cb31-5" tabindex="-1"></a><span class="co"># Run loops</span></span>
-<span id="cb31-6"><a href="model-testing.html#cb31-6" tabindex="-1"></a><span class="cf">for</span> model_windows <span class="kw">in</span> models:</span>
-<span id="cb31-7"><a href="model-testing.html#cb31-7" tabindex="-1"></a>  <span class="cf">for</span> source <span class="kw">in</span> sources:</span>
-<span id="cb31-8"><a href="model-testing.html#cb31-8" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&#39;Running </span><span class="sc">{</span>model_windows<span class="sc">}</span><span class="ss"> for </span><span class="sc">{</span>source<span class="sc">}</span><span class="ss"> data...&#39;</span>)</span>
-<span id="cb31-9"><a href="model-testing.html#cb31-9" tabindex="-1"></a>    <span class="co"># --- Load data ---</span></span>
-<span id="cb31-10"><a href="model-testing.html#cb31-10" tabindex="-1"></a>    <span class="cf">try</span>:</span>
-<span id="cb31-11"><a href="model-testing.html#cb31-11" tabindex="-1"></a>      <span class="co"># set data paths</span></span>
-<span id="cb31-12"><a href="model-testing.html#cb31-12" tabindex="-1"></a>      test_x_path <span class="op">=</span> os.path.join(<span class="st">&#39;..&#39;</span>, <span class="st">&#39;data&#39;</span>, <span class="st">&#39;pickles&#39;</span>, <span class="ss">f&#39;</span><span class="sc">{</span>model_windows<span class="sc">}</span><span class="ss">_val_</span><span class="sc">{</span>source<span class="sc">}</span><span class="ss">.pickle&#39;</span>)</span>
-<span id="cb31-13"><a href="model-testing.html#cb31-13" tabindex="-1"></a>      test_y_path <span class="op">=</span> os.path.join(<span class="st">&#39;..&#39;</span>,<span class="st">&#39;data&#39;</span>, <span class="st">&#39;pickles&#39;</span>, <span class="ss">f&#39;</span><span class="sc">{</span>model_windows<span class="sc">}</span><span class="ss">_val_phq.pickle&#39;</span>)</span>
-<span id="cb31-14"><a href="model-testing.html#cb31-14" tabindex="-1"></a>      test_subs_path <span class="op">=</span> os.path.join(<span class="st">&#39;..&#39;</span>,<span class="st">&#39;data&#39;</span>, <span class="st">&#39;pickles&#39;</span>, <span class="ss">f&#39;</span><span class="sc">{</span>model_windows<span class="sc">}</span><span class="ss">_val_subs.pickle&#39;</span>)</span>
-<span id="cb31-15"><a href="model-testing.html#cb31-15" tabindex="-1"></a>      <span class="co"># load data</span></span>
-<span id="cb31-16"><a href="model-testing.html#cb31-16" tabindex="-1"></a>      test_x <span class="op">=</span> pd.read_pickle(test_x_path)</span>
-<span id="cb31-17"><a href="model-testing.html#cb31-17" tabindex="-1"></a>      test_y <span class="op">=</span> np.float32(pd.read_pickle(test_y_path)) <span class="op">+</span> <span class="dv">1</span> </span>
-<span id="cb31-18"><a href="model-testing.html#cb31-18" tabindex="-1"></a>      test_subs <span class="op">=</span> pd.read_pickle(test_subs_path)</span>
-<span id="cb31-19"><a href="model-testing.html#cb31-19" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:</span>
-<span id="cb31-20"><a href="model-testing.html#cb31-20" tabindex="-1"></a>      <span class="bu">print</span>(<span class="ss">f&quot;Error loading data for model </span><span class="sc">{</span>model_windows<span class="sc">}</span><span class="ss">, source </span><span class="sc">{</span>source<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">&quot;</span>)</span>
-<span id="cb31-21"><a href="model-testing.html#cb31-21" tabindex="-1"></a>      </span>
-<span id="cb31-22"><a href="model-testing.html#cb31-22" tabindex="-1"></a>      <span class="co"># --- Load models and predict ---</span></span>
-<span id="cb31-23"><a href="model-testing.html#cb31-23" tabindex="-1"></a>      all_predictions <span class="op">=</span> pd.DataFrame()</span>
-<span id="cb31-24"><a href="model-testing.html#cb31-24" tabindex="-1"></a>      <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">11</span>):</span>
-<span id="cb31-25"><a href="model-testing.html#cb31-25" tabindex="-1"></a>        <span class="cf">try</span>:</span>
-<span id="cb31-26"><a href="model-testing.html#cb31-26" tabindex="-1"></a>          model_path <span class="op">=</span> os.path.join(<span class="st">&#39;..&#39;</span>,<span class="st">&#39;results&#39;</span>, <span class="ss">f&#39;model_</span><span class="sc">{</span>model_windows<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>source<span class="sc">}</span><span class="ss">_fold_</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">.keras&#39;</span>)</span>
-<span id="cb31-27"><a href="model-testing.html#cb31-27" tabindex="-1"></a>          <span class="co"># Load the model</span></span>
-<span id="cb31-28"><a href="model-testing.html#cb31-28" tabindex="-1"></a>          model <span class="op">=</span> tf.keras.models.load_model(model_path, <span class="bu">compile</span><span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb31-29"><a href="model-testing.html#cb31-29" tabindex="-1"></a>          </span>
-<span id="cb31-30"><a href="model-testing.html#cb31-30" tabindex="-1"></a>          <span class="co"># Get predictions</span></span>
-<span id="cb31-31"><a href="model-testing.html#cb31-31" tabindex="-1"></a>          predicted_vals <span class="op">=</span> model.predict(test_x)</span>
-<span id="cb31-32"><a href="model-testing.html#cb31-32" tabindex="-1"></a>          </span>
-<span id="cb31-33"><a href="model-testing.html#cb31-33" tabindex="-1"></a>          <span class="co"># Create a temporary DataFrame for this fold&#39;s results</span></span>
-<span id="cb31-34"><a href="model-testing.html#cb31-34" tabindex="-1"></a>          temp_preds <span class="op">=</span> pd.DataFrame()</span>
-<span id="cb31-35"><a href="model-testing.html#cb31-35" tabindex="-1"></a>          temp_preds[<span class="st">&#39;predicted&#39;</span>] <span class="op">=</span> predicted_vals.flatten()</span>
-<span id="cb31-36"><a href="model-testing.html#cb31-36" tabindex="-1"></a>          temp_preds[<span class="st">&#39;actual&#39;</span>] <span class="op">=</span> test_y.flatten()</span>
-<span id="cb31-37"><a href="model-testing.html#cb31-37" tabindex="-1"></a>          temp_preds[<span class="st">&#39;model&#39;</span>] <span class="op">=</span> model_windows</span>
-<span id="cb31-38"><a href="model-testing.html#cb31-38" tabindex="-1"></a>          temp_preds[<span class="st">&#39;source&#39;</span>] <span class="op">=</span> source</span>
-<span id="cb31-39"><a href="model-testing.html#cb31-39" tabindex="-1"></a>          temp_preds[<span class="st">&#39;fold&#39;</span>] <span class="op">=</span> i</span>
-<span id="cb31-40"><a href="model-testing.html#cb31-40" tabindex="-1"></a>          temp_preds[<span class="st">&#39;sub_id&#39;</span>] <span class="op">=</span> test_subs.flatten()</span>
-<span id="cb31-41"><a href="model-testing.html#cb31-41" tabindex="-1"></a>                </span>
-<span id="cb31-42"><a href="model-testing.html#cb31-42" tabindex="-1"></a>          <span class="co"># Append the DataFrame to initial one</span></span>
-<span id="cb31-43"><a href="model-testing.html#cb31-43" tabindex="-1"></a>          all_predictions <span class="op">=</span> pd.concat([all_predictions, temp_preds], ignore_index<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb31-44"><a href="model-testing.html#cb31-44" tabindex="-1"></a>                </span>
-<span id="cb31-45"><a href="model-testing.html#cb31-45" tabindex="-1"></a>        <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:</span>
-<span id="cb31-46"><a href="model-testing.html#cb31-46" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f&quot;Could not load/predict model for fold </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">, model </span><span class="sc">{</span>model_windows<span class="sc">}</span><span class="ss">, source </span><span class="sc">{</span>source<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<div id="model-testing" class="section level1 hasAnchor" number="4">
+<h1><span class="header-section-number">4</span> Model Testing<a href="model-testing.html#model-testing" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Here is where we run the models on the test data. We do this in a loop across all timeframes/data sources. Importantly, this is done in python. We then estimate SHAP values which are exported into feather files that can be used for plotting.</p>
+<div id="model-testing-1" class="section level2 hasAnchor" number="4.1">
+<h2><span class="header-section-number">4.1</span> Model Testing<a href="model-testing.html#model-testing-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb38"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb38-1"><a href="model-testing.html#cb38-1" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb38-2"><a href="model-testing.html#cb38-2" tabindex="-1"></a></span>
+<span id="cb38-3"><a href="model-testing.html#cb38-3" tabindex="-1"></a><span class="co"># Thread settings only take effect if set BEFORE numpy / TensorFlow are imported</span></span>
+<span id="cb38-4"><a href="model-testing.html#cb38-4" tabindex="-1"></a>os.environ[<span class="st">&quot;OMP_NUM_THREADS&quot;</span>] <span class="op">=</span> <span class="st">&quot;12&quot;</span></span>
+<span id="cb38-5"><a href="model-testing.html#cb38-5" tabindex="-1"></a>os.environ[<span class="st">&quot;TF_NUM_INTRAOP_THREADS&quot;</span>] <span class="op">=</span> <span class="st">&quot;12&quot;</span></span>
+<span id="cb38-6"><a href="model-testing.html#cb38-6" tabindex="-1"></a>os.environ[<span class="st">&quot;TF_NUM_INTEROP_THREADS&quot;</span>] <span class="op">=</span> <span class="st">&quot;2&quot;</span></span>
+<span id="cb38-7"><a href="model-testing.html#cb38-7" tabindex="-1"></a></span>
+<span id="cb38-8"><a href="model-testing.html#cb38-8" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb38-9"><a href="model-testing.html#cb38-9" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb38-10"><a href="model-testing.html#cb38-10" tabindex="-1"></a><span class="im">import</span> gc</span>
+<span id="cb38-11"><a href="model-testing.html#cb38-11" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb38-12"><a href="model-testing.html#cb38-12" tabindex="-1"></a></span>
+<span id="cb38-13"><a href="model-testing.html#cb38-13" tabindex="-1"></a><span class="co"># ML Libs</span></span>
+<span id="cb38-14"><a href="model-testing.html#cb38-14" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> preprocessing</span>
+<span id="cb38-15"><a href="model-testing.html#cb38-15" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> model_selection</span>
+<span id="cb38-16"><a href="model-testing.html#cb38-16" tabindex="-1"></a><span class="im">import</span> tensorflow <span class="im">as</span> tf</span>
+<span id="cb38-17"><a href="model-testing.html#cb38-17" tabindex="-1"></a><span class="im">from</span> tensorflow <span class="im">import</span> keras</span>
+<span id="cb38-18"><a href="model-testing.html#cb38-18" tabindex="-1"></a><span class="im">import</span> shap</span>
+<span id="cb38-19"><a href="model-testing.html#cb38-19" tabindex="-1"></a><span class="co"># For plotting</span></span>
+<span id="cb38-20"><a href="model-testing.html#cb38-20" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb38-21"><a href="model-testing.html#cb38-21" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> r2_score</span>
+<span id="cb38-22"><a href="model-testing.html#cb38-22" tabindex="-1"></a><span class="co"># data processing funcs</span></span>
+<span id="cb38-23"><a href="model-testing.html#cb38-23" tabindex="-1"></a><span class="im">import</span> functions</span>
+<span id="cb38-24"><a href="model-testing.html#cb38-24" tabindex="-1"></a></span>
+<span id="cb38-25"><a href="model-testing.html#cb38-25" tabindex="-1"></a><span class="co"># Configure TensorFlow explicitly</span></span>
+<span id="cb38-26"><a href="model-testing.html#cb38-26" tabindex="-1"></a>tf.config.threading.set_intra_op_parallelism_threads(<span class="dv">12</span>)</span>
+<span id="cb38-27"><a href="model-testing.html#cb38-27" tabindex="-1"></a>tf.config.threading.set_inter_op_parallelism_threads(<span class="dv">2</span>)</span>
+<span id="cb38-28"><a href="model-testing.html#cb38-28" tabindex="-1"></a></span>
+<span id="cb38-29"><a href="model-testing.html#cb38-29" tabindex="-1"></a><span class="co"># Load and preproc data with function</span></span>
+<span id="cb38-30"><a href="model-testing.html#cb38-30" tabindex="-1"></a>DATA_DIR <span class="op">=</span> Path(<span class="st">&quot;../data&quot;</span>)</span>
+<span id="cb38-31"><a href="model-testing.html#cb38-31" tabindex="-1"></a>RESULTS_DIR <span class="op">=</span> Path(<span class="st">&quot;../results&quot;</span>)</span>
+<span id="cb38-32"><a href="model-testing.html#cb38-32" tabindex="-1"></a>SUFFIX <span class="op">=</span> <span class="st">&quot;_uncentered&quot;</span> </span>
+<span id="cb38-33"><a href="model-testing.html#cb38-33" tabindex="-1"></a>df_features_mix <span class="op">=</span> pd.read_csv(DATA_DIR <span class="op">/</span> <span class="st">&quot;df_features_imputed.csv&quot;</span>)</span>
+<span id="cb38-34"><a href="model-testing.html#cb38-34" tabindex="-1"></a>ids_training <span class="op">=</span> pd.read_csv(DATA_DIR <span class="op">/</span> <span class="st">&quot;imputed_training.csv&quot;</span>)[[<span class="st">&quot;external_id&quot;</span>]].drop_duplicates()</span>
+<span id="cb38-35"><a href="model-testing.html#cb38-35" tabindex="-1"></a>ids_testing <span class="op">=</span> pd.read_csv(DATA_DIR <span class="op">/</span> <span class="st">&quot;imputed_testing.csv&quot;</span>)[[<span class="st">&quot;external_id&quot;</span>]].drop_duplicates()</span>
+<span id="cb38-36"><a href="model-testing.html#cb38-36" tabindex="-1"></a>datasets <span class="op">=</span> functions.build_datasets(df_features_mix, ids_training, ids_testing,  within<span class="op">=</span>(SUFFIX <span class="op">==</span> <span class="st">&quot;_centered&quot;</span>))</span>
+<span id="cb38-37"><a href="model-testing.html#cb38-37" tabindex="-1"></a></span>
+<span id="cb38-38"><a href="model-testing.html#cb38-38" tabindex="-1"></a><span class="co"># Define model parameters</span></span>
+<span id="cb38-39"><a href="model-testing.html#cb38-39" tabindex="-1"></a>models <span class="op">=</span> [<span class="st">&#39;week&#39;</span>, <span class="st">&quot;day&quot;</span>]</span>
+<span id="cb38-40"><a href="model-testing.html#cb38-40" tabindex="-1"></a>sources <span class="op">=</span> [<span class="st">&quot;ema&quot;</span>, <span class="st">&quot;epa&quot;</span>, <span class="st">&quot;all&quot;</span>, <span class="st">&quot;phq_lag1&quot;</span>]</span>
+<span id="cb38-41"><a href="model-testing.html#cb38-41" tabindex="-1"></a></span>
+<span id="cb38-42"><a href="model-testing.html#cb38-42" tabindex="-1"></a><span class="co"># Run loops</span></span>
+<span id="cb38-43"><a href="model-testing.html#cb38-43" tabindex="-1"></a>all_results <span class="op">=</span> []   <span class="co"># one DataFrame per (window, source), combined and saved at the end</span></span>
+<span id="cb38-44"><a href="model-testing.html#cb38-44" tabindex="-1"></a>failed <span class="op">=</span> []        <span class="co"># (window, source, fold, error) for anything that could not be scored</span></span>
+<span id="cb38-45"><a href="model-testing.html#cb38-45" tabindex="-1"></a><span class="cf">for</span> model_windows <span class="kw">in</span> models:</span>
+<span id="cb38-46"><a href="model-testing.html#cb38-46" tabindex="-1"></a>  <span class="cf">for</span> source <span class="kw">in</span> sources:</span>
+<span id="cb38-47"><a href="model-testing.html#cb38-47" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&#39;Running </span><span class="sc">{</span>model_windows<span class="sc">}</span><span class="ss"> for </span><span class="sc">{</span>source<span class="sc">}</span><span class="ss"> data...&#39;</span>)</span>
+<span id="cb38-48"><a href="model-testing.html#cb38-48" tabindex="-1"></a></span>
+<span id="cb38-49"><a href="model-testing.html#cb38-49" tabindex="-1"></a>    <span class="co"># --- Load data ---</span></span>
+<span id="cb38-50"><a href="model-testing.html#cb38-50" tabindex="-1"></a>    <span class="co"># (deliberately NOT wrapped in try/except: a data problem should stop the run,</span></span>
+<span id="cb38-51"><a href="model-testing.html#cb38-51" tabindex="-1"></a>    <span class="co"># not silently skip every model)</span></span>
+<span id="cb38-52"><a href="model-testing.html#cb38-52" tabindex="-1"></a>    test_x <span class="op">=</span> datasets[model_windows][<span class="st">&quot;val&quot;</span>][source]</span>
+<span id="cb38-53"><a href="model-testing.html#cb38-53" tabindex="-1"></a>    test_y <span class="op">=</span> np.float32(datasets[model_windows][<span class="st">&quot;val&quot;</span>][<span class="st">&quot;phq&quot;</span>].values <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb38-54"><a href="model-testing.html#cb38-54" tabindex="-1"></a>    test_subs <span class="op">=</span> datasets[model_windows][<span class="st">&quot;val&quot;</span>][<span class="st">&quot;subs&quot;</span>].values</span>
+<span id="cb38-55"><a href="model-testing.html#cb38-55" tabindex="-1"></a>    <span class="cf">if</span> source <span class="op">==</span> <span class="st">&quot;phq_lag1&quot;</span>:</span>
+<span id="cb38-56"><a href="model-testing.html#cb38-56" tabindex="-1"></a>      <span class="co"># one-column DataFrame -&gt; (rows, 1 timestep, 1 feature), as in training</span></span>
+<span id="cb38-57"><a href="model-testing.html#cb38-57" tabindex="-1"></a>      test_x <span class="op">=</span> test_x.to_numpy().reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb38-58"><a href="model-testing.html#cb38-58" tabindex="-1"></a></span>
+<span id="cb38-59"><a href="model-testing.html#cb38-59" tabindex="-1"></a>    <span class="co"># --- Load models and predict ---</span></span>
+<span id="cb38-60"><a href="model-testing.html#cb38-60" tabindex="-1"></a>    all_predictions <span class="op">=</span> pd.DataFrame()</span>
+<span id="cb38-61"><a href="model-testing.html#cb38-61" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">11</span>):</span>
+<span id="cb38-62"><a href="model-testing.html#cb38-62" tabindex="-1"></a>      model <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb38-63"><a href="model-testing.html#cb38-63" tabindex="-1"></a>      <span class="cf">try</span>:</span>
+<span id="cb38-64"><a href="model-testing.html#cb38-64" tabindex="-1"></a>        model_path <span class="op">=</span> RESULTS_DIR <span class="op">/</span> <span class="ss">f&#39;model_</span><span class="sc">{</span>model_windows<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>source<span class="sc">}</span><span class="ss">_fold_</span><span class="sc">{</span>i<span class="sc">}{</span>SUFFIX<span class="sc">}</span><span class="ss">.keras&#39;</span></span>
+<span id="cb38-65"><a href="model-testing.html#cb38-65" tabindex="-1"></a>        <span class="co"># Load the model</span></span>
+<span id="cb38-66"><a href="model-testing.html#cb38-66" tabindex="-1"></a>        model <span class="op">=</span> tf.keras.models.load_model(model_path, <span class="bu">compile</span><span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb38-67"><a href="model-testing.html#cb38-67" tabindex="-1"></a></span>
+<span id="cb38-68"><a href="model-testing.html#cb38-68" tabindex="-1"></a>        <span class="co"># Get predictions</span></span>
+<span id="cb38-69"><a href="model-testing.html#cb38-69" tabindex="-1"></a>        predicted_vals <span class="op">=</span> model.predict(test_x, verbose<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb38-70"><a href="model-testing.html#cb38-70" tabindex="-1"></a></span>
+<span id="cb38-71"><a href="model-testing.html#cb38-71" tabindex="-1"></a>        <span class="co"># Create a temporary DataFrame for this fold&#39;s results</span></span>
+<span id="cb38-72"><a href="model-testing.html#cb38-72" tabindex="-1"></a>        temp_preds <span class="op">=</span> pd.DataFrame()</span>
+<span id="cb38-73"><a href="model-testing.html#cb38-73" tabindex="-1"></a>        temp_preds[<span class="st">&#39;predicted&#39;</span>] <span class="op">=</span> predicted_vals.flatten()</span>
+<span id="cb38-74"><a href="model-testing.html#cb38-74" tabindex="-1"></a>        temp_preds[<span class="st">&#39;actual&#39;</span>] <span class="op">=</span> test_y.flatten()</span>
+<span id="cb38-75"><a href="model-testing.html#cb38-75" tabindex="-1"></a>        temp_preds[<span class="st">&#39;model&#39;</span>] <span class="op">=</span> model_windows</span>
+<span id="cb38-76"><a href="model-testing.html#cb38-76" tabindex="-1"></a>        temp_preds[<span class="st">&#39;source&#39;</span>] <span class="op">=</span> source</span>
+<span id="cb38-77"><a href="model-testing.html#cb38-77" tabindex="-1"></a>        temp_preds[<span class="st">&#39;fold&#39;</span>] <span class="op">=</span> i</span>
+<span id="cb38-78"><a href="model-testing.html#cb38-78" tabindex="-1"></a>        temp_preds[<span class="st">&#39;sub_id&#39;</span>] <span class="op">=</span> test_subs.flatten()</span>
+<span id="cb38-79"><a href="model-testing.html#cb38-79" tabindex="-1"></a></span>
+<span id="cb38-80"><a href="model-testing.html#cb38-80" tabindex="-1"></a>        <span class="co"># Append the DataFrame to initial one</span></span>
+<span id="cb38-81"><a href="model-testing.html#cb38-81" tabindex="-1"></a>        all_predictions <span class="op">=</span> pd.concat([all_predictions, temp_preds], ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb38-82"><a href="model-testing.html#cb38-82" tabindex="-1"></a></span>
+<span id="cb38-83"><a href="model-testing.html#cb38-83" tabindex="-1"></a>      <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:</span>
+<span id="cb38-84"><a href="model-testing.html#cb38-84" tabindex="-1"></a>        failed.append((model_windows, source, i, <span class="bu">repr</span>(e)))</span>
+<span id="cb38-85"><a href="model-testing.html#cb38-85" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;Could not load/predict model for fold </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">, model </span><span class="sc">{</span>model_windows<span class="sc">}</span><span class="ss">, source </span><span class="sc">{</span>source<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb38-86"><a href="model-testing.html#cb38-86" tabindex="-1"></a>      <span class="cf">finally</span>:</span>
+<span id="cb38-87"><a href="model-testing.html#cb38-87" tabindex="-1"></a>        <span class="kw">del</span> model</span>
+<span id="cb38-88"><a href="model-testing.html#cb38-88" tabindex="-1"></a>        tf.keras.backend.clear_session()</span>
+<span id="cb38-89"><a href="model-testing.html#cb38-89" tabindex="-1"></a>        gc.collect()</span>
+<span id="cb38-90"><a href="model-testing.html#cb38-90" tabindex="-1"></a></span>
+<span id="cb38-91"><a href="model-testing.html#cb38-91" tabindex="-1"></a>    all_results.append(all_predictions)</span></code></pre></div>
 <pre><code>## Running week for ema data...
+## 14153
+## 14315
+## 14315
+## 14315
+## 14315
+## 14315
+## 14315
+## 14315
+## 14315
+## 14315
 ## Running week for epa data...
+## 14315
+## 14315
+## 14315
+## 14315
+## 14315
+## 14315
+## 14315
+## 14315
+## 14315
+## 14315
 ## Running week for all data...
+## 14315
+## 14315
+## 14315
+## 14315
+## 14315
+## 14315
+## 14315
+## 14315
+## 14315
+## 14315
 ## Running week for phq_lag1 data...
+## 4587
+## 4587
+## 4587
+## 4587
+## 4587
+## 4587
+## 4587
+## 4587
+## 4587
+## 4587
 ## Running day for ema data...
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
 ## Running day for epa data...
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
 ## Running day for all data...
-## Running day for phq_lag1 data...</code></pre>
-<div class="sourceCode" id="cb33"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb33-1"><a href="model-testing.html#cb33-1" tabindex="-1"></a></span>
-<span id="cb33-2"><a href="model-testing.html#cb33-2" tabindex="-1"></a>        <span class="co"># Save the predictions</span></span>
-<span id="cb33-3"><a href="model-testing.html#cb33-3" tabindex="-1"></a>    <span class="co">#all_predictions.to_csv(f&#39;../results/results_testing_{model_windows}_{source}.csv&#39;, index=False)</span></span></code></pre></div>
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## Running day for phq_lag1 data...
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086
+## 14086</code></pre>
+<div class="sourceCode" id="cb40"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb40-1"><a href="model-testing.html#cb40-1" tabindex="-1"></a><span class="co"># --- Save everything that was scored ---</span></span>
+<span id="cb40-2"><a href="model-testing.html#cb40-2" tabindex="-1"></a>test_predictions <span class="op">=</span> pd.concat(all_results, ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb40-3"><a href="model-testing.html#cb40-3" tabindex="-1"></a>test_predictions.to_csv(RESULTS_DIR <span class="op">/</span> <span class="ss">f&quot;results_testing</span><span class="sc">{</span>SUFFIX<span class="sc">}</span><span class="ss">.csv&quot;</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb40-4"><a href="model-testing.html#cb40-4" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Saved </span><span class="sc">{</span><span class="bu">len</span>(test_predictions)<span class="sc">}</span><span class="ss"> test predictions.&quot;</span>)</span></code></pre></div>
+<pre><code>## Saved 1161120 test predictions.</code></pre>
+<div class="sourceCode" id="cb42"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb42-1"><a href="model-testing.html#cb42-1" tabindex="-1"></a></span>
+<span id="cb42-2"><a href="model-testing.html#cb42-2" tabindex="-1"></a><span class="co"># Fail loudly if any of the 80 (window x source x fold) models was not scored</span></span>
+<span id="cb42-3"><a href="model-testing.html#cb42-3" tabindex="-1"></a><span class="cf">if</span> failed:</span>
+<span id="cb42-4"><a href="model-testing.html#cb42-4" tabindex="-1"></a>  <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="bu">len</span>(failed)<span class="sc">}</span><span class="ss"> model(s) could not be scored, e.g. </span><span class="sc">{</span>failed[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
 </div>
-<div id="shap-estimate" class="section level2 hasAnchor" number="3.2">
-<h2><span class="header-section-number">3.2</span> SHAP Estimate<a href="model-testing.html#shap-estimate" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Here we estimated the SHAP values. Code is commented because it takes forever to run, and I don’t want to redo this everytime I am knitting the notebooks.</p>
-<div class="sourceCode" id="cb34"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb34-1"><a href="model-testing.html#cb34-1" tabindex="-1"></a><span class="co"># # Set up arrays and dfs for results</span></span>
-<span id="cb34-2"><a href="model-testing.html#cb34-2" tabindex="-1"></a><span class="co"># models = [&#39;day&#39;, &#39;week&#39;]</span></span>
-<span id="cb34-3"><a href="model-testing.html#cb34-3" tabindex="-1"></a><span class="co"># sources = [&#39;all&#39;, &#39;ema&#39;, &#39;epa&#39;]</span></span>
-<span id="cb34-4"><a href="model-testing.html#cb34-4" tabindex="-1"></a><span class="co"># </span></span>
-<span id="cb34-5"><a href="model-testing.html#cb34-5" tabindex="-1"></a><span class="co"># </span></span>
-<span id="cb34-6"><a href="model-testing.html#cb34-6" tabindex="-1"></a><span class="co"># </span></span>
-<span id="cb34-7"><a href="model-testing.html#cb34-7" tabindex="-1"></a><span class="co"># # Run loops</span></span>
-<span id="cb34-8"><a href="model-testing.html#cb34-8" tabindex="-1"></a><span class="co"># for model_windows in models:</span></span>
-<span id="cb34-9"><a href="model-testing.html#cb34-9" tabindex="-1"></a><span class="co">#   for source in sources:</span></span>
-<span id="cb34-10"><a href="model-testing.html#cb34-10" tabindex="-1"></a><span class="co">#       print(f&quot;Processing SHAP values for model: {model_windows}, source: {source}&quot;)</span></span>
-<span id="cb34-11"><a href="model-testing.html#cb34-11" tabindex="-1"></a><span class="co">#       # Load data</span></span>
-<span id="cb34-12"><a href="model-testing.html#cb34-12" tabindex="-1"></a><span class="co">#       train_x = pd.read_pickle(f&#39;../data/{model_windows}_train_{source}_new.pickle&#39;)</span></span>
-<span id="cb34-13"><a href="model-testing.html#cb34-13" tabindex="-1"></a><span class="co">#       test_x = pd.read_pickle(f&#39;../data/{model_windows}_val_{source}_new.pickle&#39;)</span></span>
-<span id="cb34-14"><a href="model-testing.html#cb34-14" tabindex="-1"></a><span class="co">#       test_y = np.float32(pd.read_pickle(f&#39;../data/{model_windows}_val_phq_new.pickle&#39;) + 1)</span></span>
-<span id="cb34-15"><a href="model-testing.html#cb34-15" tabindex="-1"></a><span class="co">#       vars = pd.read_pickle(f&#39;../data/vars_{source}_new.pickle&#39;).flatten()</span></span>
-<span id="cb34-16"><a href="model-testing.html#cb34-16" tabindex="-1"></a><span class="co">#   </span></span>
-<span id="cb34-17"><a href="model-testing.html#cb34-17" tabindex="-1"></a><span class="co">#       # Load models</span></span>
-<span id="cb34-18"><a href="model-testing.html#cb34-18" tabindex="-1"></a><span class="co">#       all_shaps = pd.DataFrame()</span></span>
-<span id="cb34-19"><a href="model-testing.html#cb34-19" tabindex="-1"></a><span class="co">#       for  i in range(1,11):</span></span>
-<span id="cb34-20"><a href="model-testing.html#cb34-20" tabindex="-1"></a><span class="co">#           print(f&quot;  Fold {i}&quot;)</span></span>
-<span id="cb34-21"><a href="model-testing.html#cb34-21" tabindex="-1"></a><span class="co">#           # Fit the models and get the predictions</span></span>
-<span id="cb34-22"><a href="model-testing.html#cb34-22" tabindex="-1"></a><span class="co">#           model = tf.keras.models.load_model(f&#39;../results/model_{model_windows}_{source}_fold_{i}.keras&#39;, compile=False)</span></span>
-<span id="cb34-23"><a href="model-testing.html#cb34-23" tabindex="-1"></a><span class="co">#           predicted_vals = model.predict(test_x)</span></span>
-<span id="cb34-24"><a href="model-testing.html#cb34-24" tabindex="-1"></a><span class="co">#    </span></span>
-<span id="cb34-25"><a href="model-testing.html#cb34-25" tabindex="-1"></a><span class="co">#           # Run the shap explainer</span></span>
-<span id="cb34-26"><a href="model-testing.html#cb34-26" tabindex="-1"></a><span class="co">#           background = shap.sample(train_x, 1000)</span></span>
-<span id="cb34-27"><a href="model-testing.html#cb34-27" tabindex="-1"></a><span class="co">#           explainer = shap.GradientExplainer(model, background)</span></span>
-<span id="cb34-28"><a href="model-testing.html#cb34-28" tabindex="-1"></a><span class="co">#           explanation = explainer(test_x)</span></span>
-<span id="cb34-29"><a href="model-testing.html#cb34-29" tabindex="-1"></a><span class="co">#           explanation.feature_names = vars</span></span>
-<span id="cb34-30"><a href="model-testing.html#cb34-30" tabindex="-1"></a><span class="co">#    </span></span>
-<span id="cb34-31"><a href="model-testing.html#cb34-31" tabindex="-1"></a><span class="co">#           # Extract SHAP values</span></span>
-<span id="cb34-32"><a href="model-testing.html#cb34-32" tabindex="-1"></a><span class="co">#           shap_values = explanation.values[:,:,:,0]</span></span>
-<span id="cb34-33"><a href="model-testing.html#cb34-33" tabindex="-1"></a><span class="co">#           # Reshape the SHAP values to a 2D array</span></span>
-<span id="cb34-34"><a href="model-testing.html#cb34-34" tabindex="-1"></a><span class="co">#           reshaped = shap_values.reshape(-1, shap_values.shape[-1])</span></span>
-<span id="cb34-35"><a href="model-testing.html#cb34-35" tabindex="-1"></a><span class="co">#           # Create sample and step indices</span></span>
-<span id="cb34-36"><a href="model-testing.html#cb34-36" tabindex="-1"></a><span class="co">#           num_samples, num_steps, num_features = shap_values.shape</span></span>
-<span id="cb34-37"><a href="model-testing.html#cb34-37" tabindex="-1"></a><span class="co">#           sample_idx = np.repeat(np.arange(num_samples), num_steps)</span></span>
-<span id="cb34-38"><a href="model-testing.html#cb34-38" tabindex="-1"></a><span class="co">#           step_idx = np.tile(np.arange(num_steps), num_samples)</span></span>
-<span id="cb34-39"><a href="model-testing.html#cb34-39" tabindex="-1"></a><span class="co">#    </span></span>
-<span id="cb34-40"><a href="model-testing.html#cb34-40" tabindex="-1"></a><span class="co">#           # Build DataFrame</span></span>
-<span id="cb34-41"><a href="model-testing.html#cb34-41" tabindex="-1"></a><span class="co">#           shap_df = pd.DataFrame(reshaped, columns=vars)</span></span>
-<span id="cb34-42"><a href="model-testing.html#cb34-42" tabindex="-1"></a><span class="co">#           shap_df[&#39;sample&#39;] = sample_idx</span></span>
-<span id="cb34-43"><a href="model-testing.html#cb34-43" tabindex="-1"></a><span class="co">#           shap_df[&#39;step&#39;] = step_idx</span></span>
-<span id="cb34-44"><a href="model-testing.html#cb34-44" tabindex="-1"></a><span class="co">#           shap_df[&#39;fold&#39;] = i</span></span>
-<span id="cb34-45"><a href="model-testing.html#cb34-45" tabindex="-1"></a><span class="co">#           shap_df[&#39;source&#39;] = source  </span></span>
-<span id="cb34-46"><a href="model-testing.html#cb34-46" tabindex="-1"></a><span class="co">#           shap_df[&#39;model&#39;] = model_windows</span></span>
-<span id="cb34-47"><a href="model-testing.html#cb34-47" tabindex="-1"></a><span class="co">#    </span></span>
-<span id="cb34-48"><a href="model-testing.html#cb34-48" tabindex="-1"></a><span class="co">#           # Append to master</span></span>
-<span id="cb34-49"><a href="model-testing.html#cb34-49" tabindex="-1"></a><span class="co">#           all_shaps = pd.concat([all_shaps, shap_df], ignore_index=True)</span></span>
-<span id="cb34-50"><a href="model-testing.html#cb34-50" tabindex="-1"></a><span class="co">#           # Save the SHAP values</span></span>
-<span id="cb34-51"><a href="model-testing.html#cb34-51" tabindex="-1"></a><span class="co">#       all_shaps.to_csv(f&#39;../results/shap_values_{model_windows}_{source}.csv&#39;, index=False, )</span></span></code></pre></div>
+<div id="shap-estimate" class="section level2 hasAnchor" number="4.2">
+<h2><span class="header-section-number">4.2</span> SHAP Estimate<a href="model-testing.html#shap-estimate" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>We used the code below to estimate SHAP values using the cluster for efficiency. Similar to the training code, this only runs for the notebook.</p>
+<div class="sourceCode" id="cb43"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb43-1"><a href="model-testing.html#cb43-1" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb43-2"><a href="model-testing.html#cb43-2" tabindex="-1"></a><span class="im">import</span> argparse</span>
+<span id="cb43-3"><a href="model-testing.html#cb43-3" tabindex="-1"></a></span>
+<span id="cb43-4"><a href="model-testing.html#cb43-4" tabindex="-1"></a><span class="co"># Threads: use what Slurm gave the job (falls back to 12 when run outside Slurm).</span></span>
+<span id="cb43-5"><a href="model-testing.html#cb43-5" tabindex="-1"></a><span class="co"># Must be set BEFORE numpy / TensorFlow are imported.</span></span>
+<span id="cb43-6"><a href="model-testing.html#cb43-6" tabindex="-1"></a>N_THREADS <span class="op">=</span> <span class="bu">int</span>(os.environ.get(<span class="st">&quot;SLURM_CPUS_PER_TASK&quot;</span>, <span class="st">&quot;NUMBER_OF_PROCESSORS&quot;</span>))</span>
+<span id="cb43-7"><a href="model-testing.html#cb43-7" tabindex="-1"></a>os.environ.setdefault(<span class="st">&quot;OMP_NUM_THREADS&quot;</span>, <span class="bu">str</span>(N_THREADS))</span>
+<span id="cb43-8"><a href="model-testing.html#cb43-8" tabindex="-1"></a>os.environ.setdefault(<span class="st">&quot;TF_NUM_INTRAOP_THREADS&quot;</span>, <span class="bu">str</span>(N_THREADS))</span>
+<span id="cb43-9"><a href="model-testing.html#cb43-9" tabindex="-1"></a>os.environ.setdefault(<span class="st">&quot;TF_NUM_INTEROP_THREADS&quot;</span>, <span class="st">&quot;2&quot;</span>)</span>
+<span id="cb43-10"><a href="model-testing.html#cb43-10" tabindex="-1"></a></span>
+<span id="cb43-11"><a href="model-testing.html#cb43-11" tabindex="-1"></a><span class="co"># Import practical stuff</span></span>
+<span id="cb43-12"><a href="model-testing.html#cb43-12" tabindex="-1"></a><span class="im">import</span> gc</span>
+<span id="cb43-13"><a href="model-testing.html#cb43-13" tabindex="-1"></a><span class="im">import</span> time</span>
+<span id="cb43-14"><a href="model-testing.html#cb43-14" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb43-15"><a href="model-testing.html#cb43-15" tabindex="-1"></a><span class="co"># Import analysis stuff</span></span>
+<span id="cb43-16"><a href="model-testing.html#cb43-16" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb43-17"><a href="model-testing.html#cb43-17" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb43-18"><a href="model-testing.html#cb43-18" tabindex="-1"></a><span class="im">import</span> tensorflow <span class="im">as</span> tf</span>
+<span id="cb43-19"><a href="model-testing.html#cb43-19" tabindex="-1"></a><span class="im">import</span> shap</span>
+<span id="cb43-20"><a href="model-testing.html#cb43-20" tabindex="-1"></a><span class="co"># Import custom functions</span></span>
+<span id="cb43-21"><a href="model-testing.html#cb43-21" tabindex="-1"></a><span class="im">import</span> functions</span>
+<span id="cb43-22"><a href="model-testing.html#cb43-22" tabindex="-1"></a></span>
+<span id="cb43-23"><a href="model-testing.html#cb43-23" tabindex="-1"></a><span class="co"># Configure parallelism</span></span>
+<span id="cb43-24"><a href="model-testing.html#cb43-24" tabindex="-1"></a>tf.config.threading.set_intra_op_parallelism_threads(<span class="bu">int</span>(os.environ[<span class="st">&quot;TF_NUM_INTRAOP_THREADS&quot;</span>]))</span>
+<span id="cb43-25"><a href="model-testing.html#cb43-25" tabindex="-1"></a>tf.config.threading.set_inter_op_parallelism_threads(<span class="bu">int</span>(os.environ[<span class="st">&quot;TF_NUM_INTEROP_THREADS&quot;</span>]))</span>
+<span id="cb43-26"><a href="model-testing.html#cb43-26" tabindex="-1"></a></span>
+<span id="cb43-27"><a href="model-testing.html#cb43-27" tabindex="-1"></a><span class="co"># Which window(s) / source(s) to run. On the cluster, run one combination per job</span></span>
+<span id="cb43-28"><a href="model-testing.html#cb43-28" tabindex="-1"></a><span class="co"># (see run_shap.sh). With no arguments verything runs, as before.</span></span>
+<span id="cb43-29"><a href="model-testing.html#cb43-29" tabindex="-1"></a>parser <span class="op">=</span> argparse.ArgumentParser()</span>
+<span id="cb43-30"><a href="model-testing.html#cb43-30" tabindex="-1"></a>parser.add_argument(<span class="st">&quot;--day_week&quot;</span>, choices<span class="op">=</span>[<span class="st">&quot;day&quot;</span>, <span class="st">&quot;week&quot;</span>], default<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb43-31"><a href="model-testing.html#cb43-31" tabindex="-1"></a>parser.add_argument(<span class="st">&quot;--var&quot;</span>, choices<span class="op">=</span>[<span class="st">&quot;all&quot;</span>, <span class="st">&quot;ema&quot;</span>, <span class="st">&quot;epa&quot;</span>], default<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb43-32"><a href="model-testing.html#cb43-32" tabindex="-1"></a>parser.add_argument(<span class="st">&quot;--centered&quot;</span>, action<span class="op">=</span><span class="st">&quot;store_true&quot;</span>)</span>
+<span id="cb43-33"><a href="model-testing.html#cb43-33" tabindex="-1"></a>args, _ <span class="op">=</span> parser.parse_known_args()</span>
+<span id="cb43-34"><a href="model-testing.html#cb43-34" tabindex="-1"></a></span>
+<span id="cb43-35"><a href="model-testing.html#cb43-35" tabindex="-1"></a><span class="co"># Set-up parameters for SHAP to use</span></span>
+<span id="cb43-36"><a href="model-testing.html#cb43-36" tabindex="-1"></a>models <span class="op">=</span> [args.day_week] <span class="cf">if</span> args.day_week <span class="cf">else</span> [<span class="st">&quot;day&quot;</span>, <span class="st">&quot;week&quot;</span>]</span>
+<span id="cb43-37"><a href="model-testing.html#cb43-37" tabindex="-1"></a>sources <span class="op">=</span> [args.var] <span class="cf">if</span> args.var <span class="cf">else</span> [<span class="st">&quot;all&quot;</span>, <span class="st">&quot;ema&quot;</span>, <span class="st">&quot;epa&quot;</span>]</span>
+<span id="cb43-38"><a href="model-testing.html#cb43-38" tabindex="-1"></a>N_BACKGROUND <span class="op">=</span> <span class="bu">int</span>(os.environ.get(<span class="st">&quot;SHAP_N_BACKGROUND&quot;</span>, <span class="dv">50</span>))   <span class="co"># background rows drawn from TRAIN</span></span>
+<span id="cb43-39"><a href="model-testing.html#cb43-39" tabindex="-1"></a>N_SAMPLES <span class="op">=</span> <span class="bu">int</span>(os.environ.get(<span class="st">&quot;SHAP_NSAMPLES&quot;</span>, <span class="dv">100</span>))          <span class="co"># expected-gradient draws per row</span></span>
+<span id="cb43-40"><a href="model-testing.html#cb43-40" tabindex="-1"></a>SEED <span class="op">=</span> <span class="dv">666</span></span>
+<span id="cb43-41"><a href="model-testing.html#cb43-41" tabindex="-1"></a><span class="cf">if</span> centered:</span>
+<span id="cb43-42"><a href="model-testing.html#cb43-42" tabindex="-1"></a>  SUFFIX<span class="op">=</span><span class="st">&quot;_centered&quot;</span></span>
+<span id="cb43-43"><a href="model-testing.html#cb43-43" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb43-44"><a href="model-testing.html#cb43-44" tabindex="-1"></a>  SUFFIX <span class="op">=</span> <span class="st">&quot;_uncentered&quot;</span>              <span class="co"># We added this to avoid overwriting pre-revision analyses</span></span>
+<span id="cb43-45"><a href="model-testing.html#cb43-45" tabindex="-1"></a></span>
+<span id="cb43-46"><a href="model-testing.html#cb43-46" tabindex="-1"></a><span class="co"># Anchor paths. Works whether this script sits in the project folder itself (like the</span></span>
+<span id="cb43-47"><a href="model-testing.html#cb43-47" tabindex="-1"></a><span class="co"># tuning/training scripts on the cluster) or in a scripts/ subfolder (like on your PC).</span></span>
+<span id="cb43-48"><a href="model-testing.html#cb43-48" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb43-49"><a href="model-testing.html#cb43-49" tabindex="-1"></a>  BASE_DIR <span class="op">=</span> Path(<span class="va">__file__</span>).resolve().parent</span>
+<span id="cb43-50"><a href="model-testing.html#cb43-50" tabindex="-1"></a><span class="cf">except</span> <span class="pp">NameError</span>:</span>
+<span id="cb43-51"><a href="model-testing.html#cb43-51" tabindex="-1"></a>  BASE_DIR <span class="op">=</span> Path.cwd()</span>
+<span id="cb43-52"><a href="model-testing.html#cb43-52" tabindex="-1"></a>PROJECT_DIR <span class="op">=</span> BASE_DIR <span class="cf">if</span> (BASE_DIR <span class="op">/</span> <span class="st">&quot;data&quot;</span>).exists() <span class="cf">else</span> BASE_DIR.parent</span>
+<span id="cb43-53"><a href="model-testing.html#cb43-53" tabindex="-1"></a>DATA_DIR <span class="op">=</span> PROJECT_DIR <span class="op">/</span> <span class="st">&quot;data&quot;</span></span>
+<span id="cb43-54"><a href="model-testing.html#cb43-54" tabindex="-1"></a>RESULTS_DIR <span class="op">=</span> PROJECT_DIR <span class="op">/</span> <span class="st">&quot;results&quot;</span></span>
+<span id="cb43-55"><a href="model-testing.html#cb43-55" tabindex="-1"></a>PARTS_DIR <span class="op">=</span> RESULTS_DIR <span class="op">/</span> <span class="st">&quot;shap_parts&quot;</span>   <span class="co"># one file per fold, so a killed job can resume</span></span>
+<span id="cb43-56"><a href="model-testing.html#cb43-56" tabindex="-1"></a>PARTS_DIR.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb43-57"><a href="model-testing.html#cb43-57" tabindex="-1"></a></span>
+<span id="cb43-58"><a href="model-testing.html#cb43-58" tabindex="-1"></a><span class="co"># Make a function to read model files we use later</span></span>
+<span id="cb43-59"><a href="model-testing.html#cb43-59" tabindex="-1"></a><span class="kw">def</span> model_file(window, source, fold):</span>
+<span id="cb43-60"><a href="model-testing.html#cb43-60" tabindex="-1"></a>  <span class="cf">return</span> RESULTS_DIR <span class="op">/</span> <span class="ss">f&quot;model_</span><span class="sc">{</span>window<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>source<span class="sc">}</span><span class="ss">_fold_</span><span class="sc">{</span>fold<span class="sc">}{</span>SUFFIX<span class="sc">}</span><span class="ss">.keras&quot;</span></span>
+<span id="cb43-61"><a href="model-testing.html#cb43-61" tabindex="-1"></a></span>
+<span id="cb43-62"><a href="model-testing.html#cb43-62" tabindex="-1"></a></span>
+<span id="cb43-63"><a href="model-testing.html#cb43-63" tabindex="-1"></a><span class="co"># Double check all models exist</span></span>
+<span id="cb43-64"><a href="model-testing.html#cb43-64" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;TensorFlow </span><span class="sc">{</span>tf<span class="sc">.</span>__version__<span class="sc">}</span><span class="ss"> | shap </span><span class="sc">{</span>shap<span class="sc">.</span>__version__<span class="sc">}</span><span class="ss"> | </span><span class="sc">{</span>N_THREADS<span class="sc">}</span><span class="ss"> threads&quot;</span>)</span>
+<span id="cb43-65"><a href="model-testing.html#cb43-65" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Project folder: </span><span class="sc">{</span>PROJECT_DIR<span class="sc">}</span><span class="ss"> | running </span><span class="sc">{</span>models<span class="sc">}</span><span class="ss"> x </span><span class="sc">{</span>sources<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb43-66"><a href="model-testing.html#cb43-66" tabindex="-1"></a>expected <span class="op">=</span> [model_file(w, s, i) <span class="cf">for</span> w <span class="kw">in</span> models <span class="cf">for</span> s <span class="kw">in</span> sources <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">11</span>)]</span>
+<span id="cb43-67"><a href="model-testing.html#cb43-67" tabindex="-1"></a>missing <span class="op">=</span> [p <span class="cf">for</span> p <span class="kw">in</span> expected <span class="cf">if</span> <span class="kw">not</span> p.exists()]</span>
+<span id="cb43-68"><a href="model-testing.html#cb43-68" tabindex="-1"></a><span class="cf">if</span> missing:</span>
+<span id="cb43-69"><a href="model-testing.html#cb43-69" tabindex="-1"></a>  <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(</span>
+<span id="cb43-70"><a href="model-testing.html#cb43-70" tabindex="-1"></a>    <span class="ss">f&quot;</span><span class="sc">{</span><span class="bu">len</span>(missing)<span class="sc">}</span><span class="ss"> of </span><span class="sc">{</span><span class="bu">len</span>(expected)<span class="sc">}</span><span class="ss"> model files do not exist. First missing: </span><span class="sc">{</span>missing[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> | &quot;</span></span>
+<span id="cb43-71"><a href="model-testing.html#cb43-71" tabindex="-1"></a>    <span class="ss">f&quot;current working directory: </span><span class="sc">{</span>Path<span class="sc">.</span>cwd()<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb43-72"><a href="model-testing.html#cb43-72" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;All </span><span class="sc">{</span><span class="bu">len</span>(expected)<span class="sc">}</span><span class="ss"> model files exist.&quot;</span>)</span>
+<span id="cb43-73"><a href="model-testing.html#cb43-73" tabindex="-1"></a></span>
+<span id="cb43-74"><a href="model-testing.html#cb43-74" tabindex="-1"></a><span class="co"># Path to data. Process using functions (same as we do in test set now)</span></span>
+<span id="cb43-75"><a href="model-testing.html#cb43-75" tabindex="-1"></a>df_features_mix <span class="op">=</span> pd.read_csv(DATA_DIR <span class="op">/</span> <span class="st">&quot;df_features_imputed.csv&quot;</span>)</span>
+<span id="cb43-76"><a href="model-testing.html#cb43-76" tabindex="-1"></a>ids_training <span class="op">=</span> pd.read_csv(DATA_DIR <span class="op">/</span> <span class="st">&quot;imputed_training.csv&quot;</span>)[[<span class="st">&quot;external_id&quot;</span>]].drop_duplicates()</span>
+<span id="cb43-77"><a href="model-testing.html#cb43-77" tabindex="-1"></a>ids_testing <span class="op">=</span> pd.read_csv(DATA_DIR <span class="op">/</span> <span class="st">&quot;imputed_testing.csv&quot;</span>)[[<span class="st">&quot;external_id&quot;</span>]].drop_duplicates()</span>
+<span id="cb43-78"><a href="model-testing.html#cb43-78" tabindex="-1"></a>datasets <span class="op">=</span> functions.build_datasets(df_features_mix, ids_training, ids_testing)</span>
+<span id="cb43-79"><a href="model-testing.html#cb43-79" tabindex="-1"></a></span>
+<span id="cb43-80"><a href="model-testing.html#cb43-80" tabindex="-1"></a><span class="co"># Function to apply feature names for easier shap visualization</span></span>
+<span id="cb43-81"><a href="model-testing.html#cb43-81" tabindex="-1"></a><span class="kw">def</span> to_long(arr, feature_names, test_ids, fold, source, window, kind):</span>
+<span id="cb43-82"><a href="model-testing.html#cb43-82" tabindex="-1"></a>  <span class="co">&quot;&quot;&quot;(n, T, F) array -&gt; long table with one row per (sample, timestep).&quot;&quot;&quot;</span></span>
+<span id="cb43-83"><a href="model-testing.html#cb43-83" tabindex="-1"></a>  n, T, F <span class="op">=</span> arr.shape</span>
+<span id="cb43-84"><a href="model-testing.html#cb43-84" tabindex="-1"></a>  <span class="cf">assert</span> F <span class="op">==</span> <span class="bu">len</span>(feature_names), <span class="ss">f&quot;</span><span class="sc">{</span>F<span class="sc">}</span><span class="ss"> columns in array vs </span><span class="sc">{</span><span class="bu">len</span>(feature_names)<span class="sc">}</span><span class="ss"> feature names&quot;</span></span>
+<span id="cb43-85"><a href="model-testing.html#cb43-85" tabindex="-1"></a>  out <span class="op">=</span> pd.DataFrame(arr.reshape(n <span class="op">*</span> T, F), columns<span class="op">=</span>feature_names)</span>
+<span id="cb43-86"><a href="model-testing.html#cb43-86" tabindex="-1"></a>  out[<span class="st">&quot;subid&quot;</span>] <span class="op">=</span> np.repeat(test_ids, T)</span>
+<span id="cb43-87"><a href="model-testing.html#cb43-87" tabindex="-1"></a>  out[<span class="st">&quot;sample_idx&quot;</span>] <span class="op">=</span> np.repeat(np.arange(n), T)   <span class="co"># row position in datasets[window][&quot;val&quot;][&quot;full&quot;]</span></span>
+<span id="cb43-88"><a href="model-testing.html#cb43-88" tabindex="-1"></a>  out[<span class="st">&quot;step_id&quot;</span>] <span class="op">=</span> np.tile(np.arange(<span class="dv">1</span>, T <span class="op">+</span> <span class="dv">1</span>), n)</span>
+<span id="cb43-89"><a href="model-testing.html#cb43-89" tabindex="-1"></a>  out[<span class="st">&quot;fold&quot;</span>] <span class="op">=</span> fold</span>
+<span id="cb43-90"><a href="model-testing.html#cb43-90" tabindex="-1"></a>  out[<span class="st">&quot;source&quot;</span>] <span class="op">=</span> source</span>
+<span id="cb43-91"><a href="model-testing.html#cb43-91" tabindex="-1"></a>  out[<span class="st">&quot;model&quot;</span>] <span class="op">=</span> window</span>
+<span id="cb43-92"><a href="model-testing.html#cb43-92" tabindex="-1"></a>  out[<span class="st">&quot;type&quot;</span>] <span class="op">=</span> kind</span>
+<span id="cb43-93"><a href="model-testing.html#cb43-93" tabindex="-1"></a>  <span class="cf">return</span> out</span>
+<span id="cb43-94"><a href="model-testing.html#cb43-94" tabindex="-1"></a></span>
+<span id="cb43-95"><a href="model-testing.html#cb43-95" tabindex="-1"></a></span>
+<span id="cb43-96"><a href="model-testing.html#cb43-96" tabindex="-1"></a><span class="co"># Run SHAP estimation across all folds, in a loop</span></span>
+<span id="cb43-97"><a href="model-testing.html#cb43-97" tabindex="-1"></a><span class="cf">for</span> window <span class="kw">in</span> models:</span>
+<span id="cb43-98"><a href="model-testing.html#cb43-98" tabindex="-1"></a>  <span class="cf">for</span> source <span class="kw">in</span> sources:</span>
+<span id="cb43-99"><a href="model-testing.html#cb43-99" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Running </span><span class="sc">{</span>window<span class="sc">}</span><span class="ss"> / </span><span class="sc">{</span>source<span class="sc">}</span><span class="ss"> ...&quot;</span>, flush<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb43-100"><a href="model-testing.html#cb43-100" tabindex="-1"></a></span>
+<span id="cb43-101"><a href="model-testing.html#cb43-101" tabindex="-1"></a>    <span class="co"># Per-(window, source) data. Background comes from TRAIN, explained rows are the </span><span class="al">TEST</span><span class="co"> set.</span></span>
+<span id="cb43-102"><a href="model-testing.html#cb43-102" tabindex="-1"></a>    train_x <span class="op">=</span> datasets[window][<span class="st">&quot;train&quot;</span>][source]</span>
+<span id="cb43-103"><a href="model-testing.html#cb43-103" tabindex="-1"></a>    test_x <span class="op">=</span> datasets[window][<span class="st">&quot;val&quot;</span>][source]</span>
+<span id="cb43-104"><a href="model-testing.html#cb43-104" tabindex="-1"></a>    test_ids <span class="op">=</span> datasets[window][<span class="st">&quot;val&quot;</span>][<span class="st">&quot;subs&quot;</span>].values.ravel()</span>
+<span id="cb43-105"><a href="model-testing.html#cb43-105" tabindex="-1"></a>    feature_names <span class="op">=</span> datasets[<span class="ss">f&quot;</span><span class="sc">{</span>source<span class="sc">}</span><span class="ss">_vars&quot;</span>]</span>
+<span id="cb43-106"><a href="model-testing.html#cb43-106" tabindex="-1"></a>    <span class="cf">assert</span> test_x.shape[<span class="dv">2</span>] <span class="op">==</span> <span class="bu">len</span>(feature_names)</span>
+<span id="cb43-107"><a href="model-testing.html#cb43-107" tabindex="-1"></a></span>
+<span id="cb43-108"><a href="model-testing.html#cb43-108" tabindex="-1"></a>    shap_parts, value_parts <span class="op">=</span> [], []</span>
+<span id="cb43-109"><a href="model-testing.html#cb43-109" tabindex="-1"></a>    <span class="cf">for</span> fold <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">11</span>):</span>
+<span id="cb43-110"><a href="model-testing.html#cb43-110" tabindex="-1"></a>      part_file <span class="op">=</span> PARTS_DIR <span class="op">/</span> <span class="ss">f&quot;shap_</span><span class="sc">{</span>window<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>source<span class="sc">}</span><span class="ss">_fold</span><span class="sc">{</span>fold<span class="sc">}{</span>SUFFIX<span class="sc">}</span><span class="ss">.feather&quot;</span></span>
+<span id="cb43-111"><a href="model-testing.html#cb43-111" tabindex="-1"></a></span>
+<span id="cb43-112"><a href="model-testing.html#cb43-112" tabindex="-1"></a>      <span class="co"># Resume: a fold finished by an earlier (timed-out) job is loaded, not recomputed</span></span>
+<span id="cb43-113"><a href="model-testing.html#cb43-113" tabindex="-1"></a>      <span class="cf">if</span> part_file.exists():</span>
+<span id="cb43-114"><a href="model-testing.html#cb43-114" tabindex="-1"></a>        shap_parts.append(pd.read_feather(part_file))</span>
+<span id="cb43-115"><a href="model-testing.html#cb43-115" tabindex="-1"></a>        value_parts.append(to_long(test_x, feature_names, test_ids, fold, source, window, <span class="st">&quot;feature&quot;</span>))</span>
+<span id="cb43-116"><a href="model-testing.html#cb43-116" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;  fold </span><span class="sc">{</span>fold<span class="sc">}</span><span class="ss">/10 already done, loaded from </span><span class="sc">{</span>part_file<span class="sc">.</span>name<span class="sc">}</span><span class="ss">&quot;</span>, flush<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb43-117"><a href="model-testing.html#cb43-117" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb43-118"><a href="model-testing.html#cb43-118" tabindex="-1"></a></span>
+<span id="cb43-119"><a href="model-testing.html#cb43-119" tabindex="-1"></a>      t0 <span class="op">=</span> time.time()</span>
+<span id="cb43-120"><a href="model-testing.html#cb43-120" tabindex="-1"></a>      <span class="co"># GradientExplainer is stochastic -&gt; seed per fold so reruns are identical</span></span>
+<span id="cb43-121"><a href="model-testing.html#cb43-121" tabindex="-1"></a>      np.random.seed(SEED <span class="op">+</span> fold)</span>
+<span id="cb43-122"><a href="model-testing.html#cb43-122" tabindex="-1"></a>      tf.random.set_seed(SEED <span class="op">+</span> fold)</span>
+<span id="cb43-123"><a href="model-testing.html#cb43-123" tabindex="-1"></a></span>
+<span id="cb43-124"><a href="model-testing.html#cb43-124" tabindex="-1"></a>      model <span class="op">=</span> tf.keras.models.load_model(model_file(window, source, fold), <span class="bu">compile</span><span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb43-125"><a href="model-testing.html#cb43-125" tabindex="-1"></a></span>
+<span id="cb43-126"><a href="model-testing.html#cb43-126" tabindex="-1"></a>      background <span class="op">=</span> shap.sample(train_x, <span class="bu">min</span>(N_BACKGROUND, <span class="bu">len</span>(train_x)), random_state<span class="op">=</span>SEED <span class="op">+</span> fold)</span>
+<span id="cb43-127"><a href="model-testing.html#cb43-127" tabindex="-1"></a>      explainer <span class="op">=</span> shap.GradientExplainer(model, background)</span>
+<span id="cb43-128"><a href="model-testing.html#cb43-128" tabindex="-1"></a>      sv <span class="op">=</span> explainer(test_x, nsamples<span class="op">=</span>N_SAMPLES).values      <span class="co"># (n, T, F, 1) for a single-output model</span></span>
+<span id="cb43-129"><a href="model-testing.html#cb43-129" tabindex="-1"></a>      <span class="cf">if</span> sv.ndim <span class="op">==</span> <span class="dv">4</span>:</span>
+<span id="cb43-130"><a href="model-testing.html#cb43-130" tabindex="-1"></a>        sv <span class="op">=</span> sv[..., <span class="dv">0</span>]                                      <span class="co"># -&gt; (n, T, F)</span></span>
+<span id="cb43-131"><a href="model-testing.html#cb43-131" tabindex="-1"></a>      <span class="cf">assert</span> sv.shape <span class="op">==</span> test_x.shape, (sv.shape, test_x.shape)</span>
+<span id="cb43-132"><a href="model-testing.html#cb43-132" tabindex="-1"></a></span>
+<span id="cb43-133"><a href="model-testing.html#cb43-133" tabindex="-1"></a>      shap_long <span class="op">=</span> to_long(sv, feature_names, test_ids, fold, source, window, <span class="st">&quot;shap&quot;</span>)</span>
+<span id="cb43-134"><a href="model-testing.html#cb43-134" tabindex="-1"></a>      shap_long.to_feather(part_file)</span>
+<span id="cb43-135"><a href="model-testing.html#cb43-135" tabindex="-1"></a>      shap_parts.append(shap_long)</span>
+<span id="cb43-136"><a href="model-testing.html#cb43-136" tabindex="-1"></a>      value_parts.append(to_long(test_x, feature_names, test_ids, fold, source, window, <span class="st">&quot;feature&quot;</span>))</span>
+<span id="cb43-137"><a href="model-testing.html#cb43-137" tabindex="-1"></a>      <span class="bu">print</span>(<span class="ss">f&quot;  fold </span><span class="sc">{</span>fold<span class="sc">}</span><span class="ss">/10 done in </span><span class="sc">{</span>(time.time() <span class="op">-</span> t0) <span class="op">/</span> <span class="dv">60</span><span class="sc">:.1f}</span><span class="ss"> min&quot;</span>, flush<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb43-138"><a href="model-testing.html#cb43-138" tabindex="-1"></a></span>
+<span id="cb43-139"><a href="model-testing.html#cb43-139" tabindex="-1"></a>      <span class="kw">del</span> model, explainer</span>
+<span id="cb43-140"><a href="model-testing.html#cb43-140" tabindex="-1"></a>      tf.keras.backend.clear_session()</span>
+<span id="cb43-141"><a href="model-testing.html#cb43-141" tabindex="-1"></a>      gc.collect()</span>
+<span id="cb43-142"><a href="model-testing.html#cb43-142" tabindex="-1"></a></span>
+<span id="cb43-143"><a href="model-testing.html#cb43-143" tabindex="-1"></a>    pd.concat(shap_parts, ignore_index<span class="op">=</span><span class="va">True</span>).to_feather(</span>
+<span id="cb43-144"><a href="model-testing.html#cb43-144" tabindex="-1"></a>      RESULTS_DIR <span class="op">/</span> <span class="ss">f&quot;shap_values_</span><span class="sc">{</span>window<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>source<span class="sc">}{</span>SUFFIX<span class="sc">}</span><span class="ss">.feather&quot;</span>)</span>
+<span id="cb43-145"><a href="model-testing.html#cb43-145" tabindex="-1"></a>    pd.concat(value_parts, ignore_index<span class="op">=</span><span class="va">True</span>).to_feather(</span>
+<span id="cb43-146"><a href="model-testing.html#cb43-146" tabindex="-1"></a>      RESULTS_DIR <span class="op">/</span> <span class="ss">f&quot;feature_values_</span><span class="sc">{</span>window<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>source<span class="sc">}{</span>SUFFIX<span class="sc">}</span><span class="ss">.feather&quot;</span>)</span>
+<span id="cb43-147"><a href="model-testing.html#cb43-147" tabindex="-1"></a>    <span class="kw">del</span> shap_parts, value_parts</span>
+<span id="cb43-148"><a href="model-testing.html#cb43-148" tabindex="-1"></a>    gc.collect()</span>
+<span id="cb43-149"><a href="model-testing.html#cb43-149" tabindex="-1"></a></span>
+<span id="cb43-150"><a href="model-testing.html#cb43-150" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Done.&quot;</span>)</span></code></pre></div>
 
 </div>
 </div>
@@ -344,7 +579,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
           </div>
         </div>
       </div>
-<a href="data-prep.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="model-training.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
 <a href="results.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
     </div>
   </div>

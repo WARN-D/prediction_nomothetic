@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study</title>
   <meta name="description" content="Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study" />
-  <meta name="generator" content="bookdown 0.45 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="Rayyan Tutunji" />
 
 
-<meta name="date" content="2025-11-05" />
+<meta name="date" content="2026-11-26" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -155,37 +155,56 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="2.2.1" data-path="data-prep.html"><a href="data-prep.html#demographics"><i class="fa fa-check"></i><b>2.2.1</b> Demographics</a></li>
 <li class="chapter" data-level="2.2.2" data-path="data-prep.html"><a href="data-prep.html#compliance-rates"><i class="fa fa-check"></i><b>2.2.2</b> Compliance Rates</a></li>
 <li class="chapter" data-level="2.2.3" data-path="data-prep.html"><a href="data-prep.html#feature-correlations"><i class="fa fa-check"></i><b>2.2.3</b> Feature Correlations</a></li>
+<li class="chapter" data-level="2.2.4" data-path="data-prep.html"><a href="data-prep.html#phq-92-descriptives"><i class="fa fa-check"></i><b>2.2.4</b> PHQ-9/2 Descriptives</a></li>
 </ul></li>
 <li class="chapter" data-level="2.3" data-path="data-prep.html"><a href="data-prep.html#imputation"><i class="fa fa-check"></i><b>2.3</b> Imputation</a></li>
 <li class="chapter" data-level="2.4" data-path="data-prep.html"><a href="data-prep.html#dataset-creation"><i class="fa fa-check"></i><b>2.4</b> Dataset Creation</a>
 <ul>
 <li class="chapter" data-level="2.4.1" data-path="data-prep.html"><a href="data-prep.html#weekly-data"><i class="fa fa-check"></i><b>2.4.1</b> Weekly Data</a></li>
 <li class="chapter" data-level="2.4.2" data-path="data-prep.html"><a href="data-prep.html#daily-data"><i class="fa fa-check"></i><b>2.4.2</b> Daily Data</a></li>
+<li class="chapter" data-level="2.4.3" data-path="data-prep.html"><a href="data-prep.html#dataset-export"><i class="fa fa-check"></i><b>2.4.3</b> Dataset Export</a></li>
 </ul></li>
-<li class="chapter" data-level="2.5" data-path="data-prep.html"><a href="data-prep.html#dataset-export"><i class="fa fa-check"></i><b>2.5</b> Dataset Export</a></li>
 </ul></li>
-<li class="chapter" data-level="3" data-path="model-testing.html"><a href="model-testing.html"><i class="fa fa-check"></i><b>3</b> Model Testing</a>
+<li class="chapter" data-level="3" data-path="model-training.html"><a href="model-training.html"><i class="fa fa-check"></i><b>3</b> Model Training</a>
 <ul>
-<li class="chapter" data-level="3.1" data-path="model-testing.html"><a href="model-testing.html#model-predictions"><i class="fa fa-check"></i><b>3.1</b> Model Predictions</a></li>
-<li class="chapter" data-level="3.2" data-path="model-testing.html"><a href="model-testing.html#shap-estimate"><i class="fa fa-check"></i><b>3.2</b> SHAP Estimate</a></li>
+<li class="chapter" data-level="3.1" data-path="model-training.html"><a href="model-training.html#python-functions"><i class="fa fa-check"></i><b>3.1</b> Python Functions</a></li>
+<li class="chapter" data-level="3.2" data-path="model-training.html"><a href="model-training.html#hyperparameter-tuning"><i class="fa fa-check"></i><b>3.2</b> Hyperparameter Tuning</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="model-training.html"><a href="model-training.html#within-subject-centered-data"><i class="fa fa-check"></i><b>3.2.1</b> Within-subject centered data</a></li>
+<li class="chapter" data-level="3.2.2" data-path="model-training.html"><a href="model-training.html#between-subject-centered-data"><i class="fa fa-check"></i><b>3.2.2</b> Between-subject centered data</a></li>
 </ul></li>
-<li class="chapter" data-level="4" data-path="results.html"><a href="results.html"><i class="fa fa-check"></i><b>4</b> Results</a>
+<li class="chapter" data-level="3.3" data-path="model-training.html"><a href="model-training.html#model-training-via-10-fold-cv"><i class="fa fa-check"></i><b>3.3</b> Model Training via 10-fold CV</a>
 <ul>
-<li class="chapter" data-level="4.1" data-path="results.html"><a href="results.html#model-performance"><i class="fa fa-check"></i><b>4.1</b> Model Performance</a>
-<ul>
-<li class="chapter" data-level="4.1.1" data-path="results.html"><a href="results.html#training-cv"><i class="fa fa-check"></i><b>4.1.1</b> Training CV</a></li>
-<li class="chapter" data-level="4.1.2" data-path="results.html"><a href="results.html#test-data"><i class="fa fa-check"></i><b>4.1.2</b> Test Data</a></li>
-<li class="chapter" data-level="4.1.3" data-path="results.html"><a href="results.html#full-results"><i class="fa fa-check"></i><b>4.1.3</b> Full Results</a></li>
+<li class="chapter" data-level="3.3.1" data-path="model-training.html"><a href="model-training.html#within-subject-centering"><i class="fa fa-check"></i><b>3.3.1</b> Within-subject centering</a></li>
+<li class="chapter" data-level="3.3.2" data-path="model-training.html"><a href="model-training.html#between-subject-centering"><i class="fa fa-check"></i><b>3.3.2</b> Between-subject centering</a></li>
 </ul></li>
-<li class="chapter" data-level="4.2" data-path="results.html"><a href="results.html#idiographic-model-performance"><i class="fa fa-check"></i><b>4.2</b> Idiographic Model Performance</a></li>
-<li class="chapter" data-level="4.3" data-path="results.html"><a href="results.html#shap"><i class="fa fa-check"></i><b>4.3</b> SHAP</a>
-<ul>
-<li class="chapter" data-level="4.3.1" data-path="results.html"><a href="results.html#top-10-daily"><i class="fa fa-check"></i><b>4.3.1</b> Top 10 Daily</a></li>
-<li class="chapter" data-level="4.3.2" data-path="results.html"><a href="results.html#top-10-weekly"><i class="fa fa-check"></i><b>4.3.2</b> Top 10 Weekly</a></li>
+<li class="chapter" data-level="3.4" data-path="model-training.html"><a href="model-training.html#baseline-model"><i class="fa fa-check"></i><b>3.4</b> Baseline Model</a></li>
 </ul></li>
-<li class="chapter" data-level="4.4" data-path="results.html"><a href="results.html#supp-analysis"><i class="fa fa-check"></i><b>4.4</b> Supp Analysis</a>
+<li class="chapter" data-level="4" data-path="model-testing.html"><a href="model-testing.html"><i class="fa fa-check"></i><b>4</b> Model Testing</a>
 <ul>
-<li class="chapter" data-level="4.4.1" data-path="results.html"><a href="results.html#phq-9-autoregressive-model"><i class="fa fa-check"></i><b>4.4.1</b> PHQ-9 Autoregressive Model</a></li>
+<li class="chapter" data-level="4.1" data-path="model-testing.html"><a href="model-testing.html#model-testing-1"><i class="fa fa-check"></i><b>4.1</b> Model Testing</a></li>
+<li class="chapter" data-level="4.2" data-path="model-testing.html"><a href="model-testing.html#shap-estimate"><i class="fa fa-check"></i><b>4.2</b> SHAP Estimate</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="results.html"><a href="results.html"><i class="fa fa-check"></i><b>5</b> Results</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="results.html"><a href="results.html#model-performance"><i class="fa fa-check"></i><b>5.1</b> Model Performance</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="results.html"><a href="results.html#daily-results"><i class="fa fa-check"></i><b>5.1.1</b> Daily Results</a></li>
+<li class="chapter" data-level="5.1.2" data-path="results.html"><a href="results.html#weekly-results"><i class="fa fa-check"></i><b>5.1.2</b> Weekly Results</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="results.html"><a href="results.html#idiographic-model-performance"><i class="fa fa-check"></i><b>5.2</b> Idiographic Model Performance</a></li>
+<li class="chapter" data-level="5.3" data-path="results.html"><a href="results.html#shap"><i class="fa fa-check"></i><b>5.3</b> SHAP</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="results.html"><a href="results.html#data-prep-1"><i class="fa fa-check"></i><b>5.3.1</b> Data Prep</a></li>
+<li class="chapter" data-level="5.3.2" data-path="results.html"><a href="results.html#plotting-functions"><i class="fa fa-check"></i><b>5.3.2</b> Plotting Functions</a></li>
+<li class="chapter" data-level="5.3.3" data-path="results.html"><a href="results.html#top-10-daily"><i class="fa fa-check"></i><b>5.3.3</b> Top 10 Daily</a></li>
+<li class="chapter" data-level="5.3.4" data-path="results.html"><a href="results.html#top-10-weekly"><i class="fa fa-check"></i><b>5.3.4</b> Top 10 Weekly</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="results.html"><a href="results.html#supp-analysis"><i class="fa fa-check"></i><b>5.4</b> Supp Analysis</a>
+<ul>
+<li class="chapter" data-level="5.4.1" data-path="results.html"><a href="results.html#phq-9-autoregressive-model"><i class="fa fa-check"></i><b>5.4.1</b> PHQ-9 Autoregressive Model</a></li>
+<li class="chapter" data-level="5.4.2" data-path="results.html"><a href="results.html#daily-within-subject-shap"><i class="fa fa-check"></i><b>5.4.2</b> Daily Within-Subject SHAP</a></li>
+<li class="chapter" data-level="5.4.3" data-path="results.html"><a href="results.html#weekly-within-subject-shap"><i class="fa fa-check"></i><b>5.4.3</b> Weekly Within-Subject SHAP</a></li>
 </ul></li>
 </ul></li>
 </ul>
@@ -208,14 +227,13 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="header">
 <h1 class="title">Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study</h1>
 <p class="author"><em>Rayyan Tutunji</em></p>
-<p class="date"><em>2025-11-05</em></p>
+<p class="date"><em>2026-11-26</em></p>
 </div>
 <div id="introduction" class="section level1 hasAnchor" number="1">
 <h1><span class="header-section-number">1</span> Introduction<a href="introduction.html#introduction" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-<p>This is the notebook accompanying the preprint/publication <a href="https://osf.io/preprints/osf/hbtre_v2"><strong>Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study</strong></a>. The notebook contains three main sections.</p>
-<p>Parts 2 and 4 are coded in <code>R</code>, with part 3 run in <code>python</code>. In 2, the data preparation and processing is carried out. The descriptive statistics that are used in the paper are also done in this part.</p>
-<p>Between section 2 and 3, code is run on the HPC ALICE cluster of Leiden University. This process is not integrated into the notebook, but is provided as a <a href="https://github.com/WARN-D/prediction_nomothetic/tree/master/scripts/alice">code in the repository</a>.</p>
-<p>The results of the model calibration and cross-validation are carried out using the code under section 3 in <code>python</code>. Here we also generate the SHAP values. All this is saved into <em>.csv</em> files that we use for the end results/figures which are presented in section 4, in <code>R</code> again.</p>
+<p>This is the notebook accompanying the preprint/publication <a href="https://osf.io/preprints/osf/hbtre_v2"><strong>Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study</strong></a>. The notebook contains five main sections.</p>
+<p>In <strong>Chapter 2</strong>, the data preparation and processing is carried out. The descriptive statistics that are used in the paper are also found in this part. <strong>Chapter 3</strong> contains the code used to tune and train the models. This code is not run in the notebook, but rather the HPC ALICE cluster of Leiden University. It is provided within this notebook to make it easier to follow and understand the code. <strong>Chapters 4 and 5</strong> are coded in <code>R</code> notebooks, which include <code>python</code> code chunks (in Chapter 4) and <code>R</code> code chunks (in Chapter 5).</p>
+<p>The results of the model calibration and cross-validation are carried out using the code under Chapter 4 in <code>python</code>. Here we also generate the SHAP values. All this is saved into <em>.csv</em> files that we use for the end results/figures which are presented in Chapter 5, in <code>R</code> again.</p>
 
 </div>
             </section>

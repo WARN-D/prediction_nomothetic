@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>3 Model Training | Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study</title>
+  <meta name="description" content="3 Model Training | Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="3 Model Training | Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="3 Model Training | Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study" />
+  
+  
+  
+
+<meta name="author" content="Rayyan Tutunji" />
+
+
+<meta name="date" content="2026-11-26" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="data-prep.html"/>
+<link rel="next" href="model-testing.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet" />
+<script src="libs/pagedtable-1.1/js/pagedtable.js"></script>
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="1" data-path="introduction.html"><a href="introduction.html"><i class="fa fa-check"></i><b>1</b> Introduction</a></li>
+<li class="chapter" data-level="2" data-path="data-prep.html"><a href="data-prep.html"><i class="fa fa-check"></i><b>2</b> Data Prep</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="data-prep.html"><a href="data-prep.html#processing"><i class="fa fa-check"></i><b>2.1</b> Processing</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="data-prep.html"><a href="data-prep.html#daily-features"><i class="fa fa-check"></i><b>2.1.1</b> Daily Features</a></li>
+<li class="chapter" data-level="2.1.2" data-path="data-prep.html"><a href="data-prep.html#morningevening-features"><i class="fa fa-check"></i><b>2.1.2</b> Morning/Evening Features</a></li>
+<li class="chapter" data-level="2.1.3" data-path="data-prep.html"><a href="data-prep.html#weekly-features"><i class="fa fa-check"></i><b>2.1.3</b> Weekly Features</a></li>
+<li class="chapter" data-level="2.1.4" data-path="data-prep.html"><a href="data-prep.html#compliance-estimates"><i class="fa fa-check"></i><b>2.1.4</b> Compliance Estimates</a></li>
+<li class="chapter" data-level="2.1.5" data-path="data-prep.html"><a href="data-prep.html#data-merger"><i class="fa fa-check"></i><b>2.1.5</b> Data Merger</a></li>
+</ul></li>
+<li class="chapter" data-level="2.2" data-path="data-prep.html"><a href="data-prep.html#descriptives"><i class="fa fa-check"></i><b>2.2</b> Descriptives</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="data-prep.html"><a href="data-prep.html#demographics"><i class="fa fa-check"></i><b>2.2.1</b> Demographics</a></li>
+<li class="chapter" data-level="2.2.2" data-path="data-prep.html"><a href="data-prep.html#compliance-rates"><i class="fa fa-check"></i><b>2.2.2</b> Compliance Rates</a></li>
+<li class="chapter" data-level="2.2.3" data-path="data-prep.html"><a href="data-prep.html#feature-correlations"><i class="fa fa-check"></i><b>2.2.3</b> Feature Correlations</a></li>
+<li class="chapter" data-level="2.2.4" data-path="data-prep.html"><a href="data-prep.html#phq-92-descriptives"><i class="fa fa-check"></i><b>2.2.4</b> PHQ-9/2 Descriptives</a></li>
+</ul></li>
+<li class="chapter" data-level="2.3" data-path="data-prep.html"><a href="data-prep.html#imputation"><i class="fa fa-check"></i><b>2.3</b> Imputation</a></li>
+<li class="chapter" data-level="2.4" data-path="data-prep.html"><a href="data-prep.html#dataset-creation"><i class="fa fa-check"></i><b>2.4</b> Dataset Creation</a>
+<ul>
+<li class="chapter" data-level="2.4.1" data-path="data-prep.html"><a href="data-prep.html#weekly-data"><i class="fa fa-check"></i><b>2.4.1</b> Weekly Data</a></li>
+<li class="chapter" data-level="2.4.2" data-path="data-prep.html"><a href="data-prep.html#daily-data"><i class="fa fa-check"></i><b>2.4.2</b> Daily Data</a></li>
+<li class="chapter" data-level="2.4.3" data-path="data-prep.html"><a href="data-prep.html#dataset-export"><i class="fa fa-check"></i><b>2.4.3</b> Dataset Export</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="model-training.html"><a href="model-training.html"><i class="fa fa-check"></i><b>3</b> Model Training</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="model-training.html"><a href="model-training.html#python-functions"><i class="fa fa-check"></i><b>3.1</b> Python Functions</a></li>
+<li class="chapter" data-level="3.2" data-path="model-training.html"><a href="model-training.html#hyperparameter-tuning"><i class="fa fa-check"></i><b>3.2</b> Hyperparameter Tuning</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="model-training.html"><a href="model-training.html#within-subject-centered-data"><i class="fa fa-check"></i><b>3.2.1</b> Within-subject centered data</a></li>
+<li class="chapter" data-level="3.2.2" data-path="model-training.html"><a href="model-training.html#between-subject-centered-data"><i class="fa fa-check"></i><b>3.2.2</b> Between-subject centered data</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path="model-training.html"><a href="model-training.html#model-training-via-10-fold-cv"><i class="fa fa-check"></i><b>3.3</b> Model Training via 10-fold CV</a>
+<ul>
+<li class="chapter" data-level="3.3.1" data-path="model-training.html"><a href="model-training.html#within-subject-centering"><i class="fa fa-check"></i><b>3.3.1</b> Within-subject centering</a></li>
+<li class="chapter" data-level="3.3.2" data-path="model-training.html"><a href="model-training.html#between-subject-centering"><i class="fa fa-check"></i><b>3.3.2</b> Between-subject centering</a></li>
+</ul></li>
+<li class="chapter" data-level="3.4" data-path="model-training.html"><a href="model-training.html#baseline-model"><i class="fa fa-check"></i><b>3.4</b> Baseline Model</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="model-testing.html"><a href="model-testing.html"><i class="fa fa-check"></i><b>4</b> Model Testing</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="model-testing.html"><a href="model-testing.html#model-testing-1"><i class="fa fa-check"></i><b>4.1</b> Model Testing</a></li>
+<li class="chapter" data-level="4.2" data-path="model-testing.html"><a href="model-testing.html#shap-estimate"><i class="fa fa-check"></i><b>4.2</b> SHAP Estimate</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="results.html"><a href="results.html"><i class="fa fa-check"></i><b>5</b> Results</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="results.html"><a href="results.html#model-performance"><i class="fa fa-check"></i><b>5.1</b> Model Performance</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="results.html"><a href="results.html#daily-results"><i class="fa fa-check"></i><b>5.1.1</b> Daily Results</a></li>
+<li class="chapter" data-level="5.1.2" data-path="results.html"><a href="results.html#weekly-results"><i class="fa fa-check"></i><b>5.1.2</b> Weekly Results</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="results.html"><a href="results.html#idiographic-model-performance"><i class="fa fa-check"></i><b>5.2</b> Idiographic Model Performance</a></li>
+<li class="chapter" data-level="5.3" data-path="results.html"><a href="results.html#shap"><i class="fa fa-check"></i><b>5.3</b> SHAP</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="results.html"><a href="results.html#data-prep-1"><i class="fa fa-check"></i><b>5.3.1</b> Data Prep</a></li>
+<li class="chapter" data-level="5.3.2" data-path="results.html"><a href="results.html#plotting-functions"><i class="fa fa-check"></i><b>5.3.2</b> Plotting Functions</a></li>
+<li class="chapter" data-level="5.3.3" data-path="results.html"><a href="results.html#top-10-daily"><i class="fa fa-check"></i><b>5.3.3</b> Top 10 Daily</a></li>
+<li class="chapter" data-level="5.3.4" data-path="results.html"><a href="results.html#top-10-weekly"><i class="fa fa-check"></i><b>5.3.4</b> Top 10 Weekly</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="results.html"><a href="results.html#supp-analysis"><i class="fa fa-check"></i><b>5.4</b> Supp Analysis</a>
+<ul>
+<li class="chapter" data-level="5.4.1" data-path="results.html"><a href="results.html#phq-9-autoregressive-model"><i class="fa fa-check"></i><b>5.4.1</b> PHQ-9 Autoregressive Model</a></li>
+<li class="chapter" data-level="5.4.2" data-path="results.html"><a href="results.html#daily-within-subject-shap"><i class="fa fa-check"></i><b>5.4.2</b> Daily Within-Subject SHAP</a></li>
+<li class="chapter" data-level="5.4.3" data-path="results.html"><a href="results.html#weekly-within-subject-shap"><i class="fa fa-check"></i><b>5.4.3</b> Weekly Within-Subject SHAP</a></li>
+</ul></li>
+</ul></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Integrating ecological momentary and passive sensing data to improve depression severity prediction: insights from the WARN-D study</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="model-training" class="section level1 hasAnchor" number="3">
+<h1><span class="header-section-number">3</span> Model Training<a href="model-training.html#model-training" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>To improve accessibility of the notebook, and the ability to interpret the code, we also include the python scripts used on the cluster. These scripts include functions, hyperparameter tuning, the model training, and the baseline model estimation. We first do the hyperparemeter tuning, followed by the model training, and finally the extra baseline models using a simple LASSO regression.</p>
+<div id="python-functions" class="section level2 hasAnchor" number="3.1">
+<h2><span class="header-section-number">3.1</span> Python Functions<a href="model-training.html#python-functions" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="hyperparameter-tuning" class="section level2 hasAnchor" number="3.2">
+<h2><span class="header-section-number">3.2</span> Hyperparameter Tuning<a href="model-training.html#hyperparameter-tuning" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="within-subject-centered-data" class="section level3 hasAnchor" number="3.2.1">
+<h3><span class="header-section-number">3.2.1</span> Within-subject centered data<a href="model-training.html#within-subject-centered-data" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb33"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb33-1"><a href="model-training.html#cb33-1" tabindex="-1"></a><span class="co"># -*- coding: utf-8 -*-</span></span>
+<span id="cb33-2"><a href="model-training.html#cb33-2" tabindex="-1"></a><span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb33-3"><a href="model-training.html#cb33-3" tabindex="-1"></a><span class="co">WARN-D Keras Tuning Script</span></span>
+<span id="cb33-4"><a href="model-training.html#cb33-4" tabindex="-1"></a><span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb33-5"><a href="model-training.html#cb33-5" tabindex="-1"></a></span>
+<span id="cb33-6"><a href="model-training.html#cb33-6" tabindex="-1"></a><span class="co"># For logging and loading files</span></span>
+<span id="cb33-7"><a href="model-training.html#cb33-7" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb33-8"><a href="model-training.html#cb33-8" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb33-9"><a href="model-training.html#cb33-9" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb33-10"><a href="model-training.html#cb33-10" tabindex="-1"></a><span class="im">import</span> datetime</span>
+<span id="cb33-11"><a href="model-training.html#cb33-11" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb33-12"><a href="model-training.html#cb33-12" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb33-13"><a href="model-training.html#cb33-13" tabindex="-1"></a><span class="im">import</span> argparse</span>
+<span id="cb33-14"><a href="model-training.html#cb33-14" tabindex="-1"></a></span>
+<span id="cb33-15"><a href="model-training.html#cb33-15" tabindex="-1"></a><span class="co"># ML Libs</span></span>
+<span id="cb33-16"><a href="model-training.html#cb33-16" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> preprocessing  </span>
+<span id="cb33-17"><a href="model-training.html#cb33-17" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> model_selection</span>
+<span id="cb33-18"><a href="model-training.html#cb33-18" tabindex="-1"></a><span class="im">import</span> tensorflow <span class="im">as</span> tf</span>
+<span id="cb33-19"><a href="model-training.html#cb33-19" tabindex="-1"></a><span class="im">from</span> tensorflow.keras.layers <span class="im">import</span> Input, LSTM, Dense, Flatten, TimeDistributed</span>
+<span id="cb33-20"><a href="model-training.html#cb33-20" tabindex="-1"></a><span class="im">from</span> tensorflow.keras.models <span class="im">import</span> Model</span>
+<span id="cb33-21"><a href="model-training.html#cb33-21" tabindex="-1"></a><span class="im">import</span> keras</span>
+<span id="cb33-22"><a href="model-training.html#cb33-22" tabindex="-1"></a><span class="im">import</span> keras_tuner  </span>
+<span id="cb33-23"><a href="model-training.html#cb33-23" tabindex="-1"></a></span>
+<span id="cb33-24"><a href="model-training.html#cb33-24" tabindex="-1"></a></span>
+<span id="cb33-25"><a href="model-training.html#cb33-25" tabindex="-1"></a><span class="co"># Parse command line arguments</span></span>
+<span id="cb33-26"><a href="model-training.html#cb33-26" tabindex="-1"></a>parser <span class="op">=</span> argparse.ArgumentParser()</span>
+<span id="cb33-27"><a href="model-training.html#cb33-27" tabindex="-1"></a>parser.add_argument(<span class="st">&quot;--day_week&quot;</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">str</span>, required<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb33-28"><a href="model-training.html#cb33-28" tabindex="-1"></a>parser.add_argument(<span class="st">&quot;--var&quot;</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">str</span>, choices<span class="op">=</span>[<span class="st">&quot;ema&quot;</span>, <span class="st">&quot;epa&quot;</span>, <span class="st">&quot;all&quot;</span>], required<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb33-29"><a href="model-training.html#cb33-29" tabindex="-1"></a>args <span class="op">=</span> parser.parse_args()</span>
+<span id="cb33-30"><a href="model-training.html#cb33-30" tabindex="-1"></a><span class="co"># Get arguments</span></span>
+<span id="cb33-31"><a href="model-training.html#cb33-31" tabindex="-1"></a>day_week <span class="op">=</span> args.day_week</span>
+<span id="cb33-32"><a href="model-training.html#cb33-32" tabindex="-1"></a>var <span class="op">=</span> args.var</span>
+<span id="cb33-33"><a href="model-training.html#cb33-33" tabindex="-1"></a></span>
+<span id="cb33-34"><a href="model-training.html#cb33-34" tabindex="-1"></a><span class="co"># Ensure GPUs are visible</span></span>
+<span id="cb33-35"><a href="model-training.html#cb33-35" tabindex="-1"></a>gpus <span class="op">=</span> tf.config.list_physical_devices(<span class="st">&#39;GPU&#39;</span>)</span>
+<span id="cb33-36"><a href="model-training.html#cb33-36" tabindex="-1"></a><span class="cf">if</span> gpus:</span>
+<span id="cb33-37"><a href="model-training.html#cb33-37" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb33-38"><a href="model-training.html#cb33-38" tabindex="-1"></a>        <span class="cf">for</span> gpu <span class="kw">in</span> gpus:</span>
+<span id="cb33-39"><a href="model-training.html#cb33-39" tabindex="-1"></a>            tf.config.experimental.set_memory_growth(gpu, <span class="va">True</span>)</span>
+<span id="cb33-40"><a href="model-training.html#cb33-40" tabindex="-1"></a>        logical_gpus <span class="op">=</span> tf.config.list_logical_devices(<span class="st">&#39;GPU&#39;</span>)</span>
+<span id="cb33-41"><a href="model-training.html#cb33-41" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="bu">len</span>(gpus)<span class="sc">}</span><span class="ss"> Physical GPUs, </span><span class="sc">{</span><span class="bu">len</span>(logical_gpus)<span class="sc">}</span><span class="ss"> Logical GPUs&quot;</span>)</span>
+<span id="cb33-42"><a href="model-training.html#cb33-42" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">RuntimeError</span> <span class="im">as</span> e:</span>
+<span id="cb33-43"><a href="model-training.html#cb33-43" tabindex="-1"></a>        <span class="bu">print</span>(e)</span>
+<span id="cb33-44"><a href="model-training.html#cb33-44" tabindex="-1"></a></span>
+<span id="cb33-45"><a href="model-training.html#cb33-45" tabindex="-1"></a><span class="co"># Model function</span></span>
+<span id="cb33-46"><a href="model-training.html#cb33-46" tabindex="-1"></a><span class="kw">def</span> build_model(hp, x):</span>
+<span id="cb33-47"><a href="model-training.html#cb33-47" tabindex="-1"></a></span>
+<span id="cb33-48"><a href="model-training.html#cb33-48" tabindex="-1"></a>    <span class="co"># Input layer</span></span>
+<span id="cb33-49"><a href="model-training.html#cb33-49" tabindex="-1"></a>    feature_input <span class="op">=</span> Input(shape<span class="op">=</span>(x.shape[<span class="dv">1</span>], x.shape[<span class="dv">2</span>]), name<span class="op">=</span><span class="st">&quot;feature_input&quot;</span>)</span>
+<span id="cb33-50"><a href="model-training.html#cb33-50" tabindex="-1"></a></span>
+<span id="cb33-51"><a href="model-training.html#cb33-51" tabindex="-1"></a>    <span class="co"># Number of LSTM layers to use</span></span>
+<span id="cb33-52"><a href="model-training.html#cb33-52" tabindex="-1"></a>    num_layers <span class="op">=</span> hp.Int(<span class="st">&quot;num_lstm_layers&quot;</span>, min_value<span class="op">=</span><span class="dv">1</span>, max_value<span class="op">=</span><span class="dv">4</span>, step<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb33-53"><a href="model-training.html#cb33-53" tabindex="-1"></a>    feature_model <span class="op">=</span> feature_input</span>
+<span id="cb33-54"><a href="model-training.html#cb33-54" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(num_layers):</span>
+<span id="cb33-55"><a href="model-training.html#cb33-55" tabindex="-1"></a>        units <span class="op">=</span> <span class="bu">int</span>(hp.Int(<span class="ss">f&quot;units_</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">&quot;</span>, min_value<span class="op">=</span><span class="dv">8</span>, max_value<span class="op">=</span><span class="dv">128</span>, step<span class="op">=</span><span class="dv">2</span>, sampling<span class="op">=</span><span class="st">&#39;log&#39;</span>))</span>
+<span id="cb33-56"><a href="model-training.html#cb33-56" tabindex="-1"></a>        dropout <span class="op">=</span> hp.Float(<span class="ss">f&quot;dp_</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">&quot;</span>, min_value<span class="op">=</span><span class="fl">0.0</span>, max_value<span class="op">=</span><span class="fl">0.5</span>, step<span class="op">=</span><span class="fl">0.1</span>)</span>
+<span id="cb33-57"><a href="model-training.html#cb33-57" tabindex="-1"></a>        l2 <span class="op">=</span> hp.Float(<span class="ss">f&quot;l2_</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">&quot;</span>, min_value<span class="op">=</span><span class="fl">0.0</span>, max_value<span class="op">=</span><span class="fl">0.5</span>, step<span class="op">=</span><span class="fl">0.1</span>)</span>
+<span id="cb33-58"><a href="model-training.html#cb33-58" tabindex="-1"></a>        return_seq <span class="op">=</span> i <span class="op">&lt;</span> num_layers <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb33-59"><a href="model-training.html#cb33-59" tabindex="-1"></a></span>
+<span id="cb33-60"><a href="model-training.html#cb33-60" tabindex="-1"></a>        lstm_layer <span class="op">=</span> LSTM(units<span class="op">=</span>units,</span>
+<span id="cb33-61"><a href="model-training.html#cb33-61" tabindex="-1"></a>                          dropout<span class="op">=</span>dropout,</span>
+<span id="cb33-62"><a href="model-training.html#cb33-62" tabindex="-1"></a>                          kernel_regularizer<span class="op">=</span>tf.keras.regularizers.l2(l2),</span>
+<span id="cb33-63"><a href="model-training.html#cb33-63" tabindex="-1"></a>                          return_sequences<span class="op">=</span>return_seq)</span>
+<span id="cb33-64"><a href="model-training.html#cb33-64" tabindex="-1"></a></span>
+<span id="cb33-65"><a href="model-training.html#cb33-65" tabindex="-1"></a>        feature_model <span class="op">=</span> lstm_layer(feature_model)</span>
+<span id="cb33-66"><a href="model-training.html#cb33-66" tabindex="-1"></a></span>
+<span id="cb33-67"><a href="model-training.html#cb33-67" tabindex="-1"></a>    <span class="co"># Output layer activation based on task type</span></span>
+<span id="cb33-68"><a href="model-training.html#cb33-68" tabindex="-1"></a>    output <span class="op">=</span> Dense(units<span class="op">=</span><span class="dv">1</span> ,activation <span class="op">=</span> hp.Choice(<span class="st">&#39;activation_0&#39;</span>, values<span class="op">=</span>[<span class="st">&#39;relu&#39;</span>, <span class="st">&#39;exponential&#39;</span>, <span class="st">&#39;sigmoid&#39;</span>]))(feature_model)</span>
+<span id="cb33-69"><a href="model-training.html#cb33-69" tabindex="-1"></a></span>
+<span id="cb33-70"><a href="model-training.html#cb33-70" tabindex="-1"></a>    model <span class="op">=</span> Model(inputs<span class="op">=</span>feature_input, outputs<span class="op">=</span>output)</span>
+<span id="cb33-71"><a href="model-training.html#cb33-71" tabindex="-1"></a></span>
+<span id="cb33-72"><a href="model-training.html#cb33-72" tabindex="-1"></a>    <span class="co"># Compile</span></span>
+<span id="cb33-73"><a href="model-training.html#cb33-73" tabindex="-1"></a>    learning_rate <span class="op">=</span> hp.Float(<span class="st">&quot;learning_rate&quot;</span>, min_value<span class="op">=</span><span class="fl">0.0005</span>, max_value<span class="op">=</span><span class="fl">0.1</span>, step<span class="op">=</span><span class="fl">0.0005</span>)</span>
+<span id="cb33-74"><a href="model-training.html#cb33-74" tabindex="-1"></a>    model.<span class="bu">compile</span>(</span>
+<span id="cb33-75"><a href="model-training.html#cb33-75" tabindex="-1"></a>        loss<span class="op">=</span><span class="st">&#39;huber&#39;</span>,</span>
+<span id="cb33-76"><a href="model-training.html#cb33-76" tabindex="-1"></a>        optimizer<span class="op">=</span> tf.keras.optimizers.Adam(learning_rate, clipnorm<span class="op">=</span><span class="fl">1.0</span>), </span>
+<span id="cb33-77"><a href="model-training.html#cb33-77" tabindex="-1"></a>        metrics<span class="op">=</span>[<span class="st">&#39;mean_squared_error&#39;</span>, <span class="st">&#39;mean_absolute_error&#39;</span>, <span class="st">&#39;mean_absolute_percentage_error&#39;</span>]</span>
+<span id="cb33-78"><a href="model-training.html#cb33-78" tabindex="-1"></a>    )</span>
+<span id="cb33-79"><a href="model-training.html#cb33-79" tabindex="-1"></a>    <span class="cf">return</span> model</span>
+<span id="cb33-80"><a href="model-training.html#cb33-80" tabindex="-1"></a></span>
+<span id="cb33-81"><a href="model-training.html#cb33-81" tabindex="-1"></a></span>
+<span id="cb33-82"><a href="model-training.html#cb33-82" tabindex="-1"></a><span class="co"># Load data</span></span>
+<span id="cb33-83"><a href="model-training.html#cb33-83" tabindex="-1"></a>train_x <span class="op">=</span> pd.read_pickle(<span class="ss">f&#39;data/pickles/</span><span class="sc">{</span>day_week<span class="sc">}</span><span class="ss">_train_</span><span class="sc">{</span>var<span class="sc">}</span><span class="ss">.pickle&#39;</span>)</span>
+<span id="cb33-84"><a href="model-training.html#cb33-84" tabindex="-1"></a>train_y <span class="op">=</span> np.float32(pd.read_pickle(<span class="ss">f&#39;data/pickles/</span><span class="sc">{</span>day_week<span class="sc">}</span><span class="ss">_train_phq.pickle&#39;</span>) <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb33-85"><a href="model-training.html#cb33-85" tabindex="-1"></a>train_s <span class="op">=</span> pd.read_pickle(<span class="ss">f&#39;data/pickles/</span><span class="sc">{</span>day_week<span class="sc">}</span><span class="ss">_train_subs.pickle&#39;</span>)</span>
+<span id="cb33-86"><a href="model-training.html#cb33-86" tabindex="-1"></a>train_subs_fac <span class="op">=</span> preprocessing.LabelEncoder().fit_transform(train_s)</span>
+<span id="cb33-87"><a href="model-training.html#cb33-87" tabindex="-1"></a></span>
+<span id="cb33-88"><a href="model-training.html#cb33-88" tabindex="-1"></a></span>
+<span id="cb33-89"><a href="model-training.html#cb33-89" tabindex="-1"></a><span class="co"># Set up the HP search</span></span>
+<span id="cb33-90"><a href="model-training.html#cb33-90" tabindex="-1"></a>tuner <span class="op">=</span> keras_tuner.Hyperband(</span>
+<span id="cb33-91"><a href="model-training.html#cb33-91" tabindex="-1"></a>    hypermodel <span class="op">=</span> <span class="kw">lambda</span> hp: build_model(hp, train_x),</span>
+<span id="cb33-92"><a href="model-training.html#cb33-92" tabindex="-1"></a>    max_epochs <span class="op">=</span> <span class="dv">10000</span>,</span>
+<span id="cb33-93"><a href="model-training.html#cb33-93" tabindex="-1"></a>    executions_per_trial <span class="op">=</span> <span class="dv">2</span>,</span>
+<span id="cb33-94"><a href="model-training.html#cb33-94" tabindex="-1"></a>    seed <span class="op">=</span> <span class="dv">420</span>,</span>
+<span id="cb33-95"><a href="model-training.html#cb33-95" tabindex="-1"></a>    objective <span class="op">=</span> <span class="st">&quot;val_loss&quot;</span>,</span>
+<span id="cb33-96"><a href="model-training.html#cb33-96" tabindex="-1"></a>    overwrite <span class="op">=</span> <span class="va">False</span>, </span>
+<span id="cb33-97"><a href="model-training.html#cb33-97" tabindex="-1"></a>    directory <span class="op">=</span> <span class="st">&quot;/home/toutounjir/data1/project_nomothetic&quot;</span>,</span>
+<span id="cb33-98"><a href="model-training.html#cb33-98" tabindex="-1"></a>    project_name <span class="op">=</span> <span class="ss">f&quot;results/hb_</span><span class="sc">{</span>day_week<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>var<span class="sc">}</span><span class="ss">&quot;</span></span>
+<span id="cb33-99"><a href="model-training.html#cb33-99" tabindex="-1"></a>    )</span>
+<span id="cb33-100"><a href="model-training.html#cb33-100" tabindex="-1"></a></span>
+<span id="cb33-101"><a href="model-training.html#cb33-101" tabindex="-1"></a></span>
+<span id="cb33-102"><a href="model-training.html#cb33-102" tabindex="-1"></a><span class="co"># Set callbacks</span></span>
+<span id="cb33-103"><a href="model-training.html#cb33-103" tabindex="-1"></a>log_path <span class="op">=</span> Path(<span class="ss">f&quot;/home/toutounjir/data1/project_nomothetic/logs/hb_</span><span class="sc">{</span>day_week<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>var<span class="sc">}</span><span class="ss">/fit&quot;</span>)</span>
+<span id="cb33-104"><a href="model-training.html#cb33-104" tabindex="-1"></a>log_dir <span class="op">=</span> log_path <span class="op">/</span> datetime.datetime.now().strftime(<span class="st">&quot;%Y%m</span><span class="sc">%d</span><span class="st">-%H%M%S&quot;</span>)</span>
+<span id="cb33-105"><a href="model-training.html#cb33-105" tabindex="-1"></a>tensorboard_callback <span class="op">=</span> keras.callbacks.TensorBoard(log_dir<span class="op">=</span><span class="bu">str</span>(log_dir), histogram_freq<span class="op">=</span><span class="dv">1</span>, update_freq<span class="op">=</span><span class="st">&#39;epoch&#39;</span> )</span>
+<span id="cb33-106"><a href="model-training.html#cb33-106" tabindex="-1"></a>backups <span class="op">=</span> keras.callbacks.BackupAndRestore(backup_dir<span class="op">=</span>(<span class="ss">f&quot;/home/toutounjir/data1/project_nomothetic/backup/hb_</span><span class="sc">{</span>day_week<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>var<span class="sc">}</span><span class="ss">&quot;</span>))</span>
+<span id="cb33-107"><a href="model-training.html#cb33-107" tabindex="-1"></a>optional_stopping <span class="op">=</span> keras.callbacks.EarlyStopping(monitor<span class="op">=</span><span class="st">&quot;val_loss&quot;</span>, patience<span class="op">=</span><span class="dv">1000</span>, restore_best_weights<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb33-108"><a href="model-training.html#cb33-108" tabindex="-1"></a></span>
+<span id="cb33-109"><a href="model-training.html#cb33-109" tabindex="-1"></a><span class="co"># Perform 10-fold cross-validation grouped by participant ID</span></span>
+<span id="cb33-110"><a href="model-training.html#cb33-110" tabindex="-1"></a>validation_holdout <span class="op">=</span> model_selection.GroupShuffleSplit(n_splits<span class="op">=</span><span class="dv">1</span>, test_size<span class="op">=</span><span class="fl">0.2</span>, random_state<span class="op">=</span><span class="dv">666</span>)</span>
+<span id="cb33-111"><a href="model-training.html#cb33-111" tabindex="-1"></a>fold_no <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb33-112"><a href="model-training.html#cb33-112" tabindex="-1"></a></span>
+<span id="cb33-113"><a href="model-training.html#cb33-113" tabindex="-1"></a><span class="cf">for</span> train_index, val_index <span class="kw">in</span> validation_holdout.split(train_x, train_y, groups<span class="op">=</span>train_subs_fac):</span>
+<span id="cb33-114"><a href="model-training.html#cb33-114" tabindex="-1"></a>    </span>
+<span id="cb33-115"><a href="model-training.html#cb33-115" tabindex="-1"></a>    <span class="co"># Create the fold for validation tuning</span></span>
+<span id="cb33-116"><a href="model-training.html#cb33-116" tabindex="-1"></a>    x_train_fold, x_val_fold <span class="op">=</span> train_x[train_index], train_x[val_index]</span>
+<span id="cb33-117"><a href="model-training.html#cb33-117" tabindex="-1"></a>    y_train_fold, y_val_fold <span class="op">=</span> train_y[train_index], train_y[val_index]    </span>
+<span id="cb33-118"><a href="model-training.html#cb33-118" tabindex="-1"></a>    </span>
+<span id="cb33-119"><a href="model-training.html#cb33-119" tabindex="-1"></a>    <span class="co"># Build the model with parallel strategy</span></span>
+<span id="cb33-120"><a href="model-training.html#cb33-120" tabindex="-1"></a>    tuner.search(x_train_fold,</span>
+<span id="cb33-121"><a href="model-training.html#cb33-121" tabindex="-1"></a>                y_train_fold,</span>
+<span id="cb33-122"><a href="model-training.html#cb33-122" tabindex="-1"></a>                epochs<span class="op">=</span><span class="dv">10000</span>, </span>
+<span id="cb33-123"><a href="model-training.html#cb33-123" tabindex="-1"></a>                batch_size <span class="op">=</span> <span class="dv">64</span>,</span>
+<span id="cb33-124"><a href="model-training.html#cb33-124" tabindex="-1"></a>                validation_data  <span class="op">=</span> (x_val_fold, y_val_fold),</span>
+<span id="cb33-125"><a href="model-training.html#cb33-125" tabindex="-1"></a>                callbacks <span class="op">=</span> [optional_stopping, backups, tensorboard_callback], </span>
+<span id="cb33-126"><a href="model-training.html#cb33-126" tabindex="-1"></a>                verbose <span class="op">=</span> <span class="dv">2</span>)</span></code></pre></div>
+</div>
+<div id="between-subject-centered-data" class="section level3 hasAnchor" number="3.2.2">
+<h3><span class="header-section-number">3.2.2</span> Between-subject centered data<a href="model-training.html#between-subject-centered-data" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb34"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb34-1"><a href="model-training.html#cb34-1" tabindex="-1"></a><span class="co"># For logging and loading files</span></span>
+<span id="cb34-2"><a href="model-training.html#cb34-2" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb34-3"><a href="model-training.html#cb34-3" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb34-4"><a href="model-training.html#cb34-4" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb34-5"><a href="model-training.html#cb34-5" tabindex="-1"></a><span class="im">import</span> datetime</span>
+<span id="cb34-6"><a href="model-training.html#cb34-6" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb34-7"><a href="model-training.html#cb34-7" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb34-8"><a href="model-training.html#cb34-8" tabindex="-1"></a><span class="im">import</span> argparse</span>
+<span id="cb34-9"><a href="model-training.html#cb34-9" tabindex="-1"></a></span>
+<span id="cb34-10"><a href="model-training.html#cb34-10" tabindex="-1"></a><span class="co"># ML Libs</span></span>
+<span id="cb34-11"><a href="model-training.html#cb34-11" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> preprocessing  </span>
+<span id="cb34-12"><a href="model-training.html#cb34-12" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> model_selection</span>
+<span id="cb34-13"><a href="model-training.html#cb34-13" tabindex="-1"></a><span class="im">import</span> tensorflow <span class="im">as</span> tf</span>
+<span id="cb34-14"><a href="model-training.html#cb34-14" tabindex="-1"></a><span class="im">from</span> tensorflow.keras.layers <span class="im">import</span> Input, LSTM, Dense, Flatten, TimeDistributed</span>
+<span id="cb34-15"><a href="model-training.html#cb34-15" tabindex="-1"></a><span class="im">from</span> tensorflow.keras.models <span class="im">import</span> Model</span>
+<span id="cb34-16"><a href="model-training.html#cb34-16" tabindex="-1"></a><span class="im">import</span> keras</span>
+<span id="cb34-17"><a href="model-training.html#cb34-17" tabindex="-1"></a><span class="im">import</span> keras_tuner  </span>
+<span id="cb34-18"><a href="model-training.html#cb34-18" tabindex="-1"></a></span>
+<span id="cb34-19"><a href="model-training.html#cb34-19" tabindex="-1"></a></span>
+<span id="cb34-20"><a href="model-training.html#cb34-20" tabindex="-1"></a><span class="co"># Parse command line arguments</span></span>
+<span id="cb34-21"><a href="model-training.html#cb34-21" tabindex="-1"></a>parser <span class="op">=</span> argparse.ArgumentParser()</span>
+<span id="cb34-22"><a href="model-training.html#cb34-22" tabindex="-1"></a>parser.add_argument(<span class="st">&quot;--day_week&quot;</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">str</span>, required<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb34-23"><a href="model-training.html#cb34-23" tabindex="-1"></a>parser.add_argument(<span class="st">&quot;--var&quot;</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">str</span>, choices<span class="op">=</span>[<span class="st">&quot;ema&quot;</span>, <span class="st">&quot;epa&quot;</span>, <span class="st">&quot;all&quot;</span>], required<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb34-24"><a href="model-training.html#cb34-24" tabindex="-1"></a>args <span class="op">=</span> parser.parse_args()</span>
+<span id="cb34-25"><a href="model-training.html#cb34-25" tabindex="-1"></a><span class="co"># Get arguments</span></span>
+<span id="cb34-26"><a href="model-training.html#cb34-26" tabindex="-1"></a>day_week <span class="op">=</span> args.day_week</span>
+<span id="cb34-27"><a href="model-training.html#cb34-27" tabindex="-1"></a>var <span class="op">=</span> args.var</span>
+<span id="cb34-28"><a href="model-training.html#cb34-28" tabindex="-1"></a></span>
+<span id="cb34-29"><a href="model-training.html#cb34-29" tabindex="-1"></a><span class="co"># Ensure GPUs are visible</span></span>
+<span id="cb34-30"><a href="model-training.html#cb34-30" tabindex="-1"></a>gpus <span class="op">=</span> tf.config.list_physical_devices(<span class="st">&#39;GPU&#39;</span>)</span>
+<span id="cb34-31"><a href="model-training.html#cb34-31" tabindex="-1"></a><span class="cf">if</span> gpus:</span>
+<span id="cb34-32"><a href="model-training.html#cb34-32" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb34-33"><a href="model-training.html#cb34-33" tabindex="-1"></a>        <span class="cf">for</span> gpu <span class="kw">in</span> gpus:</span>
+<span id="cb34-34"><a href="model-training.html#cb34-34" tabindex="-1"></a>            tf.config.experimental.set_memory_growth(gpu, <span class="va">True</span>)</span>
+<span id="cb34-35"><a href="model-training.html#cb34-35" tabindex="-1"></a>        logical_gpus <span class="op">=</span> tf.config.list_logical_devices(<span class="st">&#39;GPU&#39;</span>)</span>
+<span id="cb34-36"><a href="model-training.html#cb34-36" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="bu">len</span>(gpus)<span class="sc">}</span><span class="ss"> Physical GPUs, </span><span class="sc">{</span><span class="bu">len</span>(logical_gpus)<span class="sc">}</span><span class="ss"> Logical GPUs&quot;</span>)</span>
+<span id="cb34-37"><a href="model-training.html#cb34-37" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">RuntimeError</span> <span class="im">as</span> e:</span>
+<span id="cb34-38"><a href="model-training.html#cb34-38" tabindex="-1"></a>        <span class="bu">print</span>(e)</span>
+<span id="cb34-39"><a href="model-training.html#cb34-39" tabindex="-1"></a></span>
+<span id="cb34-40"><a href="model-training.html#cb34-40" tabindex="-1"></a><span class="co"># Model function</span></span>
+<span id="cb34-41"><a href="model-training.html#cb34-41" tabindex="-1"></a><span class="kw">def</span> build_model(hp, x):</span>
+<span id="cb34-42"><a href="model-training.html#cb34-42" tabindex="-1"></a></span>
+<span id="cb34-43"><a href="model-training.html#cb34-43" tabindex="-1"></a>    <span class="co"># Input layer</span></span>
+<span id="cb34-44"><a href="model-training.html#cb34-44" tabindex="-1"></a>    feature_input <span class="op">=</span> Input(shape<span class="op">=</span>(x.shape[<span class="dv">1</span>], x.shape[<span class="dv">2</span>]), name<span class="op">=</span><span class="st">&quot;feature_input&quot;</span>)</span>
+<span id="cb34-45"><a href="model-training.html#cb34-45" tabindex="-1"></a></span>
+<span id="cb34-46"><a href="model-training.html#cb34-46" tabindex="-1"></a>    <span class="co"># Number of LSTM layers to use</span></span>
+<span id="cb34-47"><a href="model-training.html#cb34-47" tabindex="-1"></a>    num_layers <span class="op">=</span> hp.Int(<span class="st">&quot;num_lstm_layers&quot;</span>, min_value<span class="op">=</span><span class="dv">1</span>, max_value<span class="op">=</span><span class="dv">4</span>, step<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb34-48"><a href="model-training.html#cb34-48" tabindex="-1"></a>    feature_model <span class="op">=</span> feature_input</span>
+<span id="cb34-49"><a href="model-training.html#cb34-49" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(num_layers):</span>
+<span id="cb34-50"><a href="model-training.html#cb34-50" tabindex="-1"></a>        units <span class="op">=</span> <span class="bu">int</span>(hp.Int(<span class="ss">f&quot;units_</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">&quot;</span>, min_value<span class="op">=</span><span class="dv">8</span>, max_value<span class="op">=</span><span class="dv">128</span>, step<span class="op">=</span><span class="dv">2</span>, sampling<span class="op">=</span><span class="st">&#39;log&#39;</span>))</span>
+<span id="cb34-51"><a href="model-training.html#cb34-51" tabindex="-1"></a>        dropout <span class="op">=</span> hp.Float(<span class="ss">f&quot;dp_</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">&quot;</span>, min_value<span class="op">=</span><span class="fl">0.0</span>, max_value<span class="op">=</span><span class="fl">0.5</span>, step<span class="op">=</span><span class="fl">0.1</span>)</span>
+<span id="cb34-52"><a href="model-training.html#cb34-52" tabindex="-1"></a>        l2 <span class="op">=</span> hp.Float(<span class="ss">f&quot;l2_</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">&quot;</span>, min_value<span class="op">=</span><span class="fl">0.0</span>, max_value<span class="op">=</span><span class="fl">0.5</span>, step<span class="op">=</span><span class="fl">0.1</span>)</span>
+<span id="cb34-53"><a href="model-training.html#cb34-53" tabindex="-1"></a>        return_seq <span class="op">=</span> i <span class="op">&lt;</span> num_layers <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb34-54"><a href="model-training.html#cb34-54" tabindex="-1"></a></span>
+<span id="cb34-55"><a href="model-training.html#cb34-55" tabindex="-1"></a>        lstm_layer <span class="op">=</span> LSTM(units<span class="op">=</span>units,</span>
+<span id="cb34-56"><a href="model-training.html#cb34-56" tabindex="-1"></a>                          dropout<span class="op">=</span>dropout,</span>
+<span id="cb34-57"><a href="model-training.html#cb34-57" tabindex="-1"></a>                          kernel_regularizer<span class="op">=</span>tf.keras.regularizers.l2(l2),</span>
+<span id="cb34-58"><a href="model-training.html#cb34-58" tabindex="-1"></a>                          return_sequences<span class="op">=</span>return_seq)</span>
+<span id="cb34-59"><a href="model-training.html#cb34-59" tabindex="-1"></a></span>
+<span id="cb34-60"><a href="model-training.html#cb34-60" tabindex="-1"></a>        feature_model <span class="op">=</span> lstm_layer(feature_model)</span>
+<span id="cb34-61"><a href="model-training.html#cb34-61" tabindex="-1"></a></span>
+<span id="cb34-62"><a href="model-training.html#cb34-62" tabindex="-1"></a>    <span class="co"># Output layer activation based on task type</span></span>
+<span id="cb34-63"><a href="model-training.html#cb34-63" tabindex="-1"></a>    output <span class="op">=</span> Dense(units<span class="op">=</span><span class="dv">1</span> ,activation <span class="op">=</span> hp.Choice(<span class="st">&#39;activation_0&#39;</span>, values<span class="op">=</span>[<span class="st">&#39;relu&#39;</span>, <span class="st">&#39;exponential&#39;</span>, <span class="st">&#39;sigmoid&#39;</span>]))(feature_model)</span>
+<span id="cb34-64"><a href="model-training.html#cb34-64" tabindex="-1"></a></span>
+<span id="cb34-65"><a href="model-training.html#cb34-65" tabindex="-1"></a>    model <span class="op">=</span> Model(inputs<span class="op">=</span>feature_input, outputs<span class="op">=</span>output)</span>
+<span id="cb34-66"><a href="model-training.html#cb34-66" tabindex="-1"></a></span>
+<span id="cb34-67"><a href="model-training.html#cb34-67" tabindex="-1"></a>    <span class="co"># Compile</span></span>
+<span id="cb34-68"><a href="model-training.html#cb34-68" tabindex="-1"></a>    learning_rate <span class="op">=</span> hp.Float(<span class="st">&quot;learning_rate&quot;</span>, min_value<span class="op">=</span><span class="fl">0.0005</span>, max_value<span class="op">=</span><span class="fl">0.1</span>, step<span class="op">=</span><span class="fl">0.0005</span>)</span>
+<span id="cb34-69"><a href="model-training.html#cb34-69" tabindex="-1"></a>    model.<span class="bu">compile</span>(</span>
+<span id="cb34-70"><a href="model-training.html#cb34-70" tabindex="-1"></a>        loss<span class="op">=</span><span class="st">&#39;huber&#39;</span>,</span>
+<span id="cb34-71"><a href="model-training.html#cb34-71" tabindex="-1"></a>        optimizer<span class="op">=</span> tf.keras.optimizers.Adam(learning_rate, clipnorm<span class="op">=</span><span class="fl">1.0</span>), </span>
+<span id="cb34-72"><a href="model-training.html#cb34-72" tabindex="-1"></a>        metrics<span class="op">=</span>[<span class="st">&#39;mean_squared_error&#39;</span>, <span class="st">&#39;mean_absolute_error&#39;</span>, <span class="st">&#39;mean_absolute_percentage_error&#39;</span>]</span>
+<span id="cb34-73"><a href="model-training.html#cb34-73" tabindex="-1"></a>    )</span>
+<span id="cb34-74"><a href="model-training.html#cb34-74" tabindex="-1"></a>    <span class="cf">return</span> model</span>
+<span id="cb34-75"><a href="model-training.html#cb34-75" tabindex="-1"></a></span>
+<span id="cb34-76"><a href="model-training.html#cb34-76" tabindex="-1"></a></span>
+<span id="cb34-77"><a href="model-training.html#cb34-77" tabindex="-1"></a><span class="co"># Load data</span></span>
+<span id="cb34-78"><a href="model-training.html#cb34-78" tabindex="-1"></a>train_x <span class="op">=</span> pd.read_pickle(<span class="ss">f&#39;data/pickles/</span><span class="sc">{</span>day_week<span class="sc">}</span><span class="ss">_train_</span><span class="sc">{</span>var<span class="sc">}</span><span class="ss">.pickle&#39;</span>)</span>
+<span id="cb34-79"><a href="model-training.html#cb34-79" tabindex="-1"></a>train_y <span class="op">=</span> np.float32(pd.read_pickle(<span class="ss">f&#39;data/pickles/</span><span class="sc">{</span>day_week<span class="sc">}</span><span class="ss">_train_phq.pickle&#39;</span>) <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb34-80"><a href="model-training.html#cb34-80" tabindex="-1"></a>train_s <span class="op">=</span> pd.read_pickle(<span class="ss">f&#39;data/pickles/</span><span class="sc">{</span>day_week<span class="sc">}</span><span class="ss">_train_subs.pickle&#39;</span>)</span>
+<span id="cb34-81"><a href="model-training.html#cb34-81" tabindex="-1"></a>train_subs_fac <span class="op">=</span> preprocessing.LabelEncoder().fit_transform(train_s)</span>
+<span id="cb34-82"><a href="model-training.html#cb34-82" tabindex="-1"></a></span>
+<span id="cb34-83"><a href="model-training.html#cb34-83" tabindex="-1"></a></span>
+<span id="cb34-84"><a href="model-training.html#cb34-84" tabindex="-1"></a><span class="co"># Set up the HP search</span></span>
+<span id="cb34-85"><a href="model-training.html#cb34-85" tabindex="-1"></a>tuner <span class="op">=</span> keras_tuner.Hyperband(</span>
+<span id="cb34-86"><a href="model-training.html#cb34-86" tabindex="-1"></a>    hypermodel <span class="op">=</span> <span class="kw">lambda</span> hp: build_model(hp, train_x),</span>
+<span id="cb34-87"><a href="model-training.html#cb34-87" tabindex="-1"></a>    max_epochs <span class="op">=</span> <span class="dv">10000</span>,</span>
+<span id="cb34-88"><a href="model-training.html#cb34-88" tabindex="-1"></a>    executions_per_trial <span class="op">=</span> <span class="dv">2</span>,</span>
+<span id="cb34-89"><a href="model-training.html#cb34-89" tabindex="-1"></a>    seed <span class="op">=</span> <span class="dv">420</span>,</span>
+<span id="cb34-90"><a href="model-training.html#cb34-90" tabindex="-1"></a>    objective <span class="op">=</span> <span class="st">&quot;val_loss&quot;</span>,</span>
+<span id="cb34-91"><a href="model-training.html#cb34-91" tabindex="-1"></a>    overwrite <span class="op">=</span> <span class="va">False</span>, </span>
+<span id="cb34-92"><a href="model-training.html#cb34-92" tabindex="-1"></a>    directory <span class="op">=</span> <span class="st">&quot;/home/toutounjir/data1/project_nomothetic&quot;</span>,</span>
+<span id="cb34-93"><a href="model-training.html#cb34-93" tabindex="-1"></a>    project_name <span class="op">=</span> <span class="ss">f&quot;results/hb_</span><span class="sc">{</span>day_week<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>var<span class="sc">}</span><span class="ss">&quot;</span></span>
+<span id="cb34-94"><a href="model-training.html#cb34-94" tabindex="-1"></a>    )</span>
+<span id="cb34-95"><a href="model-training.html#cb34-95" tabindex="-1"></a></span>
+<span id="cb34-96"><a href="model-training.html#cb34-96" tabindex="-1"></a></span>
+<span id="cb34-97"><a href="model-training.html#cb34-97" tabindex="-1"></a><span class="co"># Set callbacks</span></span>
+<span id="cb34-98"><a href="model-training.html#cb34-98" tabindex="-1"></a>log_path <span class="op">=</span> Path(<span class="ss">f&quot;/home/toutounjir/data1/project_nomothetic/logs/hb_</span><span class="sc">{</span>day_week<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>var<span class="sc">}</span><span class="ss">/fit&quot;</span>)</span>
+<span id="cb34-99"><a href="model-training.html#cb34-99" tabindex="-1"></a>log_dir <span class="op">=</span> log_path <span class="op">/</span> datetime.datetime.now().strftime(<span class="st">&quot;%Y%m</span><span class="sc">%d</span><span class="st">-%H%M%S&quot;</span>)</span>
+<span id="cb34-100"><a href="model-training.html#cb34-100" tabindex="-1"></a>tensorboard_callback <span class="op">=</span> keras.callbacks.TensorBoard(log_dir<span class="op">=</span><span class="bu">str</span>(log_dir), histogram_freq<span class="op">=</span><span class="dv">1</span>, update_freq<span class="op">=</span><span class="st">&#39;epoch&#39;</span> )</span>
+<span id="cb34-101"><a href="model-training.html#cb34-101" tabindex="-1"></a>backups <span class="op">=</span> keras.callbacks.BackupAndRestore(backup_dir<span class="op">=</span>(<span class="ss">f&quot;/home/toutounjir/data1/project_nomothetic/backup/hb_</span><span class="sc">{</span>day_week<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>var<span class="sc">}</span><span class="ss">&quot;</span>))</span>
+<span id="cb34-102"><a href="model-training.html#cb34-102" tabindex="-1"></a>optional_stopping <span class="op">=</span> keras.callbacks.EarlyStopping(monitor<span class="op">=</span><span class="st">&quot;val_loss&quot;</span>, patience<span class="op">=</span><span class="dv">1000</span>, restore_best_weights<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb34-103"><a href="model-training.html#cb34-103" tabindex="-1"></a></span>
+<span id="cb34-104"><a href="model-training.html#cb34-104" tabindex="-1"></a><span class="co"># Perform 10-fold cross-validation grouped by participant ID</span></span>
+<span id="cb34-105"><a href="model-training.html#cb34-105" tabindex="-1"></a>validation_holdout <span class="op">=</span> model_selection.GroupShuffleSplit(n_splits<span class="op">=</span><span class="dv">1</span>, test_size<span class="op">=</span><span class="fl">0.2</span>, random_state<span class="op">=</span><span class="dv">666</span>)</span>
+<span id="cb34-106"><a href="model-training.html#cb34-106" tabindex="-1"></a>fold_no <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb34-107"><a href="model-training.html#cb34-107" tabindex="-1"></a></span>
+<span id="cb34-108"><a href="model-training.html#cb34-108" tabindex="-1"></a><span class="cf">for</span> train_index, val_index <span class="kw">in</span> validation_holdout.split(train_x, train_y, groups<span class="op">=</span>train_subs_fac):</span>
+<span id="cb34-109"><a href="model-training.html#cb34-109" tabindex="-1"></a>    </span>
+<span id="cb34-110"><a href="model-training.html#cb34-110" tabindex="-1"></a>    <span class="co"># Create the fold for validation tuning</span></span>
+<span id="cb34-111"><a href="model-training.html#cb34-111" tabindex="-1"></a>    x_train_fold, x_val_fold <span class="op">=</span> train_x[train_index], train_x[val_index]</span>
+<span id="cb34-112"><a href="model-training.html#cb34-112" tabindex="-1"></a>    y_train_fold, y_val_fold <span class="op">=</span> train_y[train_index], train_y[val_index]    </span>
+<span id="cb34-113"><a href="model-training.html#cb34-113" tabindex="-1"></a>    </span>
+<span id="cb34-114"><a href="model-training.html#cb34-114" tabindex="-1"></a>    <span class="co"># Build the model with parallel strategy</span></span>
+<span id="cb34-115"><a href="model-training.html#cb34-115" tabindex="-1"></a>    tuner.search(x_train_fold,</span>
+<span id="cb34-116"><a href="model-training.html#cb34-116" tabindex="-1"></a>                y_train_fold,</span>
+<span id="cb34-117"><a href="model-training.html#cb34-117" tabindex="-1"></a>                epochs<span class="op">=</span><span class="dv">10000</span>, </span>
+<span id="cb34-118"><a href="model-training.html#cb34-118" tabindex="-1"></a>                batch_size <span class="op">=</span> <span class="dv">64</span>,</span>
+<span id="cb34-119"><a href="model-training.html#cb34-119" tabindex="-1"></a>                validation_data  <span class="op">=</span> (x_val_fold, y_val_fold),</span>
+<span id="cb34-120"><a href="model-training.html#cb34-120" tabindex="-1"></a>                callbacks <span class="op">=</span> [optional_stopping, backups, tensorboard_callback], </span>
+<span id="cb34-121"><a href="model-training.html#cb34-121" tabindex="-1"></a>                verbose <span class="op">=</span> <span class="dv">2</span>)</span></code></pre></div>
+</div>
+</div>
+<div id="model-training-via-10-fold-cv" class="section level2 hasAnchor" number="3.3">
+<h2><span class="header-section-number">3.3</span> Model Training via 10-fold CV<a href="model-training.html#model-training-via-10-fold-cv" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="within-subject-centering" class="section level3 hasAnchor" number="3.3.1">
+<h3><span class="header-section-number">3.3.1</span> Within-subject centering<a href="model-training.html#within-subject-centering" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb35"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb35-1"><a href="model-training.html#cb35-1" tabindex="-1"></a><span class="co"># For logging and loading files</span></span>
+<span id="cb35-2"><a href="model-training.html#cb35-2" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb35-3"><a href="model-training.html#cb35-3" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb35-4"><a href="model-training.html#cb35-4" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb35-5"><a href="model-training.html#cb35-5" tabindex="-1"></a><span class="im">import</span> pickle</span>
+<span id="cb35-6"><a href="model-training.html#cb35-6" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb35-7"><a href="model-training.html#cb35-7" tabindex="-1"></a><span class="im">import</span> argparse</span>
+<span id="cb35-8"><a href="model-training.html#cb35-8" tabindex="-1"></a></span>
+<span id="cb35-9"><a href="model-training.html#cb35-9" tabindex="-1"></a><span class="co"># ML Libs</span></span>
+<span id="cb35-10"><a href="model-training.html#cb35-10" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> preprocessing  </span>
+<span id="cb35-11"><a href="model-training.html#cb35-11" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> model_selection</span>
+<span id="cb35-12"><a href="model-training.html#cb35-12" tabindex="-1"></a><span class="im">import</span> tensorflow <span class="im">as</span> tf</span>
+<span id="cb35-13"><a href="model-training.html#cb35-13" tabindex="-1"></a><span class="im">from</span> tensorflow.keras.layers <span class="im">import</span> Input, LSTM, Dense, Flatten, TimeDistributed</span>
+<span id="cb35-14"><a href="model-training.html#cb35-14" tabindex="-1"></a><span class="im">from</span> tensorflow.keras.models <span class="im">import</span> Model</span>
+<span id="cb35-15"><a href="model-training.html#cb35-15" tabindex="-1"></a><span class="im">import</span> shap</span>
+<span id="cb35-16"><a href="model-training.html#cb35-16" tabindex="-1"></a></span>
+<span id="cb35-17"><a href="model-training.html#cb35-17" tabindex="-1"></a><span class="co"># Ensure GPUs are visible</span></span>
+<span id="cb35-18"><a href="model-training.html#cb35-18" tabindex="-1"></a>gpus <span class="op">=</span> tf.config.list_physical_devices(<span class="st">&#39;GPU&#39;</span>)</span>
+<span id="cb35-19"><a href="model-training.html#cb35-19" tabindex="-1"></a><span class="cf">if</span> gpus:</span>
+<span id="cb35-20"><a href="model-training.html#cb35-20" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb35-21"><a href="model-training.html#cb35-21" tabindex="-1"></a>        <span class="cf">for</span> gpu <span class="kw">in</span> gpus:</span>
+<span id="cb35-22"><a href="model-training.html#cb35-22" tabindex="-1"></a>            tf.config.experimental.set_memory_growth(gpu, <span class="va">True</span>)</span>
+<span id="cb35-23"><a href="model-training.html#cb35-23" tabindex="-1"></a>        logical_gpus <span class="op">=</span> tf.config.list_logical_devices(<span class="st">&#39;GPU&#39;</span>)</span>
+<span id="cb35-24"><a href="model-training.html#cb35-24" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="bu">len</span>(gpus)<span class="sc">}</span><span class="ss"> Physical GPUs, </span><span class="sc">{</span><span class="bu">len</span>(logical_gpus)<span class="sc">}</span><span class="ss"> Logical GPUs&quot;</span>)</span>
+<span id="cb35-25"><a href="model-training.html#cb35-25" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">RuntimeError</span> <span class="im">as</span> e:</span>
+<span id="cb35-26"><a href="model-training.html#cb35-26" tabindex="-1"></a>        <span class="bu">print</span>(e)</span>
+<span id="cb35-27"><a href="model-training.html#cb35-27" tabindex="-1"></a></span>
+<span id="cb35-28"><a href="model-training.html#cb35-28" tabindex="-1"></a><span class="co"># Parse command line arguments</span></span>
+<span id="cb35-29"><a href="model-training.html#cb35-29" tabindex="-1"></a>parser <span class="op">=</span> argparse.ArgumentParser()</span>
+<span id="cb35-30"><a href="model-training.html#cb35-30" tabindex="-1"></a>parser.add_argument(<span class="st">&quot;--day_week&quot;</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">str</span>, required<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb35-31"><a href="model-training.html#cb35-31" tabindex="-1"></a>parser.add_argument(<span class="st">&quot;--var&quot;</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">str</span>, choices<span class="op">=</span>[<span class="st">&quot;ema&quot;</span>, <span class="st">&quot;epa&quot;</span>, <span class="st">&quot;all&quot;</span>, <span class="st">&quot;phq&quot;</span>], required<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb35-32"><a href="model-training.html#cb35-32" tabindex="-1"></a>args <span class="op">=</span> parser.parse_args()</span>
+<span id="cb35-33"><a href="model-training.html#cb35-33" tabindex="-1"></a></span>
+<span id="cb35-34"><a href="model-training.html#cb35-34" tabindex="-1"></a><span class="co"># get arguments</span></span>
+<span id="cb35-35"><a href="model-training.html#cb35-35" tabindex="-1"></a>models <span class="op">=</span> args.day_week</span>
+<span id="cb35-36"><a href="model-training.html#cb35-36" tabindex="-1"></a>source <span class="op">=</span> args.var</span>
+<span id="cb35-37"><a href="model-training.html#cb35-37" tabindex="-1"></a><span class="cf">if</span> source <span class="op">==</span> <span class="st">&quot;phq&quot;</span>:</span>
+<span id="cb35-38"><a href="model-training.html#cb35-38" tabindex="-1"></a>    source <span class="op">=</span> <span class="st">&quot;phq_lag1&quot;</span></span>
+<span id="cb35-39"><a href="model-training.html#cb35-39" tabindex="-1"></a></span>
+<span id="cb35-40"><a href="model-training.html#cb35-40" tabindex="-1"></a> <span class="co"># Set-up dictionary with model parameters</span></span>
+<span id="cb35-41"><a href="model-training.html#cb35-41" tabindex="-1"></a>hyperparams <span class="op">=</span> {</span>
+<span id="cb35-42"><a href="model-training.html#cb35-42" tabindex="-1"></a>    <span class="st">&quot;day&quot;</span>: {</span>
+<span id="cb35-43"><a href="model-training.html#cb35-43" tabindex="-1"></a>        <span class="st">&quot;n_layers&quot;</span>: <span class="dv">5</span>,</span>
+<span id="cb35-44"><a href="model-training.html#cb35-44" tabindex="-1"></a>        <span class="st">&quot;units&quot;</span>: [<span class="dv">64</span>, <span class="dv">16</span>, <span class="dv">16</span>, <span class="dv">8</span>, <span class="dv">16</span>],</span>
+<span id="cb35-45"><a href="model-training.html#cb35-45" tabindex="-1"></a>        <span class="st">&quot;dropouts&quot;</span>: [<span class="fl">0.3</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">0.2</span>],</span>
+<span id="cb35-46"><a href="model-training.html#cb35-46" tabindex="-1"></a>        <span class="st">&quot;l2_regs&quot;</span>: [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>],</span>
+<span id="cb35-47"><a href="model-training.html#cb35-47" tabindex="-1"></a>        <span class="st">&quot;lr&quot;</span>: <span class="fl">0.0005</span>,</span>
+<span id="cb35-48"><a href="model-training.html#cb35-48" tabindex="-1"></a>        <span class="st">&quot;activation&quot;</span>: <span class="st">&quot;exponential&quot;</span></span>
+<span id="cb35-49"><a href="model-training.html#cb35-49" tabindex="-1"></a>    },</span>
+<span id="cb35-50"><a href="model-training.html#cb35-50" tabindex="-1"></a>    <span class="st">&quot;week&quot;</span>: {</span>
+<span id="cb35-51"><a href="model-training.html#cb35-51" tabindex="-1"></a>        <span class="st">&quot;n_layers&quot;</span>: <span class="dv">5</span>,</span>
+<span id="cb35-52"><a href="model-training.html#cb35-52" tabindex="-1"></a>        <span class="st">&quot;units&quot;</span>: [<span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">16</span>, <span class="dv">32</span>, <span class="dv">128</span>],</span>
+<span id="cb35-53"><a href="model-training.html#cb35-53" tabindex="-1"></a>        <span class="st">&quot;dropouts&quot;</span>: [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">0.4</span>],</span>
+<span id="cb35-54"><a href="model-training.html#cb35-54" tabindex="-1"></a>        <span class="st">&quot;l2_regs&quot;</span>: [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>],</span>
+<span id="cb35-55"><a href="model-training.html#cb35-55" tabindex="-1"></a>        <span class="st">&quot;lr&quot;</span>: <span class="fl">0.0005</span>,</span>
+<span id="cb35-56"><a href="model-training.html#cb35-56" tabindex="-1"></a>        <span class="st">&quot;activation&quot;</span>: <span class="st">&quot;exponential&quot;</span></span>
+<span id="cb35-57"><a href="model-training.html#cb35-57" tabindex="-1"></a>    }</span>
+<span id="cb35-58"><a href="model-training.html#cb35-58" tabindex="-1"></a>}</span>
+<span id="cb35-59"><a href="model-training.html#cb35-59" tabindex="-1"></a></span>
+<span id="cb35-60"><a href="model-training.html#cb35-60" tabindex="-1"></a><span class="co"># pick the right params based on models argument</span></span>
+<span id="cb35-61"><a href="model-training.html#cb35-61" tabindex="-1"></a>params <span class="op">=</span> hyperparams[models] </span>
+<span id="cb35-62"><a href="model-training.html#cb35-62" tabindex="-1"></a><span class="kw">def</span> final_model(x, params):</span>
+<span id="cb35-63"><a href="model-training.html#cb35-63" tabindex="-1"></a>    input_layer <span class="op">=</span> Input(shape<span class="op">=</span>(x.shape[<span class="dv">1</span>], x.shape[<span class="dv">2</span>]))</span>
+<span id="cb35-64"><a href="model-training.html#cb35-64" tabindex="-1"></a>    x_model <span class="op">=</span> input_layer</span>
+<span id="cb35-65"><a href="model-training.html#cb35-65" tabindex="-1"></a></span>
+<span id="cb35-66"><a href="model-training.html#cb35-66" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(params[<span class="st">&quot;n_layers&quot;</span>]):</span>
+<span id="cb35-67"><a href="model-training.html#cb35-67" tabindex="-1"></a>        return_seq <span class="op">=</span> (i <span class="op">&lt;</span> params[<span class="st">&quot;n_layers&quot;</span>] <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb35-68"><a href="model-training.html#cb35-68" tabindex="-1"></a>        x_model <span class="op">=</span> LSTM(</span>
+<span id="cb35-69"><a href="model-training.html#cb35-69" tabindex="-1"></a>            units<span class="op">=</span>params[<span class="st">&quot;units&quot;</span>][i],</span>
+<span id="cb35-70"><a href="model-training.html#cb35-70" tabindex="-1"></a>            dropout<span class="op">=</span>params[<span class="st">&quot;dropouts&quot;</span>][i],</span>
+<span id="cb35-71"><a href="model-training.html#cb35-71" tabindex="-1"></a>            kernel_regularizer<span class="op">=</span>tf.keras.regularizers.l2(params[<span class="st">&quot;l2_regs&quot;</span>][i]),</span>
+<span id="cb35-72"><a href="model-training.html#cb35-72" tabindex="-1"></a>            return_sequences<span class="op">=</span>return_seq</span>
+<span id="cb35-73"><a href="model-training.html#cb35-73" tabindex="-1"></a>        )(x_model)</span>
+<span id="cb35-74"><a href="model-training.html#cb35-74" tabindex="-1"></a></span>
+<span id="cb35-75"><a href="model-training.html#cb35-75" tabindex="-1"></a>    output <span class="op">=</span> Dense(units<span class="op">=</span><span class="dv">1</span>, activation<span class="op">=</span>params[<span class="st">&quot;activation&quot;</span>])(x_model)</span>
+<span id="cb35-76"><a href="model-training.html#cb35-76" tabindex="-1"></a></span>
+<span id="cb35-77"><a href="model-training.html#cb35-77" tabindex="-1"></a>    model <span class="op">=</span> Model(inputs<span class="op">=</span>input_layer, outputs<span class="op">=</span>output)</span>
+<span id="cb35-78"><a href="model-training.html#cb35-78" tabindex="-1"></a>    model.<span class="bu">compile</span>(</span>
+<span id="cb35-79"><a href="model-training.html#cb35-79" tabindex="-1"></a>        loss<span class="op">=</span><span class="st">&quot;huber&quot;</span>,</span>
+<span id="cb35-80"><a href="model-training.html#cb35-80" tabindex="-1"></a>        optimizer<span class="op">=</span>tf.keras.optimizers.Adam(learning_rate<span class="op">=</span>params[<span class="st">&quot;lr&quot;</span>]),</span>
+<span id="cb35-81"><a href="model-training.html#cb35-81" tabindex="-1"></a>        metrics<span class="op">=</span>[<span class="st">&quot;mean_squared_error&quot;</span>, <span class="st">&quot;mean_absolute_error&quot;</span>, <span class="st">&quot;mean_absolute_percentage_error&quot;</span>]</span>
+<span id="cb35-82"><a href="model-training.html#cb35-82" tabindex="-1"></a>    )</span>
+<span id="cb35-83"><a href="model-training.html#cb35-83" tabindex="-1"></a>    <span class="cf">return</span> model</span>
+<span id="cb35-84"><a href="model-training.html#cb35-84" tabindex="-1"></a></span>
+<span id="cb35-85"><a href="model-training.html#cb35-85" tabindex="-1"></a><span class="co">#Load training data</span></span>
+<span id="cb35-86"><a href="model-training.html#cb35-86" tabindex="-1"></a>train_x <span class="op">=</span> pd.read_pickle(<span class="st">&#39;data/pickles/&#39;</span><span class="op">+</span> models <span class="op">+</span> <span class="st">&#39;_train_&#39;</span> <span class="op">+</span> source <span class="op">+</span> <span class="st">&#39;_new.pickle&#39;</span>)</span>
+<span id="cb35-87"><a href="model-training.html#cb35-87" tabindex="-1"></a>train_y <span class="op">=</span> np.float32(pd.read_pickle(<span class="st">&#39;data/pickles/&#39;</span><span class="op">+</span> models <span class="op">+</span> <span class="st">&#39;_train_phq_new.pickle&#39;</span>) <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb35-88"><a href="model-training.html#cb35-88" tabindex="-1"></a>train_s <span class="op">=</span> pd.read_pickle(<span class="st">&#39;data/pickles/&#39;</span> <span class="op">+</span> models<span class="op">+</span> <span class="st">&#39;_train_subs_new.pickle&#39;</span>)</span>
+<span id="cb35-89"><a href="model-training.html#cb35-89" tabindex="-1"></a>train_subs_fac <span class="op">=</span> preprocessing.LabelEncoder().fit_transform(train_s)</span>
+<span id="cb35-90"><a href="model-training.html#cb35-90" tabindex="-1"></a>train_subs_norm <span class="op">=</span> preprocessing.scale(train_subs_fac)</span>
+<span id="cb35-91"><a href="model-training.html#cb35-91" tabindex="-1"></a></span>
+<span id="cb35-92"><a href="model-training.html#cb35-92" tabindex="-1"></a><span class="co"># Read features names</span></span>
+<span id="cb35-93"><a href="model-training.html#cb35-93" tabindex="-1"></a><span class="cf">if</span> source <span class="op">==</span> <span class="st">&quot;phq_lag1&quot;</span>:</span>
+<span id="cb35-94"><a href="model-training.html#cb35-94" tabindex="-1"></a>    feature_names <span class="op">=</span> [<span class="st">&quot;phq_lag1&quot;</span>]</span>
+<span id="cb35-95"><a href="model-training.html#cb35-95" tabindex="-1"></a>    train_x <span class="op">=</span> np.reshape(train_x[:,<span class="dv">0</span>], (train_x.shape[<span class="dv">0</span>], <span class="dv">1</span>, <span class="dv">1</span>)  )</span>
+<span id="cb35-96"><a href="model-training.html#cb35-96" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb35-97"><a href="model-training.html#cb35-97" tabindex="-1"></a>    feature_names <span class="op">=</span> pd.read_pickle(<span class="st">&#39;data/pickles/vars_&#39;</span> <span class="op">+</span> source <span class="op">+</span> <span class="st">&#39;_new.pickle&#39;</span>)</span>
+<span id="cb35-98"><a href="model-training.html#cb35-98" tabindex="-1"></a></span>
+<span id="cb35-99"><a href="model-training.html#cb35-99" tabindex="-1"></a></span>
+<span id="cb35-100"><a href="model-training.html#cb35-100" tabindex="-1"></a><span class="co"># -----------------------</span></span>
+<span id="cb35-101"><a href="model-training.html#cb35-101" tabindex="-1"></a><span class="co"># Grouped 10-fold CV</span></span>
+<span id="cb35-102"><a href="model-training.html#cb35-102" tabindex="-1"></a><span class="co"># -----------------------a</span></span>
+<span id="cb35-103"><a href="model-training.html#cb35-103" tabindex="-1"></a></span>
+<span id="cb35-104"><a href="model-training.html#cb35-104" tabindex="-1"></a><span class="co"># Perform 10-fold cross-validation grouped by participant ID</span></span>
+<span id="cb35-105"><a href="model-training.html#cb35-105" tabindex="-1"></a>validation_holdout <span class="op">=</span>model_selection.GroupKFold(n_splits<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb35-106"><a href="model-training.html#cb35-106" tabindex="-1"></a>fold_no <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb35-107"><a href="model-training.html#cb35-107" tabindex="-1"></a>final_df <span class="op">=</span> pd.DataFrame({<span class="st">&quot;fold&quot;</span>: [], <span class="st">&quot;sub_id&quot;</span>:[], <span class="st">&quot;model&quot;</span>:[],<span class="st">&quot;source&quot;</span>:[], <span class="st">&quot;predicted&quot;</span>:[], <span class="st">&quot;actual&quot;</span>:[]})</span>
+<span id="cb35-108"><a href="model-training.html#cb35-108" tabindex="-1"></a><span class="cf">for</span> train_index, val_index <span class="kw">in</span> validation_holdout.split(train_x, train_y, groups<span class="op">=</span>train_subs_fac):</span>
+<span id="cb35-109"><a href="model-training.html#cb35-109" tabindex="-1"></a>    </span>
+<span id="cb35-110"><a href="model-training.html#cb35-110" tabindex="-1"></a>    <span class="co"># Create the fold for validation tuning</span></span>
+<span id="cb35-111"><a href="model-training.html#cb35-111" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&#39;Creating fold </span><span class="sc">{</span>fold_no<span class="sc">}</span><span class="ss"> data...&#39;</span>)</span>
+<span id="cb35-112"><a href="model-training.html#cb35-112" tabindex="-1"></a>    x_train_fold, x_val_fold <span class="op">=</span> train_x[train_index], train_x[val_index]</span>
+<span id="cb35-113"><a href="model-training.html#cb35-113" tabindex="-1"></a>    y_train_fold, y_val_fold <span class="op">=</span> train_y[train_index], train_y[val_index]    </span>
+<span id="cb35-114"><a href="model-training.html#cb35-114" tabindex="-1"></a>    subs_train_fold, subs_val_fold <span class="op">=</span> train_s[train_index], train_s[val_index]</span>
+<span id="cb35-115"><a href="model-training.html#cb35-115" tabindex="-1"></a>    </span>
+<span id="cb35-116"><a href="model-training.html#cb35-116" tabindex="-1"></a>    <span class="co"># Build the model</span></span>
+<span id="cb35-117"><a href="model-training.html#cb35-117" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&#39;Building model for fold </span><span class="sc">{</span>fold_no<span class="sc">}</span><span class="ss"> ...&#39;</span>)</span>
+<span id="cb35-118"><a href="model-training.html#cb35-118" tabindex="-1"></a>    tf.keras.backend.clear_session()</span>
+<span id="cb35-119"><a href="model-training.html#cb35-119" tabindex="-1"></a>    model <span class="op">=</span> final_model(x_train_fold, params)</span>
+<span id="cb35-120"><a href="model-training.html#cb35-120" tabindex="-1"></a>    optional_stopping <span class="op">=</span> tf.keras.callbacks.EarlyStopping(monitor<span class="op">=</span><span class="st">&quot;val_loss&quot;</span>, patience<span class="op">=</span><span class="dv">1000</span>, restore_best_weights<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb35-121"><a href="model-training.html#cb35-121" tabindex="-1"></a>    </span>
+<span id="cb35-122"><a href="model-training.html#cb35-122" tabindex="-1"></a>    <span class="co"># Run</span></span>
+<span id="cb35-123"><a href="model-training.html#cb35-123" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&#39;Training for fold </span><span class="sc">{</span>fold_no<span class="sc">}</span><span class="ss"> ...&#39;</span>)</span>
+<span id="cb35-124"><a href="model-training.html#cb35-124" tabindex="-1"></a>    history <span class="op">=</span> model.fit(x_train_fold, </span>
+<span id="cb35-125"><a href="model-training.html#cb35-125" tabindex="-1"></a>                    y_train_fold,   </span>
+<span id="cb35-126"><a href="model-training.html#cb35-126" tabindex="-1"></a>                    epochs<span class="op">=</span><span class="dv">5000</span>,</span>
+<span id="cb35-127"><a href="model-training.html#cb35-127" tabindex="-1"></a>                    batch_size <span class="op">=</span> <span class="dv">64</span>,</span>
+<span id="cb35-128"><a href="model-training.html#cb35-128" tabindex="-1"></a>                    validation_data  <span class="op">=</span> (x_val_fold, y_val_fold),</span>
+<span id="cb35-129"><a href="model-training.html#cb35-129" tabindex="-1"></a>                    callbacks <span class="op">=</span> [optional_stopping],    </span>
+<span id="cb35-130"><a href="model-training.html#cb35-130" tabindex="-1"></a>                    verbose <span class="op">=</span> <span class="dv">0</span>)</span>
+<span id="cb35-131"><a href="model-training.html#cb35-131" tabindex="-1"></a> </span>
+<span id="cb35-132"><a href="model-training.html#cb35-132" tabindex="-1"></a>    <span class="co"># Save the model and history as pickle files</span></span>
+<span id="cb35-133"><a href="model-training.html#cb35-133" tabindex="-1"></a>    predicted <span class="op">=</span> model.predict(x_val_fold)[:,<span class="dv">0</span>].flatten()</span>
+<span id="cb35-134"><a href="model-training.html#cb35-134" tabindex="-1"></a>    actual <span class="op">=</span> y_val_fold</span>
+<span id="cb35-135"><a href="model-training.html#cb35-135" tabindex="-1"></a></span>
+<span id="cb35-136"><a href="model-training.html#cb35-136" tabindex="-1"></a>    <span class="co"># Merge into a DataFrame</span></span>
+<span id="cb35-137"><a href="model-training.html#cb35-137" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&#39;Saving results for fold </span><span class="sc">{</span>fold_no<span class="sc">}</span><span class="ss"> ...&#39;</span>)</span>
+<span id="cb35-138"><a href="model-training.html#cb35-138" tabindex="-1"></a>    results_df <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb35-139"><a href="model-training.html#cb35-139" tabindex="-1"></a>        <span class="st">&#39;fold&#39;</span>: [fold_no] <span class="op">*</span> <span class="bu">len</span>(predicted),</span>
+<span id="cb35-140"><a href="model-training.html#cb35-140" tabindex="-1"></a>        <span class="st">&#39;sub_id&#39;</span>: subs_val_fold[:,<span class="dv">0</span>],</span>
+<span id="cb35-141"><a href="model-training.html#cb35-141" tabindex="-1"></a>        <span class="st">&#39;model&#39;</span>: [models] <span class="op">*</span> <span class="bu">len</span>(predicted),</span>
+<span id="cb35-142"><a href="model-training.html#cb35-142" tabindex="-1"></a>        <span class="st">&#39;source&#39;</span>: [source] <span class="op">*</span> <span class="bu">len</span>(predicted),</span>
+<span id="cb35-143"><a href="model-training.html#cb35-143" tabindex="-1"></a>        <span class="st">&#39;predicted&#39;</span>: predicted[:],</span>
+<span id="cb35-144"><a href="model-training.html#cb35-144" tabindex="-1"></a>        <span class="st">&#39;actual&#39;</span>: actual[:,<span class="dv">0</span>]</span>
+<span id="cb35-145"><a href="model-training.html#cb35-145" tabindex="-1"></a>        })</span>
+<span id="cb35-146"><a href="model-training.html#cb35-146" tabindex="-1"></a> </span>
+<span id="cb35-147"><a href="model-training.html#cb35-147" tabindex="-1"></a>    <span class="co"># Save the results</span></span>
+<span id="cb35-148"><a href="model-training.html#cb35-148" tabindex="-1"></a>    results_df.to_csv(<span class="ss">f&#39;results/results_training_</span><span class="sc">{</span>models<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>source<span class="sc">}</span><span class="ss">_fold</span><span class="sc">{</span>fold_no<span class="sc">}</span><span class="ss">.csv&#39;</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb35-149"><a href="model-training.html#cb35-149" tabindex="-1"></a>    final_df <span class="op">=</span> pd.concat([final_df,results_df])</span>
+<span id="cb35-150"><a href="model-training.html#cb35-150" tabindex="-1"></a>    model.save(<span class="ss">f&#39;results/model_</span><span class="sc">{</span>models<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>source<span class="sc">}</span><span class="ss">_fold_</span><span class="sc">{</span>fold_no<span class="sc">}</span><span class="ss">.keras&#39;</span>)</span>
+<span id="cb35-151"><a href="model-training.html#cb35-151" tabindex="-1"></a>    <span class="co"># Update fold number</span></span>
+<span id="cb35-152"><a href="model-training.html#cb35-152" tabindex="-1"></a>    fold_no <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb35-153"><a href="model-training.html#cb35-153" tabindex="-1"></a>final_df.to_csv(<span class="ss">f&#39;results/final_results_</span><span class="sc">{</span>models<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>source<span class="sc">}</span><span class="ss">.csv&#39;</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div>
+</div>
+<div id="between-subject-centering" class="section level3 hasAnchor" number="3.3.2">
+<h3><span class="header-section-number">3.3.2</span> Between-subject centering<a href="model-training.html#between-subject-centering" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb36"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb36-1"><a href="model-training.html#cb36-1" tabindex="-1"></a><span class="co"># For logging and loading files</span></span>
+<span id="cb36-2"><a href="model-training.html#cb36-2" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb36-3"><a href="model-training.html#cb36-3" tabindex="-1"></a><span class="im">import</span> argparse</span>
+<span id="cb36-4"><a href="model-training.html#cb36-4" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb36-5"><a href="model-training.html#cb36-5" tabindex="-1"></a></span>
+<span id="cb36-6"><a href="model-training.html#cb36-6" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb36-7"><a href="model-training.html#cb36-7" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb36-8"><a href="model-training.html#cb36-8" tabindex="-1"></a></span>
+<span id="cb36-9"><a href="model-training.html#cb36-9" tabindex="-1"></a><span class="co"># ML Libs</span></span>
+<span id="cb36-10"><a href="model-training.html#cb36-10" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> preprocessing</span>
+<span id="cb36-11"><a href="model-training.html#cb36-11" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> model_selection</span>
+<span id="cb36-12"><a href="model-training.html#cb36-12" tabindex="-1"></a><span class="im">import</span> tensorflow <span class="im">as</span> tf</span>
+<span id="cb36-13"><a href="model-training.html#cb36-13" tabindex="-1"></a><span class="im">from</span> tensorflow.keras.layers <span class="im">import</span> Input, LSTM, Dense</span>
+<span id="cb36-14"><a href="model-training.html#cb36-14" tabindex="-1"></a><span class="im">from</span> tensorflow.keras.models <span class="im">import</span> Model</span>
+<span id="cb36-15"><a href="model-training.html#cb36-15" tabindex="-1"></a></span>
+<span id="cb36-16"><a href="model-training.html#cb36-16" tabindex="-1"></a><span class="co"># Data prep (the pandas port of the old R chunk)</span></span>
+<span id="cb36-17"><a href="model-training.html#cb36-17" tabindex="-1"></a><span class="im">from</span> functions <span class="im">import</span> build_datasets</span>
+<span id="cb36-18"><a href="model-training.html#cb36-18" tabindex="-1"></a></span>
+<span id="cb36-19"><a href="model-training.html#cb36-19" tabindex="-1"></a><span class="co"># Ensure GPUs are visible</span></span>
+<span id="cb36-20"><a href="model-training.html#cb36-20" tabindex="-1"></a>gpus <span class="op">=</span> tf.config.list_physical_devices(<span class="st">&#39;GPU&#39;</span>)</span>
+<span id="cb36-21"><a href="model-training.html#cb36-21" tabindex="-1"></a><span class="cf">if</span> gpus:</span>
+<span id="cb36-22"><a href="model-training.html#cb36-22" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb36-23"><a href="model-training.html#cb36-23" tabindex="-1"></a>        <span class="cf">for</span> gpu <span class="kw">in</span> gpus:</span>
+<span id="cb36-24"><a href="model-training.html#cb36-24" tabindex="-1"></a>            tf.config.experimental.set_memory_growth(gpu, <span class="va">True</span>)</span>
+<span id="cb36-25"><a href="model-training.html#cb36-25" tabindex="-1"></a>        logical_gpus <span class="op">=</span> tf.config.list_logical_devices(<span class="st">&#39;GPU&#39;</span>)</span>
+<span id="cb36-26"><a href="model-training.html#cb36-26" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="bu">len</span>(gpus)<span class="sc">}</span><span class="ss"> Physical GPUs, </span><span class="sc">{</span><span class="bu">len</span>(logical_gpus)<span class="sc">}</span><span class="ss"> Logical GPUs&quot;</span>)</span>
+<span id="cb36-27"><a href="model-training.html#cb36-27" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">RuntimeError</span> <span class="im">as</span> e:</span>
+<span id="cb36-28"><a href="model-training.html#cb36-28" tabindex="-1"></a>        <span class="bu">print</span>(e)</span>
+<span id="cb36-29"><a href="model-training.html#cb36-29" tabindex="-1"></a></span>
+<span id="cb36-30"><a href="model-training.html#cb36-30" tabindex="-1"></a><span class="co"># Parse command line arguments</span></span>
+<span id="cb36-31"><a href="model-training.html#cb36-31" tabindex="-1"></a>parser <span class="op">=</span> argparse.ArgumentParser()</span>
+<span id="cb36-32"><a href="model-training.html#cb36-32" tabindex="-1"></a>parser.add_argument(<span class="st">&quot;--day_week&quot;</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">str</span>, choices<span class="op">=</span>[<span class="st">&quot;day&quot;</span>, <span class="st">&quot;week&quot;</span>], required<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb36-33"><a href="model-training.html#cb36-33" tabindex="-1"></a>parser.add_argument(<span class="st">&quot;--var&quot;</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">str</span>, choices<span class="op">=</span>[<span class="st">&quot;ema&quot;</span>, <span class="st">&quot;epa&quot;</span>, <span class="st">&quot;all&quot;</span>, <span class="st">&quot;phq_lag1&quot;</span>], required<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb36-34"><a href="model-training.html#cb36-34" tabindex="-1"></a>args <span class="op">=</span> parser.parse_args()</span>
+<span id="cb36-35"><a href="model-training.html#cb36-35" tabindex="-1"></a></span>
+<span id="cb36-36"><a href="model-training.html#cb36-36" tabindex="-1"></a><span class="co"># get arguments</span></span>
+<span id="cb36-37"><a href="model-training.html#cb36-37" tabindex="-1"></a>models <span class="op">=</span> args.day_week</span>
+<span id="cb36-38"><a href="model-training.html#cb36-38" tabindex="-1"></a>source <span class="op">=</span> args.var</span>
+<span id="cb36-39"><a href="model-training.html#cb36-39" tabindex="-1"></a></span>
+<span id="cb36-40"><a href="model-training.html#cb36-40" tabindex="-1"></a><span class="co"># Set-up dictionary with model parameters from tuning</span></span>
+<span id="cb36-41"><a href="model-training.html#cb36-41" tabindex="-1"></a>hyperparams <span class="op">=</span> {</span>
+<span id="cb36-42"><a href="model-training.html#cb36-42" tabindex="-1"></a>    <span class="st">&quot;day&quot;</span>: {</span>
+<span id="cb36-43"><a href="model-training.html#cb36-43" tabindex="-1"></a>        <span class="st">&quot;n_layers&quot;</span>: <span class="dv">2</span>,</span>
+<span id="cb36-44"><a href="model-training.html#cb36-44" tabindex="-1"></a>        <span class="st">&quot;units&quot;</span>: [<span class="dv">32</span>, <span class="dv">16</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>],</span>
+<span id="cb36-45"><a href="model-training.html#cb36-45" tabindex="-1"></a>        <span class="st">&quot;dropouts&quot;</span>: [<span class="fl">0.2</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">0.2</span>],</span>
+<span id="cb36-46"><a href="model-training.html#cb36-46" tabindex="-1"></a>        <span class="st">&quot;l2_regs&quot;</span>: [<span class="dv">0</span>, <span class="fl">0.2</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>],</span>
+<span id="cb36-47"><a href="model-training.html#cb36-47" tabindex="-1"></a>        <span class="st">&quot;lr&quot;</span>: <span class="fl">0.0005</span>,</span>
+<span id="cb36-48"><a href="model-training.html#cb36-48" tabindex="-1"></a>        <span class="st">&quot;activation&quot;</span>: <span class="st">&quot;exponential&quot;</span></span>
+<span id="cb36-49"><a href="model-training.html#cb36-49" tabindex="-1"></a>    },</span>
+<span id="cb36-50"><a href="model-training.html#cb36-50" tabindex="-1"></a>    <span class="st">&quot;week&quot;</span>: {</span>
+<span id="cb36-51"><a href="model-training.html#cb36-51" tabindex="-1"></a>        <span class="st">&quot;n_layers&quot;</span>: <span class="dv">2</span>,</span>
+<span id="cb36-52"><a href="model-training.html#cb36-52" tabindex="-1"></a>        <span class="st">&quot;units&quot;</span>: [<span class="dv">8</span>, <span class="dv">128</span>, <span class="dv">16</span>, <span class="dv">32</span>, <span class="dv">128</span>],</span>
+<span id="cb36-53"><a href="model-training.html#cb36-53" tabindex="-1"></a>        <span class="st">&quot;dropouts&quot;</span>: [<span class="fl">0.4</span>, <span class="fl">0.3</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">0.4</span>],</span>
+<span id="cb36-54"><a href="model-training.html#cb36-54" tabindex="-1"></a>        <span class="st">&quot;l2_regs&quot;</span>: [<span class="fl">1.864809205959805e-05</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>],</span>
+<span id="cb36-55"><a href="model-training.html#cb36-55" tabindex="-1"></a>        <span class="st">&quot;lr&quot;</span>: <span class="fl">0.0055</span>,</span>
+<span id="cb36-56"><a href="model-training.html#cb36-56" tabindex="-1"></a>        <span class="st">&quot;activation&quot;</span>: <span class="st">&quot;exponential&quot;</span></span>
+<span id="cb36-57"><a href="model-training.html#cb36-57" tabindex="-1"></a>    }</span>
+<span id="cb36-58"><a href="model-training.html#cb36-58" tabindex="-1"></a>}</span>
+<span id="cb36-59"><a href="model-training.html#cb36-59" tabindex="-1"></a></span>
+<span id="cb36-60"><a href="model-training.html#cb36-60" tabindex="-1"></a><span class="co"># pick the right params based on models argument</span></span>
+<span id="cb36-61"><a href="model-training.html#cb36-61" tabindex="-1"></a>params <span class="op">=</span> hyperparams[models]</span>
+<span id="cb36-62"><a href="model-training.html#cb36-62" tabindex="-1"></a></span>
+<span id="cb36-63"><a href="model-training.html#cb36-63" tabindex="-1"></a></span>
+<span id="cb36-64"><a href="model-training.html#cb36-64" tabindex="-1"></a><span class="kw">def</span> final_model(x, params):</span>
+<span id="cb36-65"><a href="model-training.html#cb36-65" tabindex="-1"></a>    input_layer <span class="op">=</span> Input(shape<span class="op">=</span>(x.shape[<span class="dv">1</span>], x.shape[<span class="dv">2</span>]))</span>
+<span id="cb36-66"><a href="model-training.html#cb36-66" tabindex="-1"></a>    x_model <span class="op">=</span> input_layer</span>
+<span id="cb36-67"><a href="model-training.html#cb36-67" tabindex="-1"></a>    <span class="co"># Add a normalization layer</span></span>
+<span id="cb36-68"><a href="model-training.html#cb36-68" tabindex="-1"></a>    scaler <span class="op">=</span> tf.keras.layers.Normalization(axis<span class="op">=-</span><span class="dv">1</span>)</span>
+<span id="cb36-69"><a href="model-training.html#cb36-69" tabindex="-1"></a>    scaler.adapt(x)</span>
+<span id="cb36-70"><a href="model-training.html#cb36-70" tabindex="-1"></a>    x_model <span class="op">=</span> scaler(x_model)</span>
+<span id="cb36-71"><a href="model-training.html#cb36-71" tabindex="-1"></a></span>
+<span id="cb36-72"><a href="model-training.html#cb36-72" tabindex="-1"></a>    <span class="co"># Use dictonary based on tuning to build LSTM network</span></span>
+<span id="cb36-73"><a href="model-training.html#cb36-73" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(params[<span class="st">&quot;n_layers&quot;</span>]):</span>
+<span id="cb36-74"><a href="model-training.html#cb36-74" tabindex="-1"></a>        return_seq <span class="op">=</span> (i <span class="op">&lt;</span> params[<span class="st">&quot;n_layers&quot;</span>] <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb36-75"><a href="model-training.html#cb36-75" tabindex="-1"></a>        x_model <span class="op">=</span> LSTM(</span>
+<span id="cb36-76"><a href="model-training.html#cb36-76" tabindex="-1"></a>            units<span class="op">=</span>params[<span class="st">&quot;units&quot;</span>][i],</span>
+<span id="cb36-77"><a href="model-training.html#cb36-77" tabindex="-1"></a>            dropout<span class="op">=</span>params[<span class="st">&quot;dropouts&quot;</span>][i],</span>
+<span id="cb36-78"><a href="model-training.html#cb36-78" tabindex="-1"></a>            kernel_regularizer<span class="op">=</span>tf.keras.regularizers.l2(params[<span class="st">&quot;l2_regs&quot;</span>][i]),</span>
+<span id="cb36-79"><a href="model-training.html#cb36-79" tabindex="-1"></a>            return_sequences<span class="op">=</span>return_seq</span>
+<span id="cb36-80"><a href="model-training.html#cb36-80" tabindex="-1"></a>        )(x_model)</span>
+<span id="cb36-81"><a href="model-training.html#cb36-81" tabindex="-1"></a></span>
+<span id="cb36-82"><a href="model-training.html#cb36-82" tabindex="-1"></a>    output <span class="op">=</span> Dense(units<span class="op">=</span><span class="dv">1</span>, activation<span class="op">=</span>params[<span class="st">&quot;activation&quot;</span>])(x_model)</span>
+<span id="cb36-83"><a href="model-training.html#cb36-83" tabindex="-1"></a></span>
+<span id="cb36-84"><a href="model-training.html#cb36-84" tabindex="-1"></a>    model <span class="op">=</span> Model(inputs<span class="op">=</span>input_layer, outputs<span class="op">=</span>output)</span>
+<span id="cb36-85"><a href="model-training.html#cb36-85" tabindex="-1"></a>    model.<span class="bu">compile</span>(</span>
+<span id="cb36-86"><a href="model-training.html#cb36-86" tabindex="-1"></a>        loss<span class="op">=</span><span class="st">&quot;huber&quot;</span>,</span>
+<span id="cb36-87"><a href="model-training.html#cb36-87" tabindex="-1"></a>        <span class="co"># Same optimizer settings as the tuning script: legacy Adam (the TF 2.11</span></span>
+<span id="cb36-88"><a href="model-training.html#cb36-88" tabindex="-1"></a>        <span class="co"># XLA-JIT slow-compile fix) and clipnorm=1.0 </span></span>
+<span id="cb36-89"><a href="model-training.html#cb36-89" tabindex="-1"></a>        optimizer<span class="op">=</span>tf.keras.optimizers.legacy.Adam(learning_rate<span class="op">=</span>params[<span class="st">&quot;lr&quot;</span>], clipnorm<span class="op">=</span><span class="fl">1.0</span>),</span>
+<span id="cb36-90"><a href="model-training.html#cb36-90" tabindex="-1"></a>        metrics<span class="op">=</span>[<span class="st">&quot;mean_squared_error&quot;</span>, <span class="st">&quot;mean_absolute_error&quot;</span>, <span class="st">&quot;mean_absolute_percentage_error&quot;</span>]</span>
+<span id="cb36-91"><a href="model-training.html#cb36-91" tabindex="-1"></a>    )</span>
+<span id="cb36-92"><a href="model-training.html#cb36-92" tabindex="-1"></a>    <span class="cf">return</span> model</span>
+<span id="cb36-93"><a href="model-training.html#cb36-93" tabindex="-1"></a></span>
+<span id="cb36-94"><a href="model-training.html#cb36-94" tabindex="-1"></a></span>
+<span id="cb36-95"><a href="model-training.html#cb36-95" tabindex="-1"></a><span class="co"># Build the datasets in memory</span></span>
+<span id="cb36-96"><a href="model-training.html#cb36-96" tabindex="-1"></a>DATA_DIR <span class="op">=</span> Path(<span class="st">&quot;data&quot;</span>)</span>
+<span id="cb36-97"><a href="model-training.html#cb36-97" tabindex="-1"></a>df_features_mix <span class="op">=</span> pd.read_csv(DATA_DIR <span class="op">/</span> <span class="st">&quot;df_features_imputed.csv&quot;</span>)</span>
+<span id="cb36-98"><a href="model-training.html#cb36-98" tabindex="-1"></a>ids_training <span class="op">=</span> pd.read_csv(DATA_DIR <span class="op">/</span> <span class="st">&quot;imputed_training.csv&quot;</span>)[[<span class="st">&quot;external_id&quot;</span>]].drop_duplicates()</span>
+<span id="cb36-99"><a href="model-training.html#cb36-99" tabindex="-1"></a>ids_testing <span class="op">=</span> pd.read_csv(DATA_DIR <span class="op">/</span> <span class="st">&quot;imputed_testing.csv&quot;</span>)[[<span class="st">&quot;external_id&quot;</span>]].drop_duplicates()</span>
+<span id="cb36-100"><a href="model-training.html#cb36-100" tabindex="-1"></a>datasets <span class="op">=</span> build_datasets(df_features_mix, ids_training, ids_testing)</span>
+<span id="cb36-101"><a href="model-training.html#cb36-101" tabindex="-1"></a></span>
+<span id="cb36-102"><a href="model-training.html#cb36-102" tabindex="-1"></a><span class="co"># Load data</span></span>
+<span id="cb36-103"><a href="model-training.html#cb36-103" tabindex="-1"></a><span class="co"># ema / epa / all are already 3D arrays (rows, timesteps, n_vars) from feature_mat();</span></span>
+<span id="cb36-104"><a href="model-training.html#cb36-104" tabindex="-1"></a><span class="co"># phq_lag1 is a one-column DataFrame, handled below.</span></span>
+<span id="cb36-105"><a href="model-training.html#cb36-105" tabindex="-1"></a>train_x <span class="op">=</span> datasets[models][<span class="st">&quot;train&quot;</span>][source]</span>
+<span id="cb36-106"><a href="model-training.html#cb36-106" tabindex="-1"></a>train_y <span class="op">=</span> np.float32(datasets[models][<span class="st">&quot;train&quot;</span>][<span class="st">&quot;phq&quot;</span>].values <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb36-107"><a href="model-training.html#cb36-107" tabindex="-1"></a>train_s <span class="op">=</span> datasets[models][<span class="st">&quot;train&quot;</span>][<span class="st">&quot;subs&quot;</span>].values</span>
+<span id="cb36-108"><a href="model-training.html#cb36-108" tabindex="-1"></a>train_subs_fac <span class="op">=</span> preprocessing.LabelEncoder().fit_transform(train_s.ravel())</span>
+<span id="cb36-109"><a href="model-training.html#cb36-109" tabindex="-1"></a></span>
+<span id="cb36-110"><a href="model-training.html#cb36-110" tabindex="-1"></a><span class="co"># Feature names / lag-1 baseline input</span></span>
+<span id="cb36-111"><a href="model-training.html#cb36-111" tabindex="-1"></a><span class="cf">if</span> source <span class="op">==</span> <span class="st">&quot;phq_lag1&quot;</span>:</span>
+<span id="cb36-112"><a href="model-training.html#cb36-112" tabindex="-1"></a>    feature_names <span class="op">=</span> [<span class="st">&quot;phq_lag1&quot;</span>]</span>
+<span id="cb36-113"><a href="model-training.html#cb36-113" tabindex="-1"></a>    train_x <span class="op">=</span> train_x.to_numpy().reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb36-114"><a href="model-training.html#cb36-114" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb36-115"><a href="model-training.html#cb36-115" tabindex="-1"></a>    feature_names <span class="op">=</span> datasets[<span class="ss">f&quot;</span><span class="sc">{</span>source<span class="sc">}</span><span class="ss">_vars&quot;</span>]</span>
+<span id="cb36-116"><a href="model-training.html#cb36-116" tabindex="-1"></a></span>
+<span id="cb36-117"><a href="model-training.html#cb36-117" tabindex="-1"></a>os.makedirs(<span class="st">&quot;results&quot;</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb36-118"><a href="model-training.html#cb36-118" tabindex="-1"></a>tf.keras.utils.set_random_seed(<span class="dv">666</span>)</span>
+<span id="cb36-119"><a href="model-training.html#cb36-119" tabindex="-1"></a></span>
+<span id="cb36-120"><a href="model-training.html#cb36-120" tabindex="-1"></a><span class="co"># -----------------------</span></span>
+<span id="cb36-121"><a href="model-training.html#cb36-121" tabindex="-1"></a><span class="co"># Grouped 10-fold CV</span></span>
+<span id="cb36-122"><a href="model-training.html#cb36-122" tabindex="-1"></a><span class="co"># -----------------------</span></span>
+<span id="cb36-123"><a href="model-training.html#cb36-123" tabindex="-1"></a></span>
+<span id="cb36-124"><a href="model-training.html#cb36-124" tabindex="-1"></a><span class="co"># Perform 10-fold cross-validation grouped by participant ID</span></span>
+<span id="cb36-125"><a href="model-training.html#cb36-125" tabindex="-1"></a>validation_holdout <span class="op">=</span> model_selection.GroupKFold(n_splits<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb36-126"><a href="model-training.html#cb36-126" tabindex="-1"></a>fold_no <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb36-127"><a href="model-training.html#cb36-127" tabindex="-1"></a>fold_results <span class="op">=</span> []</span>
+<span id="cb36-128"><a href="model-training.html#cb36-128" tabindex="-1"></a><span class="cf">for</span> train_index, val_index <span class="kw">in</span> validation_holdout.split(train_x, train_y, groups<span class="op">=</span>train_subs_fac):</span>
+<span id="cb36-129"><a href="model-training.html#cb36-129" tabindex="-1"></a></span>
+<span id="cb36-130"><a href="model-training.html#cb36-130" tabindex="-1"></a>    <span class="co"># Create the fold for validation tuning</span></span>
+<span id="cb36-131"><a href="model-training.html#cb36-131" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&#39;Creating fold </span><span class="sc">{</span>fold_no<span class="sc">}</span><span class="ss"> data...&#39;</span>)</span>
+<span id="cb36-132"><a href="model-training.html#cb36-132" tabindex="-1"></a>    x_train_fold, x_val_fold <span class="op">=</span> train_x[train_index], train_x[val_index]</span>
+<span id="cb36-133"><a href="model-training.html#cb36-133" tabindex="-1"></a>    y_train_fold, y_val_fold <span class="op">=</span> train_y[train_index], train_y[val_index]</span>
+<span id="cb36-134"><a href="model-training.html#cb36-134" tabindex="-1"></a>    subs_train_fold, subs_val_fold <span class="op">=</span> train_s[train_index], train_s[val_index]</span>
+<span id="cb36-135"><a href="model-training.html#cb36-135" tabindex="-1"></a></span>
+<span id="cb36-136"><a href="model-training.html#cb36-136" tabindex="-1"></a>    <span class="co"># Data used for fitting and for early stopping</span></span>
+<span id="cb36-137"><a href="model-training.html#cb36-137" tabindex="-1"></a>    fit_x, fit_y <span class="op">=</span> x_train_fold, y_train_fold</span>
+<span id="cb36-138"><a href="model-training.html#cb36-138" tabindex="-1"></a>    stop_data <span class="op">=</span> (x_val_fold, y_val_fold)</span>
+<span id="cb36-139"><a href="model-training.html#cb36-139" tabindex="-1"></a></span>
+<span id="cb36-140"><a href="model-training.html#cb36-140" tabindex="-1"></a>    <span class="co"># Build the model</span></span>
+<span id="cb36-141"><a href="model-training.html#cb36-141" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&#39;Building model for fold </span><span class="sc">{</span>fold_no<span class="sc">}</span><span class="ss"> ...&#39;</span>)</span>
+<span id="cb36-142"><a href="model-training.html#cb36-142" tabindex="-1"></a>    tf.keras.backend.clear_session()</span>
+<span id="cb36-143"><a href="model-training.html#cb36-143" tabindex="-1"></a>    model <span class="op">=</span> final_model(x_train_fold, params)</span>
+<span id="cb36-144"><a href="model-training.html#cb36-144" tabindex="-1"></a>    optional_stopping <span class="op">=</span> tf.keras.callbacks.EarlyStopping(monitor<span class="op">=</span><span class="st">&quot;val_loss&quot;</span>, patience<span class="op">=</span><span class="dv">1000</span>, restore_best_weights<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb36-145"><a href="model-training.html#cb36-145" tabindex="-1"></a></span>
+<span id="cb36-146"><a href="model-training.html#cb36-146" tabindex="-1"></a>    <span class="co"># Run</span></span>
+<span id="cb36-147"><a href="model-training.html#cb36-147" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&#39;Training for fold </span><span class="sc">{</span>fold_no<span class="sc">}</span><span class="ss"> ...&#39;</span>)</span>
+<span id="cb36-148"><a href="model-training.html#cb36-148" tabindex="-1"></a>    history <span class="op">=</span> model.fit(fit_x,</span>
+<span id="cb36-149"><a href="model-training.html#cb36-149" tabindex="-1"></a>                        fit_y,</span>
+<span id="cb36-150"><a href="model-training.html#cb36-150" tabindex="-1"></a>                        epochs<span class="op">=</span><span class="dv">5000</span>,</span>
+<span id="cb36-151"><a href="model-training.html#cb36-151" tabindex="-1"></a>                        batch_size<span class="op">=</span><span class="dv">64</span>,</span>
+<span id="cb36-152"><a href="model-training.html#cb36-152" tabindex="-1"></a>                        validation_data<span class="op">=</span>stop_data,</span>
+<span id="cb36-153"><a href="model-training.html#cb36-153" tabindex="-1"></a>                        callbacks<span class="op">=</span>[optional_stopping],</span>
+<span id="cb36-154"><a href="model-training.html#cb36-154" tabindex="-1"></a>                        verbose<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb36-155"><a href="model-training.html#cb36-155" tabindex="-1"></a></span>
+<span id="cb36-156"><a href="model-training.html#cb36-156" tabindex="-1"></a>    predicted <span class="op">=</span> model.predict(x_val_fold, verbose<span class="op">=</span><span class="dv">0</span>)[:, <span class="dv">0</span>].flatten()</span>
+<span id="cb36-157"><a href="model-training.html#cb36-157" tabindex="-1"></a>    actual <span class="op">=</span> y_val_fold</span>
+<span id="cb36-158"><a href="model-training.html#cb36-158" tabindex="-1"></a></span>
+<span id="cb36-159"><a href="model-training.html#cb36-159" tabindex="-1"></a>    <span class="co"># Merge into a DataFrame</span></span>
+<span id="cb36-160"><a href="model-training.html#cb36-160" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&#39;Saving results for fold </span><span class="sc">{</span>fold_no<span class="sc">}</span><span class="ss"> ...&#39;</span>)</span>
+<span id="cb36-161"><a href="model-training.html#cb36-161" tabindex="-1"></a>    results_df <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb36-162"><a href="model-training.html#cb36-162" tabindex="-1"></a>        <span class="st">&#39;fold&#39;</span>: [fold_no] <span class="op">*</span> <span class="bu">len</span>(predicted),</span>
+<span id="cb36-163"><a href="model-training.html#cb36-163" tabindex="-1"></a>        <span class="st">&#39;sub_id&#39;</span>: subs_val_fold[:, <span class="dv">0</span>],</span>
+<span id="cb36-164"><a href="model-training.html#cb36-164" tabindex="-1"></a>        <span class="st">&#39;model&#39;</span>: [models] <span class="op">*</span> <span class="bu">len</span>(predicted),</span>
+<span id="cb36-165"><a href="model-training.html#cb36-165" tabindex="-1"></a>        <span class="st">&#39;source&#39;</span>: [source] <span class="op">*</span> <span class="bu">len</span>(predicted),</span>
+<span id="cb36-166"><a href="model-training.html#cb36-166" tabindex="-1"></a>        <span class="st">&#39;predicted&#39;</span>: predicted[:],</span>
+<span id="cb36-167"><a href="model-training.html#cb36-167" tabindex="-1"></a>        <span class="st">&#39;actual&#39;</span>: actual[:, <span class="dv">0</span>]</span>
+<span id="cb36-168"><a href="model-training.html#cb36-168" tabindex="-1"></a>    })</span>
+<span id="cb36-169"><a href="model-training.html#cb36-169" tabindex="-1"></a></span>
+<span id="cb36-170"><a href="model-training.html#cb36-170" tabindex="-1"></a>    <span class="co"># Save the results</span></span>
+<span id="cb36-171"><a href="model-training.html#cb36-171" tabindex="-1"></a>    results_df.to_csv(<span class="ss">f&#39;results/results_training_</span><span class="sc">{</span>models<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>source<span class="sc">}</span><span class="ss">_fold</span><span class="sc">{</span>fold_no<span class="sc">}</span><span class="ss">_uncentered.csv&#39;</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb36-172"><a href="model-training.html#cb36-172" tabindex="-1"></a>    fold_results.append(results_df)</span>
+<span id="cb36-173"><a href="model-training.html#cb36-173" tabindex="-1"></a>    model.save(<span class="ss">f&#39;results/model_</span><span class="sc">{</span>models<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>source<span class="sc">}</span><span class="ss">_fold_</span><span class="sc">{</span>fold_no<span class="sc">}</span><span class="ss">_uncentered.keras&#39;</span>)</span>
+<span id="cb36-174"><a href="model-training.html#cb36-174" tabindex="-1"></a>    <span class="co"># Update fold number</span></span>
+<span id="cb36-175"><a href="model-training.html#cb36-175" tabindex="-1"></a>    fold_no <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb36-176"><a href="model-training.html#cb36-176" tabindex="-1"></a></span>
+<span id="cb36-177"><a href="model-training.html#cb36-177" tabindex="-1"></a>final_df <span class="op">=</span> pd.concat(fold_results, ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb36-178"><a href="model-training.html#cb36-178" tabindex="-1"></a>final_df.to_csv(<span class="ss">f&#39;results/final_results_</span><span class="sc">{</span>models<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>source<span class="sc">}</span><span class="ss">_uncentered.csv&#39;</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div>
+</div>
+</div>
+<div id="baseline-model" class="section level2 hasAnchor" number="3.4">
+<h2><span class="header-section-number">3.4</span> Baseline Model<a href="model-training.html#baseline-model" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>This is a basic baseline model looking at simple averaging per week or day using a LASSO regression. This was added following paper revisions.</p>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="model-training.html#cb37-1" tabindex="-1"></a><span class="co"># Extra analyses for reviewers</span></span>
+<span id="cb37-2"><a href="model-training.html#cb37-2" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb37-3"><a href="model-training.html#cb37-3" tabindex="-1"></a><span class="fu">library</span>(caret)</span>
+<span id="cb37-4"><a href="model-training.html#cb37-4" tabindex="-1"></a><span class="fu">library</span>(doParallel)  <span class="co"># use doParallel, not parallelly — works with caret&#39;s allowParallel</span></span>
+<span id="cb37-5"><a href="model-training.html#cb37-5" tabindex="-1"></a></span>
+<span id="cb37-6"><a href="model-training.html#cb37-6" tabindex="-1"></a><span class="co"># ── Arguments ─────────────────────────────────────────────────────────────────</span></span>
+<span id="cb37-7"><a href="model-training.html#cb37-7" tabindex="-1"></a>args <span class="ot">&lt;-</span> <span class="fu">commandArgs</span>(<span class="at">trailingOnly =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb37-8"><a href="model-training.html#cb37-8" tabindex="-1"></a>var_type     <span class="ot">&lt;-</span> args[<span class="dv">1</span>]  <span class="co"># &quot;daily&quot; or &quot;weekly&quot;</span></span>
+<span id="cb37-9"><a href="model-training.html#cb37-9" tabindex="-1"></a>predictor_var <span class="ot">&lt;-</span> args[<span class="dv">2</span>]  <span class="co"># &quot;ema&quot;, &quot;epa&quot;, or &quot;all&quot;</span></span>
+<span id="cb37-10"><a href="model-training.html#cb37-10" tabindex="-1"></a></span>
+<span id="cb37-11"><a href="model-training.html#cb37-11" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Running model:&quot;</span>, predictor_var, <span class="st">&quot;| Level:&quot;</span>, var_type, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb37-12"><a href="model-training.html#cb37-12" tabindex="-1"></a></span>
+<span id="cb37-13"><a href="model-training.html#cb37-13" tabindex="-1"></a><span class="co"># ── Load and preprocess data ───────────────────────────────────────────────────</span></span>
+<span id="cb37-14"><a href="model-training.html#cb37-14" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/imputed_training.csv&quot;</span>)</span>
+<span id="cb37-15"><a href="model-training.html#cb37-15" tabindex="-1"></a>predictors    <span class="ot">&lt;-</span> <span class="fu">colnames</span>(df)[<span class="dv">7</span><span class="sc">:</span><span class="dv">111</span>]</span>
+<span id="cb37-16"><a href="model-training.html#cb37-16" tabindex="-1"></a>predictors_epa <span class="ot">&lt;-</span> predictors[<span class="dv">78</span><span class="sc">:</span><span class="dv">105</span>]</span>
+<span id="cb37-17"><a href="model-training.html#cb37-17" tabindex="-1"></a>predictors_ema <span class="ot">&lt;-</span> predictors[<span class="dv">1</span><span class="sc">:</span><span class="dv">77</span>]</span>
+<span id="cb37-18"><a href="model-training.html#cb37-18" tabindex="-1"></a>predictors_ema_scalable <span class="ot">=</span> <span class="fu">c</span>( <span class="st">&quot;overwhelm_d&quot;</span>, <span class="st">&quot;motivated_d&quot;</span>, <span class="st">&quot;stressed_d&quot;</span>, <span class="st">&quot;ruminate_d&quot;</span>, <span class="st">&quot;tired_d&quot;</span>, <span class="st">&quot;nervous_d&quot;</span>, <span class="st">&quot;sad_d&quot;</span>, <span class="st">&quot;relaxed_d&quot;</span>, </span>
+<span id="cb37-19"><a href="model-training.html#cb37-19" tabindex="-1"></a><span class="st">&quot;cheerful_d&quot;</span>, <span class="st">&quot;irritable_d&quot;</span>, <span class="st">&quot;activity_enjoy_d&quot;</span>, <span class="st">&quot;location_d&quot;</span>,<span class="st">&quot;offline_enjoy_d&quot;</span>, <span class="st">&quot;online_enjoy_d&quot;</span>, </span>
+<span id="cb37-20"><a href="model-training.html#cb37-20" tabindex="-1"></a><span class="st">&#39;sleep_qual_m&#39;</span>,<span class="st">&#39;sleep_rest_m&#39;</span>,<span class="st">&#39;outlook_m&#39;</span>, <span class="st">&#39;sleep_qual_m&#39;</span>,<span class="st">&#39;sleep_rest_m&#39;</span>,<span class="st">&#39;outlook_m&#39;</span>, </span>
+<span id="cb37-21"><a href="model-training.html#cb37-21" tabindex="-1"></a><span class="st">&quot;discomfort_e&quot;</span>, <span class="st">&quot;emo_reg_e&quot;</span>, <span class="st">&quot;useful_e&quot;</span>, <span class="st">&quot;neg_exp_e&quot;</span>,<span class="st">&quot;pos_exp_e&quot;</span>)</span>
+<span id="cb37-22"><a href="model-training.html#cb37-22" tabindex="-1"></a></span>
+<span id="cb37-23"><a href="model-training.html#cb37-23" tabindex="-1"></a><span class="do">## Daily</span></span>
+<span id="cb37-24"><a href="model-training.html#cb37-24" tabindex="-1"></a>df_day <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span></span>
+<span id="cb37-25"><a href="model-training.html#cb37-25" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">all_of</span>(<span class="fu">c</span>(predictors_ema_scalable, predictors_epa)), </span>
+<span id="cb37-26"><a href="model-training.html#cb37-26" tabindex="-1"></a>                       <span class="sc">~</span> (.x <span class="sc">-</span> <span class="fu">mean</span>(.x, <span class="at">na.rm =</span> T))<span class="sc">/</span><span class="fu">sd</span>(.x, <span class="at">na.rm =</span> T))) <span class="sc">%&gt;%</span> </span>
+<span id="cb37-27"><a href="model-training.html#cb37-27" tabindex="-1"></a>    <span class="fu">group_by</span>(external_id, week_nr, day_nr) <span class="sc">%&gt;%</span></span>
+<span id="cb37-28"><a href="model-training.html#cb37-28" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">all_of</span>(predictors), <span class="sc">~</span> <span class="fu">mean</span>(.x, <span class="at">na.rm =</span> T), <span class="at">.names =</span> <span class="st">&quot;{.col}_mu&quot;</span>),</span>
+<span id="cb37-29"><a href="model-training.html#cb37-29" tabindex="-1"></a>           <span class="fu">across</span>(<span class="fu">all_of</span>(predictors), <span class="sc">~</span> <span class="fu">sd</span>(.x,   <span class="at">na.rm =</span> T), <span class="at">.names =</span> <span class="st">&quot;{.col}_sd&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb37-30"><a href="model-training.html#cb37-30" tabindex="-1"></a>    <span class="fu">distinct</span>(external_id, week_nr, day_nr, <span class="at">.keep_all =</span> T) <span class="sc">%&gt;%</span></span>
+<span id="cb37-31"><a href="model-training.html#cb37-31" tabindex="-1"></a>    <span class="fu">select</span>(<span class="sc">-</span><span class="fu">all_of</span>(predictors)) <span class="sc">%&gt;%</span> </span>
+<span id="cb37-32"><a href="model-training.html#cb37-32" tabindex="-1"></a>    <span class="fu">na.omit</span> () </span>
+<span id="cb37-33"><a href="model-training.html#cb37-33" tabindex="-1"></a></span>
+<span id="cb37-34"><a href="model-training.html#cb37-34" tabindex="-1"></a><span class="do">## Weekly</span></span>
+<span id="cb37-35"><a href="model-training.html#cb37-35" tabindex="-1"></a>df_week <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span></span>
+<span id="cb37-36"><a href="model-training.html#cb37-36" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">all_of</span>(<span class="fu">c</span>(predictors_ema_scalable, predictors_epa)), </span>
+<span id="cb37-37"><a href="model-training.html#cb37-37" tabindex="-1"></a>                       <span class="sc">~</span> (.x <span class="sc">-</span> <span class="fu">mean</span>(.x, <span class="at">na.rm =</span> T))<span class="sc">/</span><span class="fu">sd</span>(.x, <span class="at">na.rm =</span> T))) <span class="sc">%&gt;%</span> </span>
+<span id="cb37-38"><a href="model-training.html#cb37-38" tabindex="-1"></a>    <span class="fu">group_by</span>(external_id, week_nr) <span class="sc">%&gt;%</span></span>
+<span id="cb37-39"><a href="model-training.html#cb37-39" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">all_of</span>(predictors), <span class="sc">~</span> <span class="fu">mean</span>(.x, <span class="at">na.rm =</span> T), <span class="at">.names =</span> <span class="st">&quot;{.col}_mu&quot;</span>),</span>
+<span id="cb37-40"><a href="model-training.html#cb37-40" tabindex="-1"></a>           <span class="fu">across</span>(<span class="fu">all_of</span>(predictors), <span class="sc">~</span> <span class="fu">sd</span>(.x,   <span class="at">na.rm =</span> T), <span class="at">.names =</span> <span class="st">&quot;{.col}_sd&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb37-41"><a href="model-training.html#cb37-41" tabindex="-1"></a>    <span class="fu">distinct</span>(external_id, week_nr, <span class="at">.keep_all =</span> T) <span class="sc">%&gt;%</span></span>
+<span id="cb37-42"><a href="model-training.html#cb37-42" tabindex="-1"></a>    <span class="fu">select</span>(<span class="sc">-</span><span class="fu">all_of</span>(predictors)) <span class="sc">%&gt;%</span> </span>
+<span id="cb37-43"><a href="model-training.html#cb37-43" tabindex="-1"></a>    <span class="fu">na.omit</span>()</span>
+<span id="cb37-44"><a href="model-training.html#cb37-44" tabindex="-1"></a></span>
+<span id="cb37-45"><a href="model-training.html#cb37-45" tabindex="-1"></a><span class="co"># ── Predictor sets ─────────────────────────────────────────────────────────────</span></span>
+<span id="cb37-46"><a href="model-training.html#cb37-46" tabindex="-1"></a>pred_all <span class="ot">&lt;-</span> <span class="fu">colnames</span>(df_day)[<span class="fu">grep</span>(<span class="st">&quot;_mu$|_sd$&quot;</span>, <span class="fu">colnames</span>(df_day))]</span>
+<span id="cb37-47"><a href="model-training.html#cb37-47" tabindex="-1"></a></span>
+<span id="cb37-48"><a href="model-training.html#cb37-48" tabindex="-1"></a>ema_pattern <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">&quot;^(&quot;</span>, <span class="fu">paste</span>(predictors_ema, <span class="at">collapse =</span> <span class="st">&quot;|&quot;</span>), <span class="st">&quot;)_(mu|sd)$&quot;</span>)</span>
+<span id="cb37-49"><a href="model-training.html#cb37-49" tabindex="-1"></a>epa_pattern <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">&quot;^(&quot;</span>, <span class="fu">paste</span>(predictors_epa, <span class="at">collapse =</span> <span class="st">&quot;|&quot;</span>), <span class="st">&quot;)_(mu|sd)$&quot;</span>)</span>
+<span id="cb37-50"><a href="model-training.html#cb37-50" tabindex="-1"></a></span>
+<span id="cb37-51"><a href="model-training.html#cb37-51" tabindex="-1"></a>pred_ema <span class="ot">&lt;-</span> <span class="fu">grep</span>(ema_pattern, pred_all, <span class="at">value =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb37-52"><a href="model-training.html#cb37-52" tabindex="-1"></a>pred_epa <span class="ot">&lt;-</span> <span class="fu">grep</span>(epa_pattern, pred_all, <span class="at">value =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb37-53"><a href="model-training.html#cb37-53" tabindex="-1"></a></span>
+<span id="cb37-54"><a href="model-training.html#cb37-54" tabindex="-1"></a></span>
+<span id="cb37-55"><a href="model-training.html#cb37-55" tabindex="-1"></a>predictor_sets <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb37-56"><a href="model-training.html#cb37-56" tabindex="-1"></a>    <span class="at">ema =</span> pred_ema,</span>
+<span id="cb37-57"><a href="model-training.html#cb37-57" tabindex="-1"></a>    <span class="at">epa =</span> pred_epa,</span>
+<span id="cb37-58"><a href="model-training.html#cb37-58" tabindex="-1"></a>    <span class="at">all =</span> pred_all</span>
+<span id="cb37-59"><a href="model-training.html#cb37-59" tabindex="-1"></a>)</span>
+<span id="cb37-60"><a href="model-training.html#cb37-60" tabindex="-1"></a></span>
+<span id="cb37-61"><a href="model-training.html#cb37-61" tabindex="-1"></a><span class="co"># ── Outcome + data lookup ──────────────────────────────────────────────────────</span></span>
+<span id="cb37-62"><a href="model-training.html#cb37-62" tabindex="-1"></a>outcomes <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb37-63"><a href="model-training.html#cb37-63" tabindex="-1"></a>    <span class="at">daily  =</span> <span class="fu">list</span>(<span class="at">data =</span> df_day,  <span class="at">outcome =</span> <span class="st">&quot;phq2_sum_e&quot;</span>),</span>
+<span id="cb37-64"><a href="model-training.html#cb37-64" tabindex="-1"></a>    <span class="at">weekly =</span> <span class="fu">list</span>(<span class="at">data =</span> df_week, <span class="at">outcome =</span> <span class="st">&quot;phq9_sum_w&quot;</span>)</span>
+<span id="cb37-65"><a href="model-training.html#cb37-65" tabindex="-1"></a>)</span>
+<span id="cb37-66"><a href="model-training.html#cb37-66" tabindex="-1"></a></span>
+<span id="cb37-67"><a href="model-training.html#cb37-67" tabindex="-1"></a>predictors_selected <span class="ot">&lt;-</span> predictor_sets[[predictor_var]]</span>
+<span id="cb37-68"><a href="model-training.html#cb37-68" tabindex="-1"></a>outcome_selected    <span class="ot">&lt;-</span> outcomes[[var_type]]<span class="sc">$</span>outcome</span>
+<span id="cb37-69"><a href="model-training.html#cb37-69" tabindex="-1"></a>df_selected         <span class="ot">&lt;-</span> outcomes[[var_type]]<span class="sc">$</span>data</span>
+<span id="cb37-70"><a href="model-training.html#cb37-70" tabindex="-1"></a></span>
+<span id="cb37-71"><a href="model-training.html#cb37-71" tabindex="-1"></a><span class="co"># ── Model wrapper ────────────────────────────────────────────────────────────────</span></span>
+<span id="cb37-72"><a href="model-training.html#cb37-72" tabindex="-1"></a>run_lasso <span class="ot">&lt;-</span> <span class="cf">function</span>(df, predictors, outcome, <span class="at">id_col =</span> <span class="st">&quot;external_id&quot;</span>,</span>
+<span id="cb37-73"><a href="model-training.html#cb37-73" tabindex="-1"></a>                      <span class="at">n_folds =</span> <span class="dv">10</span>) {</span>
+<span id="cb37-74"><a href="model-training.html#cb37-74" tabindex="-1"></a>    </span>
+<span id="cb37-75"><a href="model-training.html#cb37-75" tabindex="-1"></a>    df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="fu">all_of</span>(<span class="fu">c</span>(id_col, predictors, outcome))) <span class="sc">%&gt;%</span> <span class="fu">na.omit</span>()</span>
+<span id="cb37-76"><a href="model-training.html#cb37-76" tabindex="-1"></a>    </span>
+<span id="cb37-77"><a href="model-training.html#cb37-77" tabindex="-1"></a>    groups <span class="ot">&lt;-</span> df[[id_col]]</span>
+<span id="cb37-78"><a href="model-training.html#cb37-78" tabindex="-1"></a>    folds  <span class="ot">&lt;-</span> <span class="fu">groupKFold</span>(groups, <span class="at">k =</span> n_folds)</span>
+<span id="cb37-79"><a href="model-training.html#cb37-79" tabindex="-1"></a>    </span>
+<span id="cb37-80"><a href="model-training.html#cb37-80" tabindex="-1"></a>    ctrl <span class="ot">&lt;-</span> <span class="fu">trainControl</span>(</span>
+<span id="cb37-81"><a href="model-training.html#cb37-81" tabindex="-1"></a>        <span class="at">method          =</span> <span class="st">&quot;cv&quot;</span>,</span>
+<span id="cb37-82"><a href="model-training.html#cb37-82" tabindex="-1"></a>        <span class="at">index           =</span> folds,</span>
+<span id="cb37-83"><a href="model-training.html#cb37-83" tabindex="-1"></a>        <span class="at">savePredictions =</span> <span class="st">&quot;final&quot;</span>,</span>
+<span id="cb37-84"><a href="model-training.html#cb37-84" tabindex="-1"></a>        <span class="at">allowParallel   =</span> <span class="cn">TRUE</span></span>
+<span id="cb37-85"><a href="model-training.html#cb37-85" tabindex="-1"></a>    )</span>
+<span id="cb37-86"><a href="model-training.html#cb37-86" tabindex="-1"></a>    </span>
+<span id="cb37-87"><a href="model-training.html#cb37-87" tabindex="-1"></a>    <span class="co"># Tune both alpha (lasso vs ridge mix) and lambda (regularization strength)</span></span>
+<span id="cb37-88"><a href="model-training.html#cb37-88" tabindex="-1"></a>    tune_grid <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(</span>
+<span id="cb37-89"><a href="model-training.html#cb37-89" tabindex="-1"></a>        <span class="at">alpha  =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>),          <span class="co"># 1 = pure LASSO, 0.5 = elastic net</span></span>
+<span id="cb37-90"><a href="model-training.html#cb37-90" tabindex="-1"></a>        <span class="at">lambda =</span> <span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">50</span>)</span>
+<span id="cb37-91"><a href="model-training.html#cb37-91" tabindex="-1"></a>    )</span>
+<span id="cb37-92"><a href="model-training.html#cb37-92" tabindex="-1"></a>    </span>
+<span id="cb37-93"><a href="model-training.html#cb37-93" tabindex="-1"></a>    <span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb37-94"><a href="model-training.html#cb37-94" tabindex="-1"></a>    mod <span class="ot">&lt;-</span> <span class="fu">train</span>(</span>
+<span id="cb37-95"><a href="model-training.html#cb37-95" tabindex="-1"></a>        <span class="at">form      =</span> <span class="fu">as.formula</span>(<span class="fu">paste</span>(outcome, <span class="st">&quot;~&quot;</span>, <span class="fu">paste</span>(predictors, <span class="at">collapse =</span> <span class="st">&quot; + &quot;</span>))),</span>
+<span id="cb37-96"><a href="model-training.html#cb37-96" tabindex="-1"></a>        <span class="at">data      =</span> df,</span>
+<span id="cb37-97"><a href="model-training.html#cb37-97" tabindex="-1"></a>        <span class="at">method    =</span> <span class="st">&quot;glmnet&quot;</span>,</span>
+<span id="cb37-98"><a href="model-training.html#cb37-98" tabindex="-1"></a>        <span class="at">trControl =</span> ctrl,</span>
+<span id="cb37-99"><a href="model-training.html#cb37-99" tabindex="-1"></a>        <span class="at">tuneGrid  =</span> tune_grid</span>
+<span id="cb37-100"><a href="model-training.html#cb37-100" tabindex="-1"></a>    )</span>
+<span id="cb37-101"><a href="model-training.html#cb37-101" tabindex="-1"></a>    </span>
+<span id="cb37-102"><a href="model-training.html#cb37-102" tabindex="-1"></a>    mod</span>
+<span id="cb37-103"><a href="model-training.html#cb37-103" tabindex="-1"></a>}</span>
+<span id="cb37-104"><a href="model-training.html#cb37-104" tabindex="-1"></a></span>
+<span id="cb37-105"><a href="model-training.html#cb37-105" tabindex="-1"></a></span>
+<span id="cb37-106"><a href="model-training.html#cb37-106" tabindex="-1"></a><span class="co"># ── Parallelisation ────────────────────────────────────────────────────────────</span></span>
+<span id="cb37-107"><a href="model-training.html#cb37-107" tabindex="-1"></a>cores_to_use <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">Sys.getenv</span>(<span class="st">&quot;SLURM_CPUS_PER_TASK&quot;</span>, <span class="at">unset =</span> <span class="dv">4</span>))</span>
+<span id="cb37-108"><a href="model-training.html#cb37-108" tabindex="-1"></a>cl <span class="ot">&lt;-</span> <span class="fu">makeCluster</span>(cores_to_use)</span>
+<span id="cb37-109"><a href="model-training.html#cb37-109" tabindex="-1"></a><span class="fu">registerDoParallel</span>(cl)</span>
+<span id="cb37-110"><a href="model-training.html#cb37-110" tabindex="-1"></a><span class="fu">on.exit</span>(<span class="fu">stopCluster</span>(cl))  <span class="co"># ensures cluster shuts down cleanly even on error</span></span>
+<span id="cb37-111"><a href="model-training.html#cb37-111" tabindex="-1"></a></span>
+<span id="cb37-112"><a href="model-training.html#cb37-112" tabindex="-1"></a><span class="co"># ── Run and save ───────────────────────────────────────────────────────────────</span></span>
+<span id="cb37-113"><a href="model-training.html#cb37-113" tabindex="-1"></a>lasso_results <span class="ot">&lt;-</span> <span class="fu">run_lasso</span>(df_selected, predictors_selected, <span class="at">outcome =</span> outcome_selected)</span>
+<span id="cb37-114"><a href="model-training.html#cb37-114" tabindex="-1"></a></span>
+<span id="cb37-115"><a href="model-training.html#cb37-115" tabindex="-1"></a>out_path <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">&quot;results/lasso_models_&quot;</span>, var_type, <span class="st">&quot;_&quot;</span>, predictor_var, <span class="st">&quot;.rds&quot;</span>)</span>
+<span id="cb37-116"><a href="model-training.html#cb37-116" tabindex="-1"></a><span class="fu">saveRDS</span>(lasso_results, out_path)</span>
+<span id="cb37-117"><a href="model-training.html#cb37-117" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Saved to&quot;</span>, out_path, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb37-118"><a href="model-training.html#cb37-118" tabindex="-1"></a></span>
+<span id="cb37-119"><a href="model-training.html#cb37-119" tabindex="-1"></a><span class="co"># ── CV performance summary ─────────────────────────────────────────────────────</span></span>
+<span id="cb37-120"><a href="model-training.html#cb37-120" tabindex="-1"></a>extract_perf <span class="ot">&lt;-</span> <span class="cf">function</span>(mod, label) {</span>
+<span id="cb37-121"><a href="model-training.html#cb37-121" tabindex="-1"></a>  best <span class="ot">&lt;-</span> mod<span class="sc">$</span>results <span class="sc">%&gt;%</span></span>
+<span id="cb37-122"><a href="model-training.html#cb37-122" tabindex="-1"></a>    <span class="fu">semi_join</span>(mod<span class="sc">$</span>bestTune, <span class="at">by =</span> <span class="fu">names</span>(mod<span class="sc">$</span>bestTune))  <span class="co"># works for any tuning params</span></span>
+<span id="cb37-123"><a href="model-training.html#cb37-123" tabindex="-1"></a></span>
+<span id="cb37-124"><a href="model-training.html#cb37-124" tabindex="-1"></a>  <span class="fu">tibble</span>(</span>
+<span id="cb37-125"><a href="model-training.html#cb37-125" tabindex="-1"></a>    <span class="at">model   =</span> label,</span>
+<span id="cb37-126"><a href="model-training.html#cb37-126" tabindex="-1"></a>    <span class="at">RMSE    =</span> best<span class="sc">$</span>RMSE,</span>
+<span id="cb37-127"><a href="model-training.html#cb37-127" tabindex="-1"></a>    <span class="at">R2      =</span> best<span class="sc">$</span>Rsquared,</span>
+<span id="cb37-128"><a href="model-training.html#cb37-128" tabindex="-1"></a>    <span class="at">MAE     =</span> best<span class="sc">$</span>MAE,</span>
+<span id="cb37-129"><a href="model-training.html#cb37-129" tabindex="-1"></a>    <span class="at">RMSE_SD =</span> best<span class="sc">$</span>RMSESD,</span>
+<span id="cb37-130"><a href="model-training.html#cb37-130" tabindex="-1"></a>    <span class="at">R2_SD   =</span> best<span class="sc">$</span>RsquaredSD,</span>
+<span id="cb37-131"><a href="model-training.html#cb37-131" tabindex="-1"></a>    <span class="at">MAE_SD  =</span> best<span class="sc">$</span>MAESD</span>
+<span id="cb37-132"><a href="model-training.html#cb37-132" tabindex="-1"></a>  )</span>
+<span id="cb37-133"><a href="model-training.html#cb37-133" tabindex="-1"></a>}</span>
+<span id="cb37-134"><a href="model-training.html#cb37-134" tabindex="-1"></a></span>
+<span id="cb37-135"><a href="model-training.html#cb37-135" tabindex="-1"></a>perf <span class="ot">&lt;-</span> <span class="fu">extract_perf</span>(lasso_results, <span class="fu">paste</span>(var_type, predictor_var))</span>
+<span id="cb37-136"><a href="model-training.html#cb37-136" tabindex="-1"></a><span class="fu">print</span>(perf)</span></code></pre></div>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="data-prep.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="model-testing.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,265 @@
+# Model Testing
+
+Here is where we run the models on the test data. We do this in a loop across all timeframes/data sources. Importantly, this is done in python. We then estimate SHAP values which are exported into feather files that can be used for plotting.
+
+## Model Testing
+```{python, evale=FALSE}
+import os
+
+# Thread settings only take effect if set BEFORE numpy / TensorFlow are imported
+os.environ["OMP_NUM_THREADS"] = "12"
+os.environ["TF_NUM_INTRAOP_THREADS"] = "12"
+os.environ["TF_NUM_INTEROP_THREADS"] = "2"
+
+import pandas as pd
+import numpy as np
+import gc
+from pathlib import Path
+
+# ML Libs
+from sklearn import preprocessing
+from sklearn import model_selection
+import tensorflow as tf
+from tensorflow import keras
+import shap
+# For plotting
+import matplotlib.pyplot as plt
+from sklearn.metrics import r2_score
+# data processing funcs
+import functions
+
+# Configure TensorFlow explicitly
+tf.config.threading.set_intra_op_parallelism_threads(12)
+tf.config.threading.set_inter_op_parallelism_threads(2)
+
+# Load and preproc data with function
+DATA_DIR = Path("../data")
+RESULTS_DIR = Path("../results")
+SUFFIX = "_uncentered" 
+df_features_mix = pd.read_csv(DATA_DIR / "df_features_imputed.csv")
+ids_training = pd.read_csv(DATA_DIR / "imputed_training.csv")[["external_id"]].drop_duplicates()
+ids_testing = pd.read_csv(DATA_DIR / "imputed_testing.csv")[["external_id"]].drop_duplicates()
+datasets = functions.build_datasets(df_features_mix, ids_training, ids_testing,  within=(SUFFIX == "_centered"))
+
+# Define model parameters
+models = ['week', "day"]
+sources = ["ema", "epa", "all", "phq_lag1"]
+
+# Run loops
+all_results = []   # one DataFrame per (window, source), combined and saved at the end
+failed = []        # (window, source, fold, error) for anything that could not be scored
+for model_windows in models:
+  for source in sources:
+    print(f'Running {model_windows} for {source} data...')
+
+    # --- Load data ---
+    # (deliberately NOT wrapped in try/except: a data problem should stop the run,
+    # not silently skip every model)
+    test_x = datasets[model_windows]["val"][source]
+    test_y = np.float32(datasets[model_windows]["val"]["phq"].values + 1)
+    test_subs = datasets[model_windows]["val"]["subs"].values
+    if source == "phq_lag1":
+      # one-column DataFrame -> (rows, 1 timestep, 1 feature), as in training
+      test_x = test_x.to_numpy().reshape(-1, 1, 1)
+
+    # --- Load models and predict ---
+    all_predictions = pd.DataFrame()
+    for i in range(1, 11):
+      model = None
+      try:
+        model_path = RESULTS_DIR / f'model_{model_windows}_{source}_fold_{i}{SUFFIX}.keras'
+        # Load the model
+        model = tf.keras.models.load_model(model_path, compile=False)
+
+        # Get predictions
+        predicted_vals = model.predict(test_x, verbose=0)
+
+        # Create a temporary DataFrame for this fold's results
+        temp_preds = pd.DataFrame()
+        temp_preds['predicted'] = predicted_vals.flatten()
+        temp_preds['actual'] = test_y.flatten()
+        temp_preds['model'] = model_windows
+        temp_preds['source'] = source
+        temp_preds['fold'] = i
+        temp_preds['sub_id'] = test_subs.flatten()
+
+        # Append the DataFrame to initial one
+        all_predictions = pd.concat([all_predictions, temp_preds], ignore_index=True)
+
+      except Exception as e:
+        failed.append((model_windows, source, i, repr(e)))
+        print(f"Could not load/predict model for fold {i}, model {model_windows}, source {source}: {e}")
+      finally:
+        del model
+        tf.keras.backend.clear_session()
+        gc.collect()
+
+    all_results.append(all_predictions)
+
+# --- Save everything that was scored ---
+test_predictions = pd.concat(all_results, ignore_index=True)
+test_predictions.to_csv(RESULTS_DIR / f"results_testing{SUFFIX}.csv", index=False)
+print(f"Saved {len(test_predictions)} test predictions.")
+
+# Fail loudly if any of the 80 (window x source x fold) models was not scored
+if failed:
+  raise RuntimeError(f"{len(failed)} model(s) could not be scored, e.g. {failed[0]}")
+
+```
+
+## SHAP Estimate
+
+We used the code below to estimate SHAP values using the cluster for efficiency. Similar to the training code, this only runs for the notebook. 
+```{python, eval=FALSE}
+import os
+import argparse
+
+# Threads: use what Slurm gave the job (falls back to 12 when run outside Slurm).
+# Must be set BEFORE numpy / TensorFlow are imported.
+N_THREADS = int(os.environ.get("SLURM_CPUS_PER_TASK", "NUMBER_OF_PROCESSORS"))
+os.environ.setdefault("OMP_NUM_THREADS", str(N_THREADS))
+os.environ.setdefault("TF_NUM_INTRAOP_THREADS", str(N_THREADS))
+os.environ.setdefault("TF_NUM_INTEROP_THREADS", "2")
+
+# Import practical stuff
+import gc
+import time
+from pathlib import Path
+# Import analysis stuff
+import numpy as np
+import pandas as pd
+import tensorflow as tf
+import shap
+# Import custom functions
+import functions
+
+# Configure parallelism
+tf.config.threading.set_intra_op_parallelism_threads(int(os.environ["TF_NUM_INTRAOP_THREADS"]))
+tf.config.threading.set_inter_op_parallelism_threads(int(os.environ["TF_NUM_INTEROP_THREADS"]))
+
+# Which window(s) / source(s) to run. On the cluster, run one combination per job
+# (see run_shap.sh). With no arguments verything runs, as before.
+parser = argparse.ArgumentParser()
+parser.add_argument("--day_week", choices=["day", "week"], default=None)
+parser.add_argument("--var", choices=["all", "ema", "epa"], default=None)
+parser.add_argument("--centered", action="store_true")
+args, _ = parser.parse_known_args()
+
+# Set-up parameters for SHAP to use
+models = [args.day_week] if args.day_week else ["day", "week"]
+sources = [args.var] if args.var else ["all", "ema", "epa"]
+N_BACKGROUND = int(os.environ.get("SHAP_N_BACKGROUND", 50))   # background rows drawn from TRAIN
+N_SAMPLES = int(os.environ.get("SHAP_NSAMPLES", 100))          # expected-gradient draws per row
+SEED = 666
+if centered:
+  SUFFIX="_centered"
+else:
+  SUFFIX = "_uncentered"              # We added this to avoid overwriting pre-revision analyses
+
+# Anchor paths. Works whether this script sits in the project folder itself (like the
+# tuning/training scripts on the cluster) or in a scripts/ subfolder (like on your PC).
+try:
+  BASE_DIR = Path(__file__).resolve().parent
+except NameError:
+  BASE_DIR = Path.cwd()
+PROJECT_DIR = BASE_DIR if (BASE_DIR / "data").exists() else BASE_DIR.parent
+DATA_DIR = PROJECT_DIR / "data"
+RESULTS_DIR = PROJECT_DIR / "results"
+PARTS_DIR = RESULTS_DIR / "shap_parts"   # one file per fold, so a killed job can resume
+PARTS_DIR.mkdir(parents=True, exist_ok=True)
+
+# Make a function to read model files we use later
+def model_file(window, source, fold):
+  return RESULTS_DIR / f"model_{window}_{source}_fold_{fold}{SUFFIX}.keras"
+
+
+# Double check all models exist
+print(f"TensorFlow {tf.__version__} | shap {shap.__version__} | {N_THREADS} threads")
+print(f"Project folder: {PROJECT_DIR} | running {models} x {sources}")
+expected = [model_file(w, s, i) for w in models for s in sources for i in range(1, 11)]
+missing = [p for p in expected if not p.exists()]
+if missing:
+  raise FileNotFoundError(
+    f"{len(missing)} of {len(expected)} model files do not exist. First missing: {missing[0]} | "
+    f"current working directory: {Path.cwd()}")
+print(f"All {len(expected)} model files exist.")
+
+# Path to data. Process using functions (same as we do in test set now)
+df_features_mix = pd.read_csv(DATA_DIR / "df_features_imputed.csv")
+ids_training = pd.read_csv(DATA_DIR / "imputed_training.csv")[["external_id"]].drop_duplicates()
+ids_testing = pd.read_csv(DATA_DIR / "imputed_testing.csv")[["external_id"]].drop_duplicates()
+datasets = functions.build_datasets(df_features_mix, ids_training, ids_testing)
+
+# Function to apply feature names for easier shap visualization
+def to_long(arr, feature_names, test_ids, fold, source, window, kind):
+  """(n, T, F) array -> long table with one row per (sample, timestep)."""
+  n, T, F = arr.shape
+  assert F == len(feature_names), f"{F} columns in array vs {len(feature_names)} feature names"
+  out = pd.DataFrame(arr.reshape(n * T, F), columns=feature_names)
+  out["subid"] = np.repeat(test_ids, T)
+  out["sample_idx"] = np.repeat(np.arange(n), T)   # row position in datasets[window]["val"]["full"]
+  out["step_id"] = np.tile(np.arange(1, T + 1), n)
+  out["fold"] = fold
+  out["source"] = source
+  out["model"] = window
+  out["type"] = kind
+  return out
+
+
+# Run SHAP estimation across all folds, in a loop
+for window in models:
+  for source in sources:
+    print(f"Running {window} / {source} ...", flush=True)
+
+    # Per-(window, source) data. Background comes from TRAIN, explained rows are the TEST set.
+    train_x = datasets[window]["train"][source]
+    test_x = datasets[window]["val"][source]
+    test_ids = datasets[window]["val"]["subs"].values.ravel()
+    feature_names = datasets[f"{source}_vars"]
+    assert test_x.shape[2] == len(feature_names)
+
+    shap_parts, value_parts = [], []
+    for fold in range(1, 11):
+      part_file = PARTS_DIR / f"shap_{window}_{source}_fold{fold}{SUFFIX}.feather"
+
+      # Resume: a fold finished by an earlier (timed-out) job is loaded, not recomputed
+      if part_file.exists():
+        shap_parts.append(pd.read_feather(part_file))
+        value_parts.append(to_long(test_x, feature_names, test_ids, fold, source, window, "feature"))
+        print(f"  fold {fold}/10 already done, loaded from {part_file.name}", flush=True)
+        continue
+
+      t0 = time.time()
+      # GradientExplainer is stochastic -> seed per fold so reruns are identical
+      np.random.seed(SEED + fold)
+      tf.random.set_seed(SEED + fold)
+
+      model = tf.keras.models.load_model(model_file(window, source, fold), compile=False)
+
+      background = shap.sample(train_x, min(N_BACKGROUND, len(train_x)), random_state=SEED + fold)
+      explainer = shap.GradientExplainer(model, background)
+      sv = explainer(test_x, nsamples=N_SAMPLES).values      # (n, T, F, 1) for a single-output model
+      if sv.ndim == 4:
+        sv = sv[..., 0]                                      # -> (n, T, F)
+      assert sv.shape == test_x.shape, (sv.shape, test_x.shape)
+
+      shap_long = to_long(sv, feature_names, test_ids, fold, source, window, "shap")
+      shap_long.to_feather(part_file)
+      shap_parts.append(shap_long)
+      value_parts.append(to_long(test_x, feature_names, test_ids, fold, source, window, "feature"))
+      print(f"  fold {fold}/10 done in {(time.time() - t0) / 60:.1f} min", flush=True)
+
+      del model, explainer
+      tf.keras.backend.clear_session()
+      gc.collect()
+
+    pd.concat(shap_parts, ignore_index=True).to_feather(
+      RESULTS_DIR / f"shap_values_{window}_{source}{SUFFIX}.feather")
+    pd.concat(value_parts, ignore_index=True).to_feather(
+      RESULTS_DIR / f"feature_values_{window}_{source}{SUFFIX}.feather")
+    del shap_parts, value_parts
+    gc.collect()
+
+print("Done.")
+```
+

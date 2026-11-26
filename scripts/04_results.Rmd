@@ -1,0 +1,863 @@
+# Results
+
+In this section, I create summary statistics and figures from the models we ran on the cluster. I first look at model performance statistics, look at idiographic estimates, and then make some plots for the paper.
+
+```{r}
+
+# Data wrangling
+library(here)
+library(data.table)
+library(tidyverse)
+library(arrow)
+# Stats
+library(lmerTest)
+library(emmeans)
+library(caret)
+# Plots
+library(ggplot2)
+library(ggtext) 
+library(shapviz)
+library(gridExtra)
+
+# Fonts
+library(sysfonts)
+library(showtext)
+# Parralelization libs
+library(parallelly)
+library(foreach)
+library(doSNOW)
+library(doRNG)
+
+# Functions
+
+## Regular CIs
+confidence_interval <- function(vector, interval) {
+  # Standard deviation of sample
+  vec_sd <- sd(vector)
+  # Sample size
+  n <- length(vector)
+  # Mean of sample
+  vec_mean <- mean(vector)
+  # Error according to t distribution
+  error <- qt((interval + 1)/2, df = n - 1) * vec_sd / sqrt(n)
+  # Confidence interval as a vector
+  result <- c("lower" = vec_mean - error, "upper" = vec_mean + error)
+  return(result)
+}
+
+## Bootstrapped CI
+
+# All metrics in one function; returns a named vector
+metrics_fn <- function(d) {
+  e <- d$predicted - d$actual
+  c( 
+    MAE  = mean(abs(e)),
+    RMSE = sqrt(mean(e^2)),
+    MAPE = mean(abs(e / d$actual)) * 100, 
+    R2   = caret::R2(d$predicted, d$actual)
+  )
+}
+
+boot_ci_fast <- function(df, B = 5000, seed = 1, fold_col = NULL, id_col = "sub_id",
+                         pred_col = "predicted", obs_col = "actual") {
+  df <- as.data.frame(df)
+  p <- df[[pred_col]]
+  a <- df[[obs_col]]
+  e <- p - a
+  pc <- p - mean(p)          # centred copies for R² (numerically stabler; R² is shift-invariant)
+  ac <- a - mean(a)
+  fold <- if (is.null(fold_col)) rep(1L, nrow(df)) else df[[fold_col]]
+
+  # Per subject-within-fold sums: everything the metrics need
+  key <- interaction(fold, df[[id_col]], drop = TRUE)
+  M <- cbind(n = 1, p = pc, a = ac, pp = pc^2, aa = ac^2, pa = pc * ac,
+             e = e, ae = abs(e), ee = e^2, ape = abs(e / a))
+  S <- rowsum(M, key)                                    # subjects x sums
+  S_fold <- fold[match(rownames(S), as.character(key))]
+
+  # Metrics from summed statistics (one row per replicate)
+  metrics_from_sums <- function(T) {
+    n   <- T[, "n"]
+    cov <- T[, "pa"] - T[, "p"] * T[, "a"] / n
+    vp  <- T[, "pp"] - T[, "p"]^2 / n
+    va  <- T[, "aa"] - T[, "a"]^2 / n
+    cbind(R2   = cov^2 / (vp * va),
+          ME   = T[, "e"] / n,
+          MAE  = T[, "ae"] / n,
+          RMSE = sqrt(T[, "ee"] / n),
+          MAPE = 100 * T[, "ape"] / n)
+  }
+
+  folds <- split(seq_len(nrow(S)), S_fold)
+
+  # Point estimate: metrics per fold, averaged
+  est <- Reduce(`+`, lapply(folds, function(r)
+    metrics_from_sums(matrix(colSums(S[r, , drop = FALSE]), nrow = 1,
+                             dimnames = list(NULL, colnames(S)))))) / length(folds)
+
+  # Bootstrap: draw counts per subject for all B replicates at once
+  set.seed(seed)
+  stats <- Reduce(`+`, lapply(folds, function(r) {
+    Sf <- S[r, , drop = FALSE]
+    k  <- nrow(Sf)
+    W  <- t(rmultinom(B, size = k, prob = rep(1, k)))   # B x k: times each subject is drawn
+    metrics_from_sums(W %*% Sf)                         # B x metrics
+  })) / length(folds)
+
+  tibble(metric   = colnames(stats),
+         estimate = as.numeric(est),
+         lower    = apply(stats, 2, quantile, 0.025, na.rm = TRUE),
+         upper    = apply(stats, 2, quantile, 0.975, na.rm = TRUE),
+         n_failed = colSums(is.na(stats)))
+}
+
+```
+
+## Model Performance
+
+First check the model performance. I do this by loading the model results as csvs which contain the predictions and actual scores for each of the training and test set, then estimating the mean error (ME), mean absolute error (MAE), mean absolute percent error (MAPE), root mean square error (RMSE), and R\^2. R\^2 is our primary metric of interest here as its the easiest to interpret for psychologists (our target audience).
+
+
+```{r rows.print=20}
+
+# One time function to read the models and keep training/test consistent
+collect_models <- function(sets, mod, centering){
+  if(centering == 'Within-subject'){
+    path_suff <- "_centered.csv"
+  } else{
+     path_suff <- "_uncentered.csv"
+  }
+  path <- if(mod=="LASSO"){
+    paste0("lasso_results_", sets, "*", path_suff)
+  }else{
+    paste0("results_", sets, "*", path_suff)
+    }
+  tmp_df <- rbindlist(lapply(Sys.glob(here('results', path)), fread)) %>% 
+      rename(features = source, 
+         window = model) %>% 
+  mutate(set = sets, 
+         cent = centering, 
+         model = mod,
+         features = factor(features, levels = c('ema','epa', 'all', "phq_lag1"))) %>% 
+  group_by(sub_id, fold, model, window, features, cent) %>%
+  mutate(n  = 1:length(actual)) 
+  tmp_df
+  }
+
+# Make a search grid to read in the data
+models <- expand.grid(set = c("training", "testing"), model = c("LASSO", "LSTM"), centering = c("Within-subject", "Between-subject") )
+                      
+# Read the full results
+df_results <- lapply(seq_len(nrow(models)), function(i) {
+  try({
+  collect_models(as.character(models$set[i]), as.character(models$model[i]), as.character(models$centering[i]))})
+})
+df_results <- rbindlist(df_results, fill = T)
+
+
+# Use the functions we made above to make 5k bootsrapped CIs for our metrics
+## Set up cores
+cl <- parallel::makeCluster(availableCores() - 1)
+registerDoSNOW(cl)
+## Apply the bootstrapping metrics 
+df_results_summ <- df_results %>%
+  group_by(set, model, window, features, cent) %>%
+  group_modify(~ boot_ci_fast(.x,  fold_col = "fold")) %>%
+  ungroup() %>%
+  mutate(ci = sprintf("%.2f [%.2f, %.2f]", estimate, lower, upper))
+parallel::stopCluster(cl)
+
+# Pivot table for publication
+df_results_summ_wide <- df_results_summ  %>%
+  select(model, window, features,  cent, set, metric, ci) %>%
+  pivot_wider(names_from = metric, values_from = ci) %>%
+  mutate(set = factor(set, levels=c("training", "testing"), labels=c("Validation", "Test"))) %>%
+  arrange(cent,desc(model), window, features, set)
+
+df_results_summ_wide
+
+```
+
+### Daily Results
+
+```{r, rows.print=28}
+df_results_summ_wide %>% filter(window == 'day' & features!="phq_lag1") %>% 
+  select(4, 1:3, 5:6) %>%
+  pivot_wider(names_from=model, values_from=R2)
+```
+
+
+### Weekly Results {.active}
+
+```{r, rows.print=20}
+df_results_summ_wide %>% filter(window == 'week' & features!="phq_lag1") %>% 
+   select(4, 1:3, 5:6) %>%
+  pivot_wider(names_from=model, values_from=R2) %>% arrange(desc(cent))
+```
+
+
+
+## Idiographic Model Performance
+
+I also estimate the idiographic model performance, just doing R\^2 here.
+
+```{r, rows.print= 20}
+
+safe_R2 <- function(pred, obs) {
+  ok <- complete.cases(pred, obs)
+  pred <- pred[ok]; obs <- obs[ok]
+  # R2 is undefined with < 3 points or when either side never varies
+  if (length(obs) < 3 || sd(obs) == 0 || sd(pred) == 0) return(NA_real_)
+  tryCatch(R2(pred, obs), error = function(e) NA_real_)
+}
+
+df_idio <- df_results %>%
+  group_by(sub_id, model, window, features, set, cent) %>%
+  summarise(R2 = safe_R2(predicted, actual),
+            n_obs = n(),
+            .groups = "drop") %>% 
+  filter(features != "phq_lag1")
+# Print
+df_idio_sum <- Rmisc::summarySEwithin(df_idio, measurevar = "R2", withinvars = c("model", "window", "features", "set", "cent"), na.rm = T)
+df_idio_sum %>% 
+  filter(model == "LASSO" & cent == "Between-subject") 
+
+# Plot
+ggplot(df_idio_sum, aes(y=R2, x=features, fill=interaction(set, cent), color=interaction(set, cent))) + 
+  geom_bar(stat="summary", fun="mean", position=position_dodge2(), alpha=0.5) +
+  geom_point(stat="summary",fun = "mean", position=position_dodge(0.9)) +
+  geom_errorbar(aes(ymin=R2-ci, ymax = R2+ci), position = position_dodge2()) +
+  theme_minimal() +
+  theme(axis.title.x = element_blank(), legend.title = element_blank()) + 
+  facet_grid(model~window)
+
+```
+
+## SHAP
+
+Now I estimate the SHAP plots for feature contributions. First I read in the .feather files where we saved both the feature values and the shap values. Then I "uncenter" the non-binary features. For the analyses, we subject centered and divided by 1SD. So now, I reload the raw data, get the subject means and SDs, then reverse calculate the raw score. Finally, I do the actual plots. Note I only plot 25% of the rows.
+
+### Data Prep
+
+First we load in the feather files.
+
+```{r}
+
+# File space
+space <- expand.grid(window = c("day","week"), 
+                     source = c("ema", "epa", "all"), 
+                     suffix = c("_centered.feather", "_uncentered.feather"))
+
+# Define columns to exclude from calculations 
+meta_cols_to_drop <- c("sample", "fold", "source", "model", "step", "steps")
+
+# Initialize List to append values
+shap_list <- list()
+value_list <- list()
+for (i in 1:nrow(space)){
+  
+  window <- space$window[i]
+  source <- space$source[i]
+  SUFFIX <- space$suffix[i]
+  centering <- if(SUFFIX=="_centered.feather") "within"else "between"
+  window_len <- if (window == "day") 4 else 28
+  
+  # First process the shap vlaues
+  # Load SHAP values
+  temp_file_s <- paste0("shap_values_", window, "_", source, SUFFIX)
+  tmpshap <- read_feather(here("results", temp_file_s))
+  if(SUFFIX=="_centered.feather"){
+    tmpshap <- tmpshap %>% 
+      group_by(subid) %>% 
+      mutate(sample_idx = ceiling(rep(1:length(step_id)/window_len)))
+  }
+  shap_list[[paste0(window, "_", source, "_", centering)]] <- tmpshap
+  
+  # Now we also save the value file
+  value_file <- paste0("../results/feature_values_", window, "_", source, SUFFIX)
+  tmpval <- read_feather(value_file)
+  if(SUFFIX=="_centered.feather"){
+    tmpval <- tmpval %>%
+      group_by(subid) %>% 
+      mutate(sample_idx = ceiling(rep(1:length(step_id)/window_len)))
+  }
+  value_list[[paste0(window, "_", source, "_", centering)]] <- tmpval
+}
+```
+
+Then we un-center the values we centered, by getting the mean and SD of each item we rescaled for each participant, and then reversing the centering calculation (X\*SD+Mean). After we do this, we also aggregate the feature values per timestep, and also sum the shap values per timestep.
+
+```{r}
+df_ema <- fread(here("data", "df_features_imputed.csv"))
+
+
+# EMA continous variables
+ema_day_vars = c( "overwhelm_d", "motivated_d", "stressed_d", "ruminate_d", "tired_d",
+                  "nervous_d", "sad_d", "relaxed_d", "cheerful_d", "irritable_d",
+                  "activity_enjoy_d", "location_d","offline_enjoy_d", "online_enjoy_d"
+                  )
+ema_mor_vars = c('sleep_qual_m','sleep_rest_m','outlook_m'
+                 )
+# Also lets do same for EPA 
+epa_day_hr = colnames(df_ema %>% 
+                        select(starts_with("hr_")) %>%
+                        select(!ends_with('samp')) %>% 
+                        select(!ends_with("_w")) )
+epa_day_stress = colnames(df_ema %>% 
+                            select(starts_with("stress_")) %>% 
+                            select(!ends_with('samp')) %>% 
+                            select(!ends_with("_w")) )
+epa_day_act = colnames(df_ema %>% 
+                         select(starts_with("intraday_")) %>%
+                         select(!ends_with('samp')) %>% 
+                         select(!ends_with("_w")) )
+epa_day_bat = colnames(df_ema %>% 
+                         select(starts_with("body_bat_")) %>% 
+                         select(!ends_with('samp')) %>%
+                         select(!ends_with("_w")) )
+epa_sleep = colnames(df_ema %>% 
+                       select(starts_with("sleep_")) %>%
+                       select(!ends_with('samp')) %>% 
+                       select(!ends_with("_m")) %>%
+                       select(!starts_with("sleep_hr")) )
+epa_sleep_hr = colnames(df_ema %>% 
+                          select(starts_with("sleep_")) %>% 
+                          select(!ends_with('samp')) %>% 
+                          select(!ends_with("_m")) %>%
+                          select(starts_with("sleep_hr")) )
+epa_day_summary = colnames(df_ema %>% 
+                             select(starts_with("day_")) %>% 
+                             select(!ends_with('samp')) %>% 
+                             select(!ends_with("_num")) )
+
+# put them all togethet
+epa_sleep_vars = c(epa_sleep_hr, 'sleep_start', 'sleep_end', 'sleep_dur_tot_s')
+epa_vars = c(epa_day_hr, epa_day_stress, epa_sleep_vars, epa_day_act, epa_day_bat)
+
+# All centered vars
+centered_vars <- c(ema_day_vars, epa_vars, ema_mor_vars, "discomfort_e", "emo_reg_e", "useful_e", "neg_exp_e","pos_exp_e")
+
+# Calculate means and SD for the values we centered
+df_ema %>% 
+ # group_by(external_id) %>%
+  mutate(across(all_of(centered_vars), ~ mean(.x, na.rm=T), .names = "{.col}_mean" ),
+         across(all_of(centered_vars), ~ sd(.x, na.rm=T), .names = "{.col}_sd" )) %>% 
+  select(external_id, all_of(paste0(centered_vars, "_mean")), all_of(paste0(centered_vars, "_sd"))) %>% 
+  distinct() %>% 
+  ungroup()  -> means_and_sds
+
+# Go over the previous feature list and "unscale" the values
+value_list_unscaled <- list()
+for (i in names(value_list)){
+
+  tempdf <- value_list[[i]]
+  tempdf <- merge(tempdf, means_and_sds, by.x="subid", by.y="external_id", all.x=T)
+  
+  cols_in_data <- colnames(tempdf)
+  if ("hr_min" %in% cols_in_data & !("sad_d" %in% cols_in_data)){
+    vars <- epa_vars
+  }else if ( !("hr_min" %in% cols_in_data) & ("sad_d" %in% cols_in_data)){
+    vars <- c(ema_day_vars, ema_mor_vars, "discomfort_e", "emo_reg_e", "useful_e", "neg_exp_e","pos_exp_e")
+  } else{
+    vars <- centered_vars
+  }
+    
+  # Corrected Uncentering Step
+  for (variable in vars){
+    sdcol <- paste0(variable, "_sd")
+    meancol <- paste0(variable, "_mean")
+    tempdf[[variable]] <- (tempdf[[variable]] * tempdf[[sdcol]]) + tempdf[[meancol]]
+  }
+  tempdf <- tempdf %>% select(!all_of(colnames(means_and_sds)[2:101]))
+  value_list_unscaled[[i]] <- tempdf
+}
+```
+
+```{r}
+
+cols_to_drop <- c("subid", "sample_idx", "timestep", "fold", "source", "model", "type", "step_id")
+# feature names from the "all" table of the current centering (shap_list$day_all no longer exists)
+cols_to_keep <- setdiff(colnames(shap_list[[paste0("day_all_", centering)]]), cols_to_drop)
+
+shap_list_agg  <- list()
+value_list_agg <- list()
+for (i in seq_len(nrow(space))) {
+  window <- as.character(space$window[i])
+  centering <- if(space$suffix[i]=="_centered.feather") "within"else "between"
+  key    <- paste0(window, "_", as.character(space$source[i]), "_", centering)
+  message("Processing: ", key)
+  vars <- intersect(cols_to_keep, names(shap_list[[key]]))
+
+  # ---- SHAP: sum over all time steps of a sample (per fold), then mean over the 10 folds ----
+  tmpshap <- setDT(shap_list[[key]])
+  s <- tmpshap[, lapply(.SD, sum, na.rm = TRUE),
+               by = .(subid, sample_idx, fold, source, model, type), .SDcols = vars]
+  s <- s[, lapply(.SD, mean, na.rm = TRUE),
+         by = .(subid, sample_idx, source, model, type), .SDcols = vars]
+  setorder(s, sample_idx)                        # test-set order
+  s[, timestep := seq_len(.N), by = subid]       # running day (day models) / week (week models) count per participant
+  setcolorder(s, c("subid", "source", "timestep", "model", "type", vars))
+  shap_list_agg[[key]] <- s
+
+  # ---- Feature values: identical in every fold -> fold 1 only; mean over the sample's time steps ----
+  tmpval <- setDT(value_list_unscaled[[key]])
+  v <- tmpval[fold == 1L, lapply(.SD, mean, na.rm = TRUE),
+              by = .(subid, sample_idx, source, model, type), .SDcols = vars]
+  setorder(v, sample_idx)
+  v[, timestep := seq_len(.N), by = subid]
+  setcolorder(v, c("subid", "source", "timestep", "model", "type", vars))
+  value_list_agg[[key]] <- v
+}
+ 
+ 
+```
+
+### Plotting Functions
+
+Finally, I make a plotting function here to make things a bit easier later on.
+
+```{r}
+
+# Make prettier labels
+variable_codes <- c(
+  "sleep_qual_m", "sleep_rest_m", "outlook_m",
+  "overwhelm_d", "motivated_d", "stressed_d", "ruminate_d", "tired_d", "nervous_d", "sad_d", "relaxed_d", "cheerful_d", "irritable_d",
+  "activity_enjoy_d", "offline_enjoy_d", "online_enjoy_d", 
+  "discomfort_e", "emo_reg_e", "useful_e", "neg_exp_e", "pos_exp_e",
+  "neg_exp_cat_e_1", "neg_exp_cat_e_2", "neg_exp_cat_e_3", "neg_exp_cat_e_10",
+  "neg_exp_cat_e_4", "neg_exp_cat_e_5", "neg_exp_cat_e_6", "neg_exp_cat_e_11",
+  "neg_exp_cat_e_7", "neg_exp_cat_e_8", "neg_exp_cat_e_12", 
+  "pos_exp_cat_e_1", "pos_exp_cat_e_2", "pos_exp_cat_e_3", "pos_exp_cat_e_10",
+  "pos_exp_cat_e_4", "pos_exp_cat_e_5", "pos_exp_cat_e_6", "pos_exp_cat_e_11",
+  "pos_exp_cat_e_7", "pos_exp_cat_e_8", "pos_exp_cat_e_12",
+  "substance_e_1", "substance_e_2", "substance_e_3", "substance_e_4", "substance_e_5", "substance_e_6", 
+  "substance_e_7", "substance_e_8", "substance_e_9",
+  "hr_mean", "hr_min", "hr_max", "hr_sd", 
+  "stress_mean", "stress_sd", "stress_min", "stress_max",
+  "intraday_activity_cals", "intraday_steps", "intraday_active_seconds", 
+  "intraday_met_value", "intraday_intensity_mean", "intraday_intensity_max", 
+  "body_bat_mean", "body_bat_sd", "body_bat_min", "body_bat_max", 
+  "sleep_hr_mean", "sleep_hr_median", "sleep_hr_skew", "sleep_hr_kurt", 
+  "sleep_hr_min", "sleep_hr_max", "sleep_hr_sd", "sleep_start", 
+  "sleep_end", "sleep_dur_tot_s"
+)
+
+# Have to them one line at a time unfortsh
+variable_labels <- c(
+  # Morning Items
+  "Sleep Quality","Rested", "Outlook",
+  # Day Items
+  "Overwhelm", " Motivated", "Stressed", "Ruminate", "Tired","Nervous", 
+  "Sad", "Relaxed", "Cheerful", " Irritated", "Activity", "Social (offline)", "Social (online)", 
+  # Evening Items
+  "Discomfort", "Emo. Regulation", "Useful",
+  "Neg. Experience", "Pos. Experience", "Neg. Wellbeing (Phys)",
+  "Neg. Wellbeing (Ment)", "Neg. Finances", "Neg. Education/Work",
+  "Neg. Home",  "Neg. Leisure", "Neg. Love Life",
+  "Neg. Social Life", "Neg. Relationships (Family)", "Neg. Experiences (Friends/Family)",
+  "Neg. Society/Politics", 
+  "Pos. Wellbeing (Phys)", "Pos. Wellbeing (Ment)", "Neg. Finances", 
+  "Pos. Education/Work", "Pos. Home", "Pos. Leisure", "Pos. Love Life", "Pos. Social Life",
+  "Pos. Relationships (Family)", "Pos. Experiences (Friends/Family)", "Pos. Society/Politics",
+  "Caffeine", "Tobacco", "Alcohol", "Cannabis", 
+  "Ecstasy", "Amphetamines", "Cocaine", "Other Subs.", "No Subs.", 
+  # Wearabke Utens
+  "HR Mean", "HR Min", "HR Max", "HR SD", 
+  "Stress Mean", "Stress SD", "Stress Min", "Stress Max️",  
+  "Calories", "Steps", "Active Time (s)", 
+  "MET Value",  "Activity Intensity","Maximum Intensity", 
+  "Body Bat. Mean", "Body Bat. SD", "Body Bat. Min", "Body Bat. Max", 
+  "Sleep HR Mean", "Sleep HR Median", "Sleep HR Skew", "Sleep HR Kurtosis", 
+  "Sleep HR Min", "Sleep HR Max", "Sleep HR SD", 
+  "Sleep Start", "Sleep End", "Sleep Duration") 
+
+# Category from the suffix: _m = morning, _d = day, _e / _e_N = evening, otherwise wearable
+category_map <- setNames(
+  case_when(
+    grepl("_m$", variable_codes)         ~ "Morning",
+    grepl("_d$", variable_codes)         ~ "Day",
+    grepl("_e(_\\d+)?$", variable_codes) ~ "Evening",
+    TRUE                                 ~ "Wearable"
+  ),
+  variable_codes
+)
+
+cat_cols <- c(Morning = "#E69F00", Day = "#56B4E9",
+              Evening = "#0072B2", Wearable = "#009E73")   # Okabe–Ito, colourblind-safe
+
+# Strip the emojis/symbols, stray commas and spaces from the labels
+label_map <- setNames(variable_labels, variable_codes)
+names(label_map) <- variable_codes
+label_map["pos_exp_cat_e_3"] <- "Pos. Finances"  
+label_map <- setNames(variable_labels, variable_codes)
+
+plot_a_shap <- function(shap_list, value_list, window, source, centering="between", top = 10, minmax_x = .3){
+  key <- paste0(window, "_", source, "_", centering)
+  df_shap <- shap_list[[key]]
+
+  cols_to_drop <- c("subid","day", "timestep", "fold", "source", "model", "type", "step_id", 'sample_idx')
+  cols_to_keep <- setdiff(colnames(df_shap), cols_to_drop)
+  S <- as.matrix(df_shap %>% select(all_of(cols_to_keep)))
+
+  imp <- tibble(feature = colnames(S),
+                value   = colMeans(abs(S), na.rm = TRUE)) %>%
+    slice_max(value, n = top) %>%
+    mutate(category = factor(category_map[feature], levels = names(cat_cols)),
+           feature  = reorder(feature, value))
+
+  ggplot(imp, aes(x = value, y = feature, fill = category)) +
+    geom_col(width = 0.7, show.legend = TRUE) +
+    scale_y_discrete(labels = label_map) +
+    scale_x_continuous(expand = c(0, 0), limits=c(0, minmax_x))+
+    scale_fill_manual(values = cat_cols, limits = names(cat_cols), drop = FALSE, name = NULL) +
+    labs(y = "", x = "Mean Absolute SHAP") +
+    theme_light() +
+    theme(plot.title   = element_text(face = "bold", hjust = 0.5, size = 7),
+          legend.position = "bottom",
+          axis.text.y  = element_text(size = 6.5),
+          axis.title.x = element_text(size = 7, margin = margin(t = 10, b = 10)),
+          axis.text.x  = element_text(size = 6.5)) +
+    coord_cartesian(xlim = c(0, minmax_x))
+}
+
+plot_directions <- function(shap_list_agg, value_list_agg, centering="between", window, source, minmax_x=0.5){
+  # Subset the correct data
+  key <- paste0(window, "_", source, "_", centering)
+  tmpshap <- shap_list_agg[[key]]
+  tmpval  <- setDF(value_list_agg[[key]] )
+  
+  # Clean columns for matrix conversion (Drop IDs)
+  cols_to_drop <- c("subid", "timestep", "fold", "source", "model", "type",
+                     'sample_idx', 'day')
+  cols_to_keep <- setdiff(colnames(tmpshap), cols_to_drop)
+  
+  tmpshap <- tmpshap %>%
+    pivot_longer(
+      cols = all_of(cols_to_keep), 
+      names_to = "feature", 
+      values_to = "shap_value"
+    ) 
+  
+  tmpval <- tmpval %>% 
+      pivot_longer(
+      cols = all_of(cols_to_keep), 
+      names_to = "feature", 
+      values_to = "feature_value"
+    ) 
+  
+  # Define the keys for the join
+  setDT(tmpval); setDT(tmpshap)
+  tmpval[, type := NULL]
+  tmpshap[,type:= NULL]
+  keys <- c("subid", "timestep", "source", "model", "feature")
+  tmpcomb <- merge(tmpshap, tmpval, by=keys)
+  
+  summary_shap <- tmpcomb %>% 
+    group_by(feature) %>% 
+    summarise(
+      feature_mean = mean(feature_value, na.rm = TRUE),
+      # Remove abs() to see the direction (+ or -)
+      mean_shap_high = mean(shap_value[feature_value > feature_mean], na.rm = TRUE),
+      mean_shap_low = mean(shap_value[feature_value <= feature_mean], na.rm = TRUE),
+      # Keep total magnitude for sorting
+      mean_abs_total = mean(abs(shap_value), na.rm = TRUE)
+    ) %>% 
+    arrange(desc(mean_abs_total))
+  
+  # 4. Pivot for Plotting
+  summary_shap_long <- summary_shap %>% 
+    pivot_longer(
+      cols = c("mean_shap_high", "mean_shap_low"), 
+      names_to = "name", 
+      values_to = "MeanSHAP"
+    )
+  
+    
+    # Get the top 10 features
+    top_features <- summary_shap$feature[1:10]
+    
+    # reorder by feature importance
+    plot_data <- summary_shap_long %>% 
+      filter(feature %in% top_features) %>%
+      mutate(feature = factor(feature, levels = rev(top_features)))
+    
+    # plot
+    tmpplt <- ggplot(plot_data, aes(x = MeanSHAP, y = feature, fill = name)) +
+      geom_bar(stat = "summary", fun = "mean", width=0.5) + 
+      geom_vline(xintercept = 0) +
+      labs( fill = "", y="", x="Signed Mean SHAP") + 
+      scale_y_discrete(labels = label_map) + 
+      scale_fill_manual(values =  c("#482878FF","#C8E020FF"),labels=c("High Feature Value", "Low Feature Value")) +
+      theme_light() +
+    
+      theme_light() +
+        theme( plot.title=element_text(face = "bold", hjust = 0.5, size=7),
+               legend.position = 'bottom',
+               legend.text = element_text(face="bold"),
+               axis.text.y = element_text(size=6, angle=45, margin = margin(l=20)),
+               axis.title.x = element_text(size=8, margin = margin(t=10, b=10)), 
+               axis.text.x = element_text(size=6))  +
+    coord_cartesian(xlim=c(-minmax_x, minmax_x))
+  return(tmpplt)
+}
+
+
+plot_shap_time <- function(shap_list, centering="between", window, features){
+  
+  # Subset data
+  key <- paste0(window, "_", features, "_", centering)
+  tmpshap <- shap_list[[key]]
+
+  # subset cols
+  id_cols      <- c("subid", "sample_idx", "step_id", "fold", "source", "model", "type")
+  feature_cols <- setdiff(colnames(tmpshap), id_cols)
+   
+  shap_long <- tmpshap %>%
+    select(-type) %>%
+    pivot_longer(all_of(feature_cols), names_to = "feature", values_to = "shap_value")
+   
+  # ---- Importance per feature and time point --------------------------------------
+  # mean |SHAP| over test rows within each fold, then mean (and SE) across the 10 folds
+  shap_time <- shap_long %>%
+    group_by(feature, step_id, fold) %>%
+    summarise(mean_abs = mean(abs(shap_value), na.rm = TRUE), .groups = "drop") %>%
+    group_by(feature, step_id) %>%
+    summarise(shap = mean(mean_abs),
+              se   = sd(mean_abs) / sqrt(n()),
+              .groups = "drop")
+   
+  # Top 10 features overall (summed over time points), most important first
+  top_features <- shap_time %>%
+    group_by(feature) %>%
+    summarise(total = sum(shap), .groups = "drop") %>%
+    slice_max(total, n = 10) %>%
+    pull(feature)
+   
+  plot_data <- shap_time %>%
+    filter(feature %in% top_features) %>%
+    mutate(feature = factor(feature, levels = top_features))
+  
+  
+  ggplot(plot_data, aes(x = step_id, y = shap)) +
+    geom_ribbon(aes(ymin = shap - se, ymax = shap + se), fill = "#1F4E8C", alpha = 0.15) +
+    geom_line(colour = "#1F4E8C", linewidth = 0.7) +
+    geom_point(colour = "#1F4E8C", size = 1.8) +
+    facet_wrap(~ feature, nrow = 2, labeller = as_labeller(label_map)) +
+    scale_x_continuous(breaks = if(source=="day"){
+      sort(unique(plot_data$step_id))
+           }else{
+        seq(1, 28, 2)
+      }) +
+    labs(x = "Time point (prompt within the day)", y = "mean |SHAP| (PHQ points)") +
+    theme_minimal() +
+    theme(panel.grid.minor = element_blank())
+  }
+
+```
+
+### Top 10 Daily
+
+#### Bar Plot
+
+```{r}
+
+# Set up the three plots
+plot_d1 <- plot_a_shap(shap_list_agg, value_list_agg, "day", "ema", 
+                       top=10, minmax_x=.75) +
+  labs(title = "Smartphone EMA")
+plot_d2 <- plot_a_shap(shap_list_agg, value_list_agg,  "day", "epa", 
+                       top=10, minmax_x=.75) +   
+  labs(title = "Smartwatch Passive Sensing") 
+plot_d3 <- plot_a_shap(shap_list_agg, value_list_agg,  "day", "all", 
+                       top=10, minmax_x=.75) +   
+  labs(title = "Combined Model") 
+
+# Arrange them and save em
+day_plot <- ggpubr::ggarrange(plot_d1, plot_d2, plot_d3, ncol = 3, common.legend = T, legend = 'bottom', spacing = .5)
+day_plot
+ggsave("../figures/figure_1_daily_mods.png", plot=day_plot, dpi=600, width=18, height=12, units="cm", device=ragg::agg_png)
+ggsave("../figures/figure_1_daily_mods.svg", plot=day_plot, dpi=600, width=18, height=12, units="cm", device=svglite::svglite)
+```
+
+#### High and Low
+
+```{r}
+plot_d1_dir <- plot_directions(shap_list_agg, value_list_agg, centering="between", "day", "ema", .5) +  
+  labs(title = "Smartphone EMA") 
+plot_d2_dir <- plot_directions(shap_list_agg, value_list_agg, centering="between", "day", "epa",.5) + 
+  labs(title = "Smartwarch Passive Sensing")
+plot_d3_dir <- plot_directions(shap_list_agg, value_list_agg, centering="between", "day", "all",.5) + 
+  labs(title = "Combined") 
+
+plot_day_direction <- ggpubr::ggarrange(plot_d1_dir, plot_d2_dir, plot_d3_dir, ncol = 3, common.legend = T, legend = 'bottom') 
+plot_day_direction
+ggsave(here('figures', "figure_sm_2_day.png"), plot_day_direction,
+       dpi=600, 
+       width=18, height=12, units="cm")
+```
+
+#### Over time
+
+We plot the daily over time for the combined model only
+
+```{r}
+  
+plot_day_shaptime <- plot_shap_time(shap_list, centering="between", window =  "day", features = "all")
+plot_day_shaptime
+ggsave(here('figures', "figure_sm_3_day.png"), plot_day_shaptime,
+       dpi=600, 
+       width=18, height=12, units="cm")
+```
+
+### Top 10 Weekly
+
+#### Bar Plot
+
+Check the overall SHAP values
+
+```{r}
+
+# Set up the three plots
+plot_w1 <- plot_a_shap(shap_list, value_list_unscaled, "week", "ema", 
+                       top=10, minmax_x=.15) +
+  labs(title = "Smartphone EMA")
+plot_w2 <- plot_a_shap(shap_list, value_list_unscaled, "week", "epa", 
+                       top=10, minmax_x=.15) +
+  labs(title = "Smartwatch Passive Sensing") 
+plot_w3 <- plot_a_shap(shap_list, value_list_unscaled, "week", "all", 
+                       top=10, minmax_x=.15) +
+  labs(title = "Combined Model") 
+
+
+# Arrange em and save em
+week_plot <- ggpubr::ggarrange(plot_w1, plot_w2, plot_w3, ncol = 3, common.legend = T, legend='bottom', spacing = .5) 
+week_plot
+ggsave("../figures/figure_2_weekly_mods_unc.png", week_plot, dpi=600, width=18, height=12, units="cm", device=ragg::agg_png)
+ggsave("../figures/figure_2_weekly_mods_unc.svg", week_plot, dpi=600, width=18, height=12, units="cm", device=svglite::svglite)
+
+```
+
+#### High and Low
+
+```{r}
+plot_w1_dir <- plot_directions(shap_list_agg, value_list_agg, centering = "between", window = "week", "ema", .5) +  
+  labs(title = "Smartphone Self-Report (EMA)") 
+plot_w2_dir <- plot_directions(shap_list_agg, value_list_agg,centering = "between",  window = "week", "epa", .5) + 
+  labs(title = "Smartwarch Passive Sensing")
+plot_w3_dir <- plot_directions(shap_list_agg, value_list_agg,centering = "between", window =  "week", "all", .5) + 
+  labs(title = "Combined") 
+
+plot_week_direction <- ggpubr::ggarrange(plot_w1_dir, plot_w2_dir, plot_w3_dir, ncol = 3,  common.legend = T, legend = 'bottom')  
+plot_week_direction
+ggsave(here('figures', "figure_sm_4_week.png"), plot_week_direction,
+       dpi=600, 
+       width=18, height=12, units="cm")
+```
+
+#### Over time
+
+We plot the daily over time for the combined model only
+
+```{r}
+
+plot_week_shaptime <- plot_shap_time(shap_list, centering = "between", window =  "week", features = "ema") + 
+  theme(axis.text.x = element_text(size=6, angle = 90))
+plot_week_shaptime
+ggsave(here('figures', "figure_sm_5_week.png"), plot_week_shaptime,
+       dpi=600, 
+       width=18, height=12, units="cm")
+```
+
+## Supp Analysis
+
+### PHQ-9 Autoregressive Model
+
+We investigate the PHQ-9 model performance visually to see whats going on in the weekly models.
+
+```{r}
+
+df_val_phq_lead <- df_results %>% 
+  filter( window == 'week' & features == "phq_lag1", set=="testing") %>% 
+  group_by(sub_id, fold) %>% 
+  mutate(phq_mean = mean(actual, na.rm=T)) %>% 
+  mutate(predicted_lead = lead(predicted,n = 1)) %>%
+  select(sub_id, window, n, features, actual, predicted_lead, phq_mean) %>%
+  rename(predicted = predicted_lead) %>%
+  mutate(source = "phq_lead")
+
+df_val_phq_combi <- df_results %>% 
+  filter( window == 'week' & (features == "all" | features == "phq_lag1") & set=="testing") %>% 
+  group_by(sub_id, fold) %>% 
+  mutate(phq_mean = mean(actual, na.rm=T)) %>% 
+  select(sub_id, window, n, features, actual, predicted, phq_mean)
+
+df_val_phq_combi <- rbind(df_val_phq_combi, df_val_phq_lead)
+df_val_phq_combi <- df_val_phq_combi %>%
+  ungroup() %>%
+  pivot_longer(cols=c(predicted, actual), values_to = "phq", names_to = "score") %>%
+  mutate(predictors = factor(features, levels=c("all", "phq_lag1", "phq_lead"), labels=c("All", "Lagged PHQ", '"Unlagged" PHQ')),
+         score = factor(score, levels = c("predicted", "actual"), labels=c("Predicted", "Actual")))
+  
+
+# Subset random subs
+set.seed(192)
+random_subs = sample(unique(df_val_phq_combi$sub_id),9)
+df_val_phq_combi <- df_val_phq_combi[df_val_phq_combi$sub_id %in% random_subs,]
+# Plot
+ggplot(df_val_phq_combi, aes(x=n, y=phq, color=score) ) + 
+  geom_line(stat = 'summary', fun = "mean") + 
+  geom_hline(aes(yintercept=phq_mean),  linetype='dashed') +
+  facet_grid(sub_id~predictors) + 
+  labs(y = "PHQ-9 sum score", x ="Time steps") +
+  theme_light() +
+  scale_x_continuous(breaks=1:11) +
+  theme(legend.position="bottom", legend.title =element_blank(), 
+        text = element_text(size=12),  strip.text = element_text(size=12), axis.text.x = element_text(size=8))  
+ggsave("../figures/figure_sm_6_weekly_unlagged.svg", dpi=300, width=18, height=22, units="cm", device=svglite::svglite)
+ggsave("../figures/figure_sm_6_weekly_unlagged.png", dpi=300, width=18, height=22, units="cm", device=ragg::agg_png)
+```
+
+### Daily Within-Subject SHAP
+```{r}
+
+# Set up the three plots
+plot_d1s <- plot_a_shap(shap_list_agg, value_list_agg, window = "day", source = "ema", centering = "within",
+                       top=10, minmax_x=.75) +
+  labs(title = "Smartphone EMA")
+plot_d2s <- plot_a_shap(shap_list_agg, value_list_agg,  window = "day", source = "epa",  centering = "within",
+                       top=10, minmax_x=.75) +   
+  labs(title = "Smartwatch Passive Sensing") 
+plot_d3s <- plot_a_shap(shap_list_agg, value_list_agg,  window = "day", source = "all",  centering = "within",
+                       top=10, minmax_x=.75) +   
+  labs(title = "Combined Model") 
+
+# Arrange them and save em
+day_plot <- ggpubr::ggarrange(plot_d1s, plot_d2s, plot_d3s, ncol = 3, common.legend = T, legend = 'bottom', spacing = .5)
+day_plot
+ggsave("../figures/figure_sm7_daily_mods.png", plot=day_plot, dpi=600, width=18, height=12, units="cm", device=ragg::agg_png)
+
+```
+
+
+### Weekly Within-Subject SHAP
+```{r}
+
+# Set up the three plots
+plot_w1s <- plot_a_shap(shap_list_agg, value_list_agg, window = "week", source = "ema", centering = "within",
+                       top=10, minmax_x=.75) +
+  labs(title = "Smartphone EMA")
+plot_w2s <- plot_a_shap(shap_list_agg, value_list_agg,  window = "week", source = "epa",  centering = "within",
+                       top=10, minmax_x=.75) +   
+  labs(title = "Smartwatch Passive Sensing") 
+plot_w3s <- plot_a_shap(shap_list_agg, value_list_agg,  window = "week", source = "all",  centering = "within",
+                       top=10, minmax_x=.75) +   
+  labs(title = "Combined Model") 
+
+# Arrange them and save em
+week_plot_s <- ggpubr::ggarrange(plot_w1s, plot_w2s, plot_w3s, ncol = 3, common.legend = T, legend = 'bottom', spacing = .5)
+week_plot_s
+ggsave("../figures/figure_sm8_daily_mods.png", plot=week_plot_s, dpi=600, width=18, height=12, units="cm", device=ragg::agg_png)
+
+```
+
+

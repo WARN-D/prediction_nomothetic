@@ -30,7 +30,7 @@ library(shapviz)
 
 # Markdown and Plots
 library(knitr)
-library(WARNPipe)
+#library(WARNPipe)
 library(extrafont)
 # Functions
 source(here('scripts', 'functions.R'))
@@ -56,8 +56,8 @@ _N.B._: File paths are stored as Renviron variables and are not included in the 
 
 ```{r}
 # Set dirs for files we need
-df_base = fread(here(datasets, 'WARND_stage1_c1234_fullset_v2025_10_24.csv'))
-df_ema = fread(here(datasets, 'WARND_stage2_c1234_fullset_before_60min_v2025_10_24.csv'))
+df_base = fread(here('data' , 'WARND_stage1_c1234_fullset_v2025_12_30.csv'))
+df_ema = fread(here('data', 'WARND_stage2_c1234_fullset_before_60min_v2025_12_30.csv'))
 ```
 
 ## Processing
@@ -218,13 +218,13 @@ df_merge = df_merge[!is.na(df_merge$cohort), ]
 df_merge = df_merge[!is.na(df_merge$prompt_num), ]
 
 # read training list and filter subjects
-training_set = read.csv(paste(project_folder, 'data', 'participants', 'linked_ids_training_set_seed666_by_Cohort.csv', sep = "/"))
+training_set = fread(here('data', 'linked_ids_training_set_seed666_by_Cohort.csv'))
 
 ```
 
 ## Descriptives {.tabset}
 
-Lets take a look at some general data exploration and descriptives here. I specifically want to look at demopgraphics and EMA compliance rates. I'll also take a look at the general distributions and trends in the data. We check the correlations between our different features. We use the baseline PHQ, Garmin, and EMA variables. We first check the overall correlations, and then check the ones with r > 0.7 for feature selection. This helps us make our models a bit more parsimonious. Based on these matrices, we see that HR mean is highly correlated with the mean, and minimum of the stress measure, mean of the body battery is also highly correlated with the mean and minimum.
+Lets take a look at some general data exploration and descriptives here. We specifically want to look at demopgraphics and EMA compliance rates. We'll also take a look at the general distributions and trends in the data. We check the correlations between our different features. We use the baseline PHQ, Garmin, and EMA variables. We first check the overall correlations, and then check the ones with r > 0.7 for feature selection. This helps us make our models a bit more parsimonious. Based on these matrices, we see that HR mean is highly correlated with the mean, and minimum of the stress measure, mean of the body battery is also highly correlated with the mean and minimum.
 
 
 ### Demographics
@@ -251,15 +251,16 @@ dfSummary(df_desc_summ, plain.ascii = T, graph.col = F)
 
 ### Compliance Rates
 
-Here are the compliance rates
+Here are the compliance rates twice. Once for before removing participants with less than 30% compliance rates, and again after. We also plot the overall compliance rate, and make a heatmap of compliance over time.
+
+#### Summary
 ```{r}
-message("EMA Compliance")
-(summary(df_ema_compliance$compliance, title="EMA"))
-message("Garmin Compliance")
-summary(df_ema_compliance$compliance_hr)
+
+df_ema_compliance %>%  descr(transpose = T, style = 'rmarkdown',  plain.ascii = FALSE, title = "Full")
+df_ema_compliance %>% filter(compliance>=0.3) %>%  descr(transpose = T, style = 'rmarkdown',  plain.ascii = FALSE, title = "30% or Highr Compliance")
 ```
 
-And now plots for the distribution of the compliance rates:
+#### Histograms
 ```{r}
 df_merge$cohort = as.factor(df_merge$cohort)
 ggpubr::ggarrange(
@@ -274,6 +275,36 @@ ggpubr::ggarrange(
     labs(x="Compliance-Stress") + 
     facet_grid(.~cohort),
   nrow = 3, common.legend = TRUE, legend = "bottom")
+```
+
+#### Heat Map
+```{r}
+df_comp_fig <- df_merge %>% 
+  group_by(external_id) %>% 
+  mutate( week_num  = pmin((day_num - 1) %/% 7 + 1, 12)) %>% 
+  select(external_id, week_num, overwhelm_d) %>% 
+  group_by(external_id, week_num) %>%
+  summarise(n_done   = sum(!is.na(overwhelm_d)),
+            n_sched  = n(),                     # beeps actually scheduled that week
+            weekly_compliance = n_done / n_sched,
+            .groups = "drop") %>% 
+    ungroup() 
+
+plot_sm_6 <- ggplot(df_comp_fig, aes(x=week_num, y = external_id, fill=weekly_compliance)) +
+  geom_raster() +                                  # much f
+scale_fill_viridis_c(option = "cividis", direction = -1, na.value = "white",
+                       limits = c(0, 1), labels = scales::percent,
+                       name = "Weekly Compliance\n") +
+  scale_x_continuous(expand = c(0, 0), breaks = c(1:12)) +
+  scale_y_discrete(expand = c(0, 0)) +
+  labs(x = "Study Week", y = sprintf("Participants (n = %d)", length(df_comp_fig$external_id))) +
+  theme_minimal() +
+  theme(panel.grid = element_blank(),
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        panel.border = element_rect(fill = NA, colour = "grey60"))
+plot_sm_6
+ggsave(here("figures/figure_sm_1_compliance_heatmap.png"), plot_sm_6, width = 7, height = 9, dpi = 600)
 ```
 
 ### Feature Correlations 
@@ -301,9 +332,43 @@ corr_high = corr_high %>% mutate( across(everything(), ~ ifelse((.x <= 0.7 & .x 
 corrplot(as_matrix(corr_high), type =  'lower', method = 'color', addgrid.col = 'aliceblue', tl.cex = 0.5)
 ```
 
+### PHQ-9/2 Descriptives
+
+This section was added following reviewer suggestions/comments. Here we provide some descriptives regarding the PHQ-9 and PHQ-2 outcome measures. 
+
+```{r}
+df_merge %>% 
+  select(training_set.x, phq9_sum_w, phq2_sum_e,) %>% 
+  group_by(training_set.x) %>% 
+  descr(transpose = T )
+```
+```{r}
+phq_variance_check <- df_merge %>% 
+  select(external_id, training_set.x, phq9_sum_w, phq2_sum_e) %>% 
+  group_by(external_id, training_set.x) %>% 
+  summarise(phq9_sd = sd(phq9_sum_w, na.rm = T), 
+          phq2_sd = sd(phq2_sum_e, na.rm=T)) %>% 
+  ungroup()
+
+phq_variance_check %>% 
+  group_by(training_set.x) %>% 
+  summarise(phq9_sd_mean = mean(phq9_sd, na.rm=T),
+            phq2_sd_mean = mean(phq2_sd, na.rm=T))
+
+ggplot(phq_variance_check %>% pivot_longer(cols=c("phq9_sd", "phq2_sd"), 
+                                           names_to="Measure", values_to="PHQ_SD"),
+       aes(x=PHQ_SD)) + 
+  geom_histogram() + 
+  facet_grid(. ~Measure)
+
+```
+
+
+
+
 ## Imputation
 
-Here I use MICE for imputation, setting my imputation model to a random forest model at the within-subject levels. We include in this model all predictors, and we set outcomes and ID to 0 so we can exclude them from any predictions. We then check if any variables have a constant value. This occurs for example in some of the substance use items, or perhaps location items. So we fill those with the constant value the participants endorsed (or didn't). Once that's done, we exclude those predictors from our matrix as well, and then implement MICE. 
+Here we use MICE for imputation, setting my imputation model to a random forest model at the within-subject levels. We include in this model all predictors, and we set outcomes and ID to 0 so we can exclude them from any predictions. We then check if any variables have a constant value. This occurs for example in some of the substance use items, or perhaps location items. So we fill those with the constant value the participants endorsed (or didn't). Once that's done, we exclude those predictors from our matrix as well, and then implement MICE. 
 ```{r}
 
 # Select non-composite EMA variable
@@ -410,7 +475,9 @@ run_imputation=FALSE
 
 ## Dataset Creation 
 
-We have completed the first part of data exploration and preparation and are now ready to start running our actual models. My aim is to first see if I can predict depression at the daily (PHQ-2) and weekly (PHQ-9) levels. I also want to see whether we can do this using EMA measures, or wearable measures. To get there, I use the Leiden University [ALICE HPC cluster](https://pubappslu.atlassian.net/wiki/spaces/HPCWIKI/pages/37519378/About+ALICE). The analysis is also done in `python`, so here I will prepare the data to send to the cluster as python pickles which I can then read into the cluster much more easily. Part of the preparation at this stage is to also standardize the variables within-subject. I then pivot the data to the required format.  
+We have completed the first part of data exploration and preparation and are now ready to start running our actual models. My aim is to first see if I can predict depression at the daily (PHQ-2) and weekly (PHQ-9) levels. I also want to see whether we can do this using EMA measures, or wearable measures. To get there, I use the Leiden University [ALICE HPC cluster](https://pubappslu.atlassian.net/wiki/spaces/HPCWIKI/pages/37519378/About+ALICE). The analysis is also done in `python`, so here I will prepare the data to send to the cluster as python pickles which I can then read into the cluster much more easily. Part of the preparation at this stage is to also standardize the variables within-subject. I then pivot the data to the required format. 
+
+_N.B:_ Folllowing paper revision, the code below is no longer used in the updated scripts. Instead, we now perform these steps in python directly. This code can now be found in the next chapter.
 
 ### Weekly Data 
 ```{r}
@@ -482,7 +549,7 @@ df_ml_lstm_day_test = df_ml_lstm_day[!(df_ml_lstm_day$external_id %in% training_
 ```
 
 
-## Dataset Export
+### Dataset Export
 
 We now save the data as a python object since we run the final models there. We do this iteratively over the week/day and train/test data in a function format. This creates the following for each combination of the previously mentioned:
 
